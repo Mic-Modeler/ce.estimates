@@ -376,26 +376,26 @@
 
           <div class="grid grid-cols-2 gap-3">
             <div id="slab-thick-vol-wrap">
-              <label for="slab-thickness-cm" class="block text-xs font-semibold text-slate-700 mb-1">Thickness (cm)</label>
-              <input type="number" id="slab-thickness-cm" value="10" min="0" step="0.5" oninput="calcSlab()"
+              <label for="slab-thickness-m" class="block text-xs font-semibold text-slate-700 mb-1">Thickness (m)</label>
+              <input type="number" id="slab-thickness-m" value="0.10" min="0" step="0.005" oninput="calcSlab()"
                 class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500">
-              <p class="text-[11px] text-slate-400 mt-1">e.g. 4&Prime; = 10 cm, 6&Prime; = 15 cm</p>
+              <p class="text-[11px] text-slate-400 mt-1">e.g. 4&Prime; = 0.10 m, 6&Prime; = 0.15 m</p>
             </div>
             <div id="slab-thick-area-wrap" class="hidden">
-              <label for="slab-thickness-table" class="block text-xs font-semibold text-slate-700 mb-1">Table 1-3 Thickness</label>
+              <label for="slab-thickness-table" class="block text-xs font-semibold text-slate-700 mb-1">Table 1-3 Thickness (m)</label>
               <select id="slab-thickness-table" onchange="calcSlab()"
                 class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500">
-                <option value="5.0">5.0 cm (2&Prime;)</option>
-                <option value="7.5">7.5 cm (3&Prime;)</option>
-                <option value="10.0" selected>10.0 cm (4&Prime;)</option>
-                <option value="12.5">12.5 cm (5&Prime;)</option>
-                <option value="15.0">15.0 cm (6&Prime;)</option>
-                <option value="17.5">17.5 cm (7&Prime;)</option>
-                <option value="20.0">20.0 cm (8&Prime;)</option>
-                <option value="22.5">22.5 cm (9&Prime;)</option>
-                <option value="25.0">25.0 cm (10&Prime;)</option>
-                <option value="27.5">27.5 cm (11&Prime;)</option>
-                <option value="30.0">30.0 cm (12&Prime;)</option>
+                <option value="5.0">0.050 m (2&Prime;)</option>
+                <option value="7.5">0.075 m (3&Prime;)</option>
+                <option value="10.0" selected>0.100 m (4&Prime;)</option>
+                <option value="12.5">0.125 m (5&Prime;)</option>
+                <option value="15.0">0.150 m (6&Prime;)</option>
+                <option value="17.5">0.175 m (7&Prime;)</option>
+                <option value="20.0">0.200 m (8&Prime;)</option>
+                <option value="22.5">0.225 m (9&Prime;)</option>
+                <option value="25.0">0.250 m (10&Prime;)</option>
+                <option value="27.5">0.275 m (11&Prime;)</option>
+                <option value="30.0">0.300 m (12&Prime;)</option>
               </select>
             </div>
             <div>
@@ -403,15 +403,6 @@
               <input type="number" id="slab-qty" value="1" min="1" step="1" oninput="calcSlab()"
                 class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500">
             </div>
-          </div>
-
-          <!-- Live Total & Formula Breakdown -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span id="live-lbl-slab" class="font-bold uppercase tracking-wider text-amber-800 text-[10px]">Total Volume &amp; Breakdown</span>
-              <span id="live-val-slab" class="font-mono font-extrabold text-sm text-amber-900">1.50 cu.m</span>
-            </div>
-            <div id="live-formula-slab" class="font-mono text-[11px] text-slate-600 mt-1 break-words leading-relaxed">&mdash;</div>
           </div>
 
           <div>
@@ -498,15 +489,6 @@
               <option value="C" id="opt-cb-c">Class C (1 : 3 : 6) — Volume Method Only</option>
             </select>
           </div>
-
-          <!-- Live Total & Formula Breakdown -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span id="live-lbl-colbeam" class="font-bold uppercase tracking-wider text-amber-800 text-[10px]">Total Volume &amp; Breakdown</span>
-              <span id="live-val-colbeam" class="font-mono font-extrabold text-sm text-amber-900">3.000 cu.m</span>
-            </div>
-            <div id="live-formula-colbeam" class="font-mono text-[11px] text-slate-600 mt-1 break-words leading-relaxed">&mdash;</div>
-          </div>
         </div>
         <div class="lg:col-span-7" id="result-ch1-colbeam"></div>
       </div>
@@ -544,18 +526,18 @@
             <div class="text-xs font-bold text-slate-800">Footing Pad Dimensions</div>
             <div class="grid grid-cols-3 gap-2">
               <div>
-                <label for="pf-ftg-l" class="block text-[11px] font-medium text-slate-600 mb-1">Length (cm)</label>
-                <input type="number" id="pf-ftg-l" value="80" min="1" step="1" oninput="calcPostFooting()"
+                <label for="pf-ftg-l" class="block text-[11px] font-medium text-slate-600 mb-1">Length (m)</label>
+                <input type="number" id="pf-ftg-l" value="0.80" min="0" step="0.01" oninput="calcPostFooting()"
                   class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-mono">
               </div>
               <div>
-                <label for="pf-ftg-w" class="block text-[11px] font-medium text-slate-600 mb-1">Width (cm)</label>
-                <input type="number" id="pf-ftg-w" value="80" min="1" step="1" oninput="calcPostFooting()"
+                <label for="pf-ftg-w" class="block text-[11px] font-medium text-slate-600 mb-1">Width (m)</label>
+                <input type="number" id="pf-ftg-w" value="0.80" min="0" step="0.01" oninput="calcPostFooting()"
                   class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-mono">
               </div>
               <div>
-                <label for="pf-ftg-t" class="block text-[11px] font-medium text-slate-600 mb-1">Thick (cm)</label>
-                <input type="number" id="pf-ftg-t" value="20" min="1" step="1" oninput="calcPostFooting()"
+                <label for="pf-ftg-t" class="block text-[11px] font-medium text-slate-600 mb-1">Thick (m)</label>
+                <input type="number" id="pf-ftg-t" value="0.20" min="0" step="0.01" oninput="calcPostFooting()"
                   class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-mono">
               </div>
             </div>
@@ -577,15 +559,6 @@
                 <option value="C">Class C (1 : 3 : 6)</option>
               </select>
             </div>
-          </div>
-
-          <!-- Live Total & Formula Breakdown -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span id="live-lbl-postfooting" class="font-bold uppercase tracking-wider text-amber-800 text-[10px]">Total Volume &amp; Breakdown</span>
-              <span id="live-val-postfooting" class="font-mono font-extrabold text-sm text-amber-900">3.936 cu.m</span>
-            </div>
-            <div id="live-formula-postfooting" class="font-mono text-[11px] text-slate-600 mt-1 break-words leading-relaxed">&mdash;</div>
           </div>
         </div>
         <div class="lg:col-span-7" id="result-ch1-postfooting"></div>
@@ -643,15 +616,6 @@
               </select>
             </div>
           </div>
-
-          <!-- Live Total & Formula Breakdown -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span id="live-lbl-circular" class="font-bold uppercase tracking-wider text-amber-800 text-[10px]">Total Volume &amp; Breakdown</span>
-              <span id="live-val-circular" class="font-mono font-extrabold text-sm text-amber-900">8.482 cu.m</span>
-            </div>
-            <div id="live-formula-circular" class="font-mono text-[11px] text-slate-600 mt-1 break-words leading-relaxed">&mdash;</div>
-          </div>
         </div>
         <div class="lg:col-span-7" id="result-ch1-circular"></div>
       </div>
@@ -689,15 +653,6 @@
           <p class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
             Table 1-6 computes cement in <strong>kilograms</strong> per 1.00 m pipe and automatically converts total weight into 40 kg or 50 kg bags.
           </p>
-
-          <!-- Live Total & Formula Breakdown -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span id="live-lbl-pipes" class="font-bold uppercase tracking-wider text-amber-800 text-[10px]">Total Pipe Run &amp; Breakdown</span>
-              <span id="live-val-pipes" class="font-mono font-extrabold text-sm text-amber-900">12.00 lin.m</span>
-            </div>
-            <div id="live-formula-pipes" class="font-mono text-[11px] text-slate-600 mt-1 break-words leading-relaxed">&mdash;</div>
-          </div>
         </div>
         <div class="lg:col-span-7" id="result-ch1-pipes"></div>
       </div>
@@ -784,7 +739,7 @@
           </div>
 
           <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-2.5">
-            <div class="text-xs font-bold text-slate-800">Plastering Options (16 mm avg. thickness)</div>
+            <div class="text-xs font-bold text-slate-800">Plastering Options (0.016 m avg. thickness)</div>
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label for="chb-plaster-faces" class="block text-[11px] font-medium text-slate-600 mb-1">Faces to Plaster</label>
@@ -806,15 +761,6 @@
                 </select>
               </div>
             </div>
-          </div>
-
-          <!-- Live Total & Formula Breakdown -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span id="live-lbl-chbwall" class="font-bold uppercase tracking-wider text-amber-800 text-[10px]">Net Wall Area &amp; Breakdown</span>
-              <span id="live-val-chbwall" class="font-mono font-extrabold text-sm text-amber-900">60.00 sq.m</span>
-            </div>
-            <div id="live-formula-chbwall" class="font-mono text-[11px] text-slate-600 mt-1 break-words leading-relaxed">&mdash;</div>
           </div>
         </div>
         <div class="lg:col-span-7" id="result-ch2-chbwall"></div>
@@ -845,13 +791,13 @@
 
           <div id="chbf-custom-wrap" class="hidden grid grid-cols-2 gap-3">
             <div>
-              <label for="chbf-t" class="block text-xs font-semibold text-slate-700 mb-1">Thickness t (cm)</label>
-              <input type="number" id="chbf-t" value="15" min="1" step="1" oninput="calcChbFooting()"
+              <label for="chbf-t" class="block text-xs font-semibold text-slate-700 mb-1">Thickness t (m)</label>
+              <input type="number" id="chbf-t" value="0.15" min="0" step="0.01" oninput="calcChbFooting()"
                 class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono">
             </div>
             <div>
-              <label for="chbf-w" class="block text-xs font-semibold text-slate-700 mb-1">Width w (cm)</label>
-              <input type="number" id="chbf-w" value="40" min="1" step="1" oninput="calcChbFooting()"
+              <label for="chbf-w" class="block text-xs font-semibold text-slate-700 mb-1">Width w (m)</label>
+              <input type="number" id="chbf-w" value="0.40" min="0" step="0.01" oninput="calcChbFooting()"
                 class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono">
             </div>
           </div>
@@ -872,15 +818,6 @@
                 <option value="C" id="opt-chbf-c">Class C (1 : 3 : 6) — Volume Only</option>
               </select>
             </div>
-          </div>
-
-          <!-- Live Total & Formula Breakdown -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span id="live-lbl-chbfooting" class="font-bold uppercase tracking-wider text-amber-800 text-[10px]">Total Volume &amp; Breakdown</span>
-              <span id="live-val-chbfooting" class="font-mono font-extrabold text-sm text-amber-900">1.200 cu.m</span>
-            </div>
-            <div id="live-formula-chbfooting" class="font-mono text-[11px] text-slate-600 mt-1 break-words leading-relaxed">&mdash;</div>
           </div>
         </div>
         <div class="lg:col-span-7" id="result-ch2-chbfooting"></div>
@@ -960,15 +897,6 @@
               </div>
             </div>
             <p class="text-[10px] text-slate-500">Illustration 2-7 default: 8.00 m buttress height + 16 pad stones + 82 wall-footing stones = 98 footing stones.</p>
-          </div>
-
-          <!-- Live Total & Formula Breakdown -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span id="live-lbl-adobe" class="font-bold uppercase tracking-wider text-amber-800 text-[10px]">Total Scope &amp; Breakdown</span>
-              <span id="live-val-adobe" class="font-mono font-extrabold text-sm text-amber-900">28.20 sq.m + 8.00 m</span>
-            </div>
-            <div id="live-formula-adobe" class="font-mono text-[11px] text-slate-600 mt-1 break-words leading-relaxed">&mdash;</div>
           </div>
         </div>
         <div class="lg:col-span-7" id="result-ch2-adobe"></div>
@@ -1071,15 +999,6 @@
               </select>
             </div>
           </div>
-
-          <!-- Live Total & Formula Breakdown -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span id="live-lbl-chbreinf" class="font-bold uppercase tracking-wider text-amber-800 text-[10px]">Total Rebar Length &amp; Breakdown</span>
-              <span id="live-val-chbreinf" class="font-mono font-extrabold text-sm text-amber-900">45.00 lin.m</span>
-            </div>
-            <div id="live-formula-chbreinf" class="font-mono text-[11px] text-slate-600 mt-1 break-words leading-relaxed">&mdash;</div>
-          </div>
         </div>
         <div class="lg:col-span-7" id="result-ch3-chbreinf"></div>
       </div>
@@ -1155,17 +1074,8 @@
             </div>
           </div>
           <p class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-            Deducts <strong>7.5 cm</strong> concrete cover on both ends (0.15 m total) and applies Fajardo&rsquo;s <code>Math.floor(BarLength / CutLength)</code> integer-cut rule to prevent under-ordering.
+            Deducts <strong>0.075 m</strong> concrete cover on both ends (0.15 m total) and applies Fajardo&rsquo;s <code>Math.floor(BarLength / CutLength)</code> integer-cut rule to prevent under-ordering.
           </p>
-
-          <!-- Live Total & Formula Breakdown -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span id="live-lbl-ftgreinf" class="font-bold uppercase tracking-wider text-amber-800 text-[10px]">Total Cut Length &amp; Breakdown</span>
-              <span id="live-val-ftgreinf" class="font-mono font-extrabold text-sm text-amber-900">210.60 lin.m</span>
-            </div>
-            <div id="live-formula-ftgreinf" class="font-mono text-[11px] text-slate-600 mt-1 break-words leading-relaxed">&mdash;</div>
-          </div>
         </div>
         <div class="lg:col-span-7" id="result-ch3-ftgreinf"></div>
       </div>
@@ -1230,15 +1140,6 @@
               <input type="number" id="ties-verts" value="8" min="4" step="1" oninput="calcTies()"
                 class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm font-mono">
             </div>
-          </div>
-
-          <!-- Live Total & Formula Breakdown -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span id="live-lbl-ties" class="font-bold uppercase tracking-wider text-amber-800 text-[10px]">Total Tie Length &amp; Breakdown</span>
-              <span id="live-val-ties" class="font-mono font-extrabold text-sm text-amber-900">748.80 lin.m</span>
-            </div>
-            <div id="live-formula-ties" class="font-mono text-[11px] text-slate-600 mt-1 break-words leading-relaxed">&mdash;</div>
           </div>
         </div>
         <div class="lg:col-span-7" id="result-ch3-ties"></div>
@@ -1305,15 +1206,6 @@
               <input type="number" id="spiral-verts" value="12" min="6" step="1" oninput="calcSpiral()"
                 class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm font-mono">
             </div>
-          </div>
-
-          <!-- Live Total & Formula Breakdown -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span id="live-lbl-spiral" class="font-bold uppercase tracking-wider text-amber-800 text-[10px]">Total Column Height &amp; Breakdown</span>
-              <span id="live-val-spiral" class="font-mono font-extrabold text-sm text-amber-900">98.00 lin.m</span>
-            </div>
-            <div id="live-formula-spiral" class="font-mono text-[11px] text-slate-600 mt-1 break-words leading-relaxed">&mdash;</div>
           </div>
         </div>
         <div class="lg:col-span-7" id="result-ch3-spiral"></div>
@@ -1402,15 +1294,6 @@
                 <option value="30">30 cm ties</option>
               </select>
             </div>
-          </div>
-
-          <!-- Live Total & Formula Breakdown -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span id="live-lbl-slabreinf" class="font-bold uppercase tracking-wider text-amber-800 text-[10px]">Total Slab Area &amp; Breakdown</span>
-              <span id="live-val-slabreinf" class="font-mono font-extrabold text-sm text-amber-900">20.21 sq.m</span>
-            </div>
-            <div id="live-formula-slabreinf" class="font-mono text-[11px] text-slate-600 mt-1 break-words leading-relaxed">&mdash;</div>
           </div>
         </div>
         <div class="lg:col-span-7" id="result-ch3-slabreinf"></div>
@@ -1520,15 +1403,6 @@
               </div>
             </div>
           </div>
-
-          <!-- Live Total & Formula Breakdown -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span id="live-lbl-bdft" class="font-bold uppercase tracking-wider text-amber-800 text-[10px]">Total Volume &amp; Breakdown</span>
-              <span id="live-val-bdft" class="font-mono font-extrabold text-sm text-amber-900">70.00 bd.ft</span>
-            </div>
-            <div id="live-formula-bdft" class="font-mono text-[11px] text-slate-600 mt-1 break-words leading-relaxed">&mdash;</div>
-          </div>
         </div>
         <div class="lg:col-span-7" id="result-ch4-bdft"></div>
       </div>
@@ -1570,8 +1444,8 @@
             <label for="tg-siding-size" class="block text-xs font-semibold text-slate-700 mb-1">Siding Wood Board Width (Table 4-2)</label>
             <select id="tg-siding-size" onchange="calcTgSiding()"
               class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono bg-white">
-              <option value="6">6&Prime; / 15 cm (7.41 pcs/m | 13.65 bd.ft/m&sup2;)</option>
-              <option value="8" selected>8&Prime; / 20 cm (5.55 pcs/m | 13.55 bd.ft/m&sup2;)</option>
+              <option value="6">6&Prime; / 0.15 m (7.41 pcs/m | 13.65 bd.ft/m&sup2;)</option>
+              <option value="8" selected>8&Prime; / 0.20 m (5.55 pcs/m | 13.55 bd.ft/m&sup2;)</option>
             </select>
           </div>
 
@@ -1590,15 +1464,6 @@
           <p class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
             Automatically converts board length in meters to feet (<code>m / 0.30</code>) and rounds up to the next commercial <strong>even</strong> lumber length (e.g., 16.66 ft &rarr; 18 ft).
           </p>
-
-          <!-- Live Total & Formula Breakdown -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span id="live-lbl-tgfloor" class="font-bold uppercase tracking-wider text-amber-800 text-[10px]">Total Coverage &amp; Breakdown</span>
-              <span id="live-val-tgfloor" class="font-mono font-extrabold text-sm text-amber-900">35.00 sq.m</span>
-            </div>
-            <div id="live-formula-tgfloor" class="font-mono text-[11px] text-slate-600 mt-1 break-words leading-relaxed">&mdash;</div>
-          </div>
         </div>
         <div class="lg:col-span-7" id="result-ch4-tgfloor"></div>
       </div>
@@ -1648,15 +1513,6 @@
                 <option value="60x60">60 &times; 60 cm</option>
               </select>
             </div>
-          </div>
-
-          <!-- Live Total & Formula Breakdown -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span id="live-lbl-studs" class="font-bold uppercase tracking-wider text-amber-800 text-[10px]">Total Surface Area &amp; Breakdown</span>
-              <span id="live-val-studs" class="font-mono font-extrabold text-sm text-amber-900">28.00 sq.m</span>
-            </div>
-            <div id="live-formula-studs" class="font-mono text-[11px] text-slate-600 mt-1 break-words leading-relaxed">&mdash;</div>
           </div>
         </div>
         <div class="lg:col-span-7" id="result-ch4-studs"></div>
@@ -1906,7 +1762,7 @@
         }
       },
 
-      // Table 2-4: Plastering per Sq.M. (16 mm avg.)
+      // Table 2-4: Plastering per Sq.M. (0.016 m avg.)
       plasterAreaTable: {
         c40: { A: 0.288, B: 0.192, C: 0.144, D: 0.120 },
         c50: { A: 0.232, B: 0.152, C: 0.112, D: 0.096 },
@@ -1935,7 +1791,7 @@
         '20x60': { t: 20, w: 60, c40A: 1.080, c40B: 0.900, c50A: 0.840, c50B: 0.720, sand: 0.060, gravel: 0.120 }
       },
 
-      // Table 2-10: Adobe Stone Mortar per Sq.M. (20 mm avg.)
+      // Table 2-10: Adobe Stone Mortar per Sq.M. (0.020 m avg.)
       adobeWallTable: {
         '15x15x45': { pcs: 12.0, c40: { B: 0.2808, C: 0.2106, D: 0.1756 }, c50: { B: 0.2220, C: 0.1638, D: 0.1404 }, sand: 0.0234 },
         '15x20x45': { pcs: 10.0, c40: { B: 0.2520, C: 0.1890, D: 0.1575 }, c50: { B: 0.1995, C: 0.1470, D: 0.1260 }, sand: 0.0210 },
@@ -2040,16 +1896,16 @@
 
       // Table 4-1: T&G Wood Board per Meter Run
       tgFloorTable: {
-        '3': { label: '3/4" x 3" (2.0 x 7.5 cm)',  perMeterRun: 16.66, thickIn: 1, widthIn: 3 },
-        '4': { label: '3/4" x 4" (2.0 x 10.0 cm)', perMeterRun: 12.20, thickIn: 1, widthIn: 4 },
-        '5': { label: '3/4" x 5" (2.0 x 12.5 cm)', perMeterRun: 9.34,  thickIn: 1, widthIn: 5 },
-        '6': { label: '3/4" x 6" (2.0 x 15.0 cm)', perMeterRun: 7.70,  thickIn: 1, widthIn: 6 }
+        '3': { label: '3/4" x 3" (0.020 x 0.075 m)',  perMeterRun: 16.66, thickIn: 1, widthIn: 3 },
+        '4': { label: '3/4" x 4" (0.020 x 0.100 m)', perMeterRun: 12.20, thickIn: 1, widthIn: 4 },
+        '5': { label: '3/4" x 5" (0.020 x 0.125 m)', perMeterRun: 9.34,  thickIn: 1, widthIn: 5 },
+        '6': { label: '3/4" x 6" (0.020 x 0.150 m)', perMeterRun: 7.70,  thickIn: 1, widthIn: 6 }
       },
 
       // Table 4-2: Siding Wood Board
       sidingTable: {
-        '6': { label: '6" (15 cm) Siding Board', perMeterRun: 7.41, bdftPerSqm: 13.65, widthIn: 6 },
-        '8': { label: '8" (20 cm) Siding Board', perMeterRun: 5.55, bdftPerSqm: 13.55, widthIn: 8 }
+        '6': { label: '6" (0.15 m) Siding Board', perMeterRun: 7.41, bdftPerSqm: 13.65, widthIn: 6 },
+        '8': { label: '8" (0.20 m) Siding Board', perMeterRun: 5.55, bdftPerSqm: 13.55, widthIn: 8 }
       },
 
       // Table 4-3: Board Foot of Studs and Nailing Joist per Sq.M.
@@ -2485,15 +2341,6 @@
       calcSlab();
     }
 
-    function setLiveBreakdown(id, label, totalText, formulaText) {
-      const lblEl = document.getElementById(`live-lbl-${id}`);
-      const valEl = document.getElementById(`live-val-${id}`);
-      const fmlEl = document.getElementById(`live-formula-${id}`);
-      if (lblEl) lblEl.textContent = label;
-      if (valEl) valEl.textContent = totalText;
-      if (fmlEl) fmlEl.textContent = formulaText;
-    }
-
     function calcSlab() {
       const L = Math.max(0, parseFloat(document.getElementById('slab-length').value) || 0);
       const W = Math.max(0, parseFloat(document.getElementById('slab-width').value) || 0);
@@ -2505,8 +2352,7 @@
       const steps = [];
 
       if (state.slabMethod === 'volume') {
-        const tCm = Math.max(0, parseFloat(document.getElementById('slab-thickness-cm').value) || 0);
-        const tM = tCm / 100;
+        const tM = Math.max(0, parseFloat(document.getElementById('slab-thickness-m').value) || 0);
         const unitVol = tM * W * L;
         const totalVol = unitVol * qty;
         const mix = FAJARDO_DATA.concreteMixes[mixClass];
@@ -2516,11 +2362,12 @@
         sandExact   = totalVol * mix.sand;
         gravelExact = totalVol * mix.gravel;
 
-        steps.push(`Convert thickness: <code>${fmtNum(tCm, 1)} cm &divide; 100 = ${fmtNum(tM, 3)} m</code>.`);
+        steps.push(`Thickness is already in meters: <code>${fmtNum(tM, 3)} m</code>.`);
         steps.push(`Net Concrete Volume: <code>${fmtNum(tM, 3)} m &times; ${fmtNum(W)} m &times; ${fmtNum(L)} m${qty > 1 ? ` &times; ${qty} units` : ''} = <strong>${fmtNum(totalVol, 3)} cu.m.</strong></code>`);
         steps.push(`Refer to <strong>Table 1-2 (${mix.label}, ${state.bagWeight} kg cement)</strong>: Cement = <code>${fmtNum(totalVol, 3)} &times; ${cFactor} = ${fmtNum(cementExact, 2)} bags</code>; Sand = <code>${fmtNum(totalVol, 3)} &times; 0.50 = ${fmtNum(sandExact, 2)} cu.m.</code>; Gravel = <code>${fmtNum(totalVol, 3)} &times; 1.00 = ${fmtNum(gravelExact, 2)} cu.m.</code>`);
       } else {
         const tKey = document.getElementById('slab-thickness-table').value;
+        const tMetersDisplay = fmtNum(parseFloat(tKey) / 100, 3);
         const row = FAJARDO_DATA.slabAreaTable[tKey];
         const totalArea = L * W * qty;
         const cFactor = row[bagKey][mixClass];
@@ -2530,31 +2377,8 @@
         gravelExact = totalArea * row.gravel;
 
         steps.push(`Solve for Total Slab Area: <code>${fmtNum(L)} m &times; ${fmtNum(W)} m${qty > 1 ? ` &times; ${qty} units` : ''} = <strong>${fmtNum(totalArea, 2)} sq.m.</strong></code>`);
-        steps.push(`Refer to <strong>Table 1-3 (${tKey} cm thick, Class ${mixClass}, ${state.bagWeight} kg cement)</strong>: Multipliers per sq.m. = <code>${cFactor} bags</code> cement, <code>${row.sand} cu.m.</code> sand, <code>${row.gravel} cu.m.</code> gravel.`);
+        steps.push(`Refer to <strong>Table 1-3 (${tMetersDisplay} m thick, Class ${mixClass}, ${state.bagWeight} kg cement)</strong>: Multipliers per sq.m. = <code>${cFactor} bags</code> cement, <code>${row.sand} cu.m.</code> sand, <code>${row.gravel} cu.m.</code> gravel.`);
         steps.push(`Multiply Area by Table 1-3 factors: Cement = <code>${fmtNum(cementExact, 2)} bags</code>; Sand = <code>${fmtNum(sandExact, 2)} cu.m.</code>; Gravel = <code>${fmtNum(gravelExact, 2)} cu.m.</code>`);
-      }
-
-      if (state.slabMethod === 'volume') {
-        const tCm = Math.max(0, parseFloat(document.getElementById('slab-thickness-cm').value) || 0);
-        const tM = tCm / 100;
-        const totalVol = L * W * tM * qty;
-        setLiveBreakdown(
-          'slab',
-          'Total Volume & Breakdown',
-          `${fmtNum(totalVol, 2)} cu.m`,
-          `V = ${fmtNum(L)} m × ${fmtNum(W)} m × ${fmtNum(tM, 2)} m × ${qty} = ${fmtNum(totalVol, 2)} cu.m`
-        );
-      } else {
-        const tKey = document.getElementById('slab-thickness-table').value;
-        const tM = parseFloat(tKey) / 100;
-        const totalArea = L * W * qty;
-        const equivVol = totalArea * tM;
-        setLiveBreakdown(
-          'slab',
-          'Total Area & Volume Breakdown',
-          `${fmtNum(totalArea, 2)} sq.m (${fmtNum(equivVol, 2)} cu.m)`,
-          `A = ${fmtNum(L)} m × ${fmtNum(W)} m × ${qty} = ${fmtNum(totalArea, 2)} sq.m | V = ${fmtNum(totalArea, 2)} × ${fmtNum(tM, 3)} m = ${fmtNum(equivVol, 2)} cu.m`
-        );
       }
 
       const cementOrder = practicalOrder(cementExact, 'bags');
@@ -2632,16 +2456,6 @@
         steps.push(`Refer to <strong>Table 1-2 (${mix.label}, ${state.bagWeight} kg cement)</strong>: Cement = <code>${fmtNum(cementExact, 2)} bags</code>; Sand = <code>${fmtNum(sandExact, 3)} cu.m.</code>; Gravel = <code>${fmtNum(gravelExact, 3)} cu.m.</code>`);
       }
 
-      const secW = method === 'linear' ? parseFloat(document.getElementById('cb-size-preset').value.split('x')[0]) / 100 : (Math.max(0, parseFloat(document.getElementById('cb-dim1').value) || 0) / 100);
-      const secD = method === 'linear' ? parseFloat(document.getElementById('cb-size-preset').value.split('x')[1]) / 100 : (Math.max(0, parseFloat(document.getElementById('cb-dim2').value) || 0) / 100);
-      const cbTotalVol = secW * secD * lenPerMember * count;
-      setLiveBreakdown(
-        'colbeam',
-        'Total Volume & Breakdown',
-        `${fmtNum(cbTotalVol, 3)} cu.m`,
-        `V = ${fmtNum(secW, 2)} m × ${fmtNum(secD, 2)} m × ${fmtNum(lenPerMember)} m × ${count} pcs = ${fmtNum(cbTotalVol, 3)} cu.m`
-      );
-
       const cementOrder = practicalOrder(cementExact, 'bags');
       const sandOrder   = practicalOrder(sandExact, 'cum');
       const gravelOrder = practicalOrder(gravelExact, 'cum');
@@ -2668,9 +2482,9 @@
       const pw = Math.max(0, parseFloat(document.getElementById('pf-post-w').value) || 0) / 100;
       const pd = Math.max(0, parseFloat(document.getElementById('pf-post-d').value) || 0) / 100;
       const ph = Math.max(0, parseFloat(document.getElementById('pf-post-h').value) || 0);
-      const fl = Math.max(0, parseFloat(document.getElementById('pf-ftg-l').value) || 0) / 100;
-      const fw = Math.max(0, parseFloat(document.getElementById('pf-ftg-w').value) || 0) / 100;
-      const ft = Math.max(0, parseFloat(document.getElementById('pf-ftg-t').value) || 0) / 100;
+      const fl = Math.max(0, parseFloat(document.getElementById('pf-ftg-l').value) || 0);
+      const fw = Math.max(0, parseFloat(document.getElementById('pf-ftg-w').value) || 0);
+      const ft = Math.max(0, parseFloat(document.getElementById('pf-ftg-t').value) || 0);
       const count = Math.max(1, parseInt(document.getElementById('pf-count').value) || 1);
       const mixClass = document.getElementById('pf-class').value;
 
@@ -2684,13 +2498,6 @@
       const cementExact = totalVol * cFactor;
       const sandExact   = totalVol * mix.sand;
       const gravelExact = totalVol * mix.gravel;
-
-      setLiveBreakdown(
-        'postfooting',
-        'Total Volume & Breakdown',
-        `${fmtNum(totalVol, 3)} cu.m`,
-        `V = ${count} × [(${fmtNum(pw, 2)}×${fmtNum(pd, 2)}×${fmtNum(ph, 2)}) + (${fmtNum(fl, 2)}×${fmtNum(fw, 2)}×${fmtNum(ft, 2)})] = ${fmtNum(volPosts, 3)} + ${fmtNum(volFtgs, 3)} = ${fmtNum(totalVol, 3)} cu.m`
-      );
 
       const cementOrder = practicalOrder(cementExact, 'bags');
       const sandOrder   = practicalOrder(sandExact, 'cum');
@@ -2771,15 +2578,6 @@
         steps.push(`Multiply by <strong>Table 1-2 (${mix.label}, ${state.bagWeight} kg)</strong>: Cement = <code>${fmtNum(cementExact, 2)} bags</code>; Sand = <code>${fmtNum(sandExact, 3)} cu.m.</code>; Gravel = <code>${fmtNum(gravelExact, 3)} cu.m.</code>`);
       }
 
-      const rCircM = (parseFloat(diaCm) / 100) / 2;
-      const circTotalVol = 3.1416 * rCircM * rCircM * h * count;
-      setLiveBreakdown(
-        'circular',
-        'Total Volume & Breakdown',
-        `${fmtNum(circTotalVol, 3)} cu.m`,
-        `V = π × (${fmtNum(rCircM, 3)} m)² × ${fmtNum(h)} m × ${count} pcs = ${fmtNum(circTotalVol, 3)} cu.m`
-      );
-
       const cementOrder = practicalOrder(cementExact, 'bags');
       const sandOrder   = practicalOrder(sandExact, 'cum');
       const gravelOrder = practicalOrder(gravelExact, 'cum');
@@ -2813,16 +2611,6 @@
       const cementExact = totalKg / state.bagWeight;
       const sandExact   = pipe.sand * count;
       const gravelExact = pipe.gravel * count;
-
-      const rInnerM = (pipe.d / 100) / 2;
-      const rOuterM = (pipe.D / 100) / 2;
-      const shellVol = 3.1416 * (rOuterM * rOuterM - rInnerM * rInnerM) * 1.0 * count;
-      setLiveBreakdown(
-        'pipes',
-        'Total Run & Shell Volume',
-        `${fmtNum(count, 2)} lin.m (${fmtNum(shellVol, 3)} cu.m)`,
-        `L = ${count} pcs × 1.00 m = ${fmtNum(count, 2)} m | V_shell = π × (${fmtNum(rOuterM, 3)}² − ${fmtNum(rInnerM, 3)}²) × ${count} = ${fmtNum(shellVol, 3)} cu.m`
-      );
 
       const cementOrder = practicalOrder(cementExact, 'bags');
       const sandOrder   = practicalOrder(sandExact, 'cum');
@@ -2926,15 +2714,6 @@
         }
       }
 
-      const wallThickM = parseFloat(sizeKey.split('x')[0]) / 100;
-      const grossWallVol = netArea * wallThickM;
-      setLiveBreakdown(
-        'chbwall',
-        'Net Wall Area & Volume Breakdown',
-        `${fmtNum(netArea, 2)} sq.m (${fmtNum(grossWallVol, 2)} cu.m)`,
-        `A = (${fmtNum(L)} m × ${fmtNum(H)} m)${openings > 0 ? ` − ${fmtNum(openings)} m²` : ''} = ${fmtNum(netArea, 2)} sq.m | V_wall = ${fmtNum(netArea, 2)} × ${fmtNum(wallThickM, 2)} m = ${fmtNum(grossWallVol, 2)} cu.m`
-      );
-
       const cementExact = mortarCement + plasterCement;
       const sandExact   = mortarSand + plasterSand;
       const cementOrder = practicalOrder(cementExact, 'bags');
@@ -2950,8 +2729,11 @@
           { label: 'Sand (Fine Agg.)', orderPrefix: 'say', orderDisplay: fmtNum(sandOrder, sandOrder % 1 === 0 ? 0 : 1), unit: 'm³', exactDisplay: `${fmtNum(sandExact, 3)} cu.m.`, theme: 'slate', cost: sandOrder * state.rates.sand }
         ],
         steps,
+        notes: pFaces > 0
+          ? `Breakdown — Cement: <code>${fmtNum(mortarCement, 2)} bags</code> (mortar) + <code>${fmtNum(plasterCement, 2)} bags</code> (plaster) = <code>${fmtNum(cementExact, 2)} bags</code>. Sand: <code>${fmtNum(mortarSand, 3)}</code> + <code>${fmtNum(plasterSand, 3)}</code> = <code>${fmtNum(sandExact, 3)} cu.m.</code>`
+          : `Unplastered wall — includes block laying mortar and hollow core cell filler.`,
         bomItems: {
-          description: `Ch.2 CHB Wall (${sizeKey}cm, ${fmtNum(netArea, 1)}m²)`,
+          description: `Ch.2 CHB Wall (${sizeKey}cm, ${fmtNum(netArea, 1)}m², Cl.${mClass})`,
           cementExact, cementOrder, sandExact, sandOrder, gravelExact: 0, gravelOrder: 0,
           chbExact, chbOrder, rebarKgExact: 0, rebarKgOrder: 0, tieWireExact: 0, tieWireOrder: 0, bdftExact: 0, bdftOrder: 0
         }
@@ -2959,8 +2741,7 @@
     }
 
     function toggleChbFootingMethod() {
-      const method = document.getElementById('chbf-method').value;
-      const isLinear = method === 'linear';
+      const isLinear = document.getElementById('chbf-method').value === 'linear';
       document.getElementById('chbf-preset-wrap').classList.toggle('hidden', !isLinear);
       document.getElementById('chbf-custom-wrap').classList.toggle('hidden', isLinear);
       document.getElementById('opt-chbf-aa').disabled = isLinear;
@@ -2975,13 +2756,13 @@
       const L = Math.max(0, parseFloat(document.getElementById('chbf-length').value) || 0);
       const mixClass = document.getElementById('chbf-class').value;
 
-      let cementExact = 0, sandExact = 0, gravelExact = 0, dimLabel = '';
+      let cementExact = 0, sandExact = 0, gravelExact = 0, descSize = '';
       const steps = [];
 
       if (method === 'linear') {
         const key = document.getElementById('chbf-size-preset').value;
         const row = FAJARDO_DATA.chbFootingTable[key];
-        dimLabel = `${row.t} × ${row.w} cm`;
+        descSize = `${fmtNum(row.t / 100, 2)}m × ${fmtNum(row.w / 100, 2)}m (${row.t}×${row.w}cm)`;
         const colKey = `c${state.bagWeight}${mixClass}`;
         const cFactor = row[colKey];
 
@@ -2989,33 +2770,23 @@
         sandExact   = L * row.sand;
         gravelExact = L * row.gravel;
 
-        steps.push(`Refer to <strong>Table 2-3 (${dimLabel}, Class ${mixClass}, ${state.bagWeight} kg)</strong>: Cement = <code>${cFactor} bags/m</code>; Sand = <code>${row.sand} cu.m./m</code>; Gravel = <code>${row.gravel} cu.m./m</code>.`);
-        steps.push(`Multiply by Total Length (${fmtNum(L)} m): Cement = <code>${fmtNum(cementExact, 2)} bags</code>; Sand = <code>${fmtNum(sandExact, 3)} cu.m.</code>; Gravel = <code>${fmtNum(gravelExact, 3)} cu.m.</code>`);
+        steps.push(`Refer to <strong>Table 2-3 (t=${fmtNum(row.t/100, 2)} m, w=${fmtNum(row.w/100, 2)} m, Class ${mixClass}, ${state.bagWeight} kg)</strong> per linear meter.`);
+        steps.push(`Multiply by Total Footing Length (<code>${fmtNum(L, 2)} m</code>): Cement = <code>${fmtNum(L, 2)} &times; ${cFactor} = ${fmtNum(cementExact, 2)} bags</code>; Sand = <code>${fmtNum(sandExact, 3)} cu.m.</code>; Gravel = <code>${fmtNum(gravelExact, 3)} cu.m.</code>`);
       } else {
-        const t = Math.max(0, parseFloat(document.getElementById('chbf-t').value) || 0);
-        const w = Math.max(0, parseFloat(document.getElementById('chbf-w').value) || 0);
-        dimLabel = `${t} × ${w} cm`;
-        const totalVol = (t / 100) * (w / 100) * L;
+        const tM = Math.max(0, parseFloat(document.getElementById('chbf-t').value) || 0);
+        const wM = Math.max(0, parseFloat(document.getElementById('chbf-w').value) || 0);
+        descSize = `${fmtNum(tM, 2)}m × ${fmtNum(wM, 2)}m`;
+        const vol = tM * wM * L;
         const mix = FAJARDO_DATA.concreteMixes[mixClass];
         const cFactor = state.bagWeight === 40 ? mix.c40 : mix.c50;
 
-        cementExact = totalVol * cFactor;
-        sandExact   = totalVol * mix.sand;
-        gravelExact = totalVol * mix.gravel;
+        cementExact = vol * cFactor;
+        sandExact   = vol * mix.sand;
+        gravelExact = vol * mix.gravel;
 
-        steps.push(`Footing Volume: <code>${fmtNum(t/100, 2)} m &times; ${fmtNum(w/100, 2)} m &times; ${fmtNum(L)} m = <strong>${fmtNum(totalVol, 3)} cu.m.</strong></code>`);
+        steps.push(`Footing Volume: <code>${fmtNum(tM, 2)} m &times; ${fmtNum(wM, 2)} m &times; ${fmtNum(L, 2)} m = <strong>${fmtNum(vol, 3)} cu.m.</strong></code>`);
         steps.push(`Multiply by <strong>Table 1-2 (${mix.label}, ${state.bagWeight} kg)</strong>: Cement = <code>${fmtNum(cementExact, 2)} bags</code>; Sand = <code>${fmtNum(sandExact, 3)} cu.m.</code>; Gravel = <code>${fmtNum(gravelExact, 3)} cu.m.</code>`);
       }
-
-      const ftgTm = method === 'linear' ? FAJARDO_DATA.chbFootingTable[document.getElementById('chbf-size-preset').value].t / 100 : (Math.max(0, parseFloat(document.getElementById('chbf-t').value) || 0) / 100);
-      const ftgWm = method === 'linear' ? FAJARDO_DATA.chbFootingTable[document.getElementById('chbf-size-preset').value].w / 100 : (Math.max(0, parseFloat(document.getElementById('chbf-w').value) || 0) / 100);
-      const ftgTotalVol = ftgTm * ftgWm * L;
-      setLiveBreakdown(
-        'chbfooting',
-        'Total Volume & Breakdown',
-        `${fmtNum(ftgTotalVol, 3)} cu.m`,
-        `V = ${fmtNum(ftgTm, 2)} m × ${fmtNum(ftgWm, 2)} m × ${fmtNum(L)} m = ${fmtNum(ftgTotalVol, 3)} cu.m`
-      );
 
       const cementOrder = practicalOrder(cementExact, 'bags');
       const sandOrder   = practicalOrder(sandExact, 'cum');
@@ -3024,7 +2795,7 @@
       renderResultCard('result-ch2-chbfooting', {
         scopeKey: 'ch2-chbfooting',
         reference: method === 'linear' ? 'SEC. 2-1 • TABLE 2-3 (LINEAR METER METHOD)' : 'SEC. 2-1 • TABLE 1-2 (VOLUME METHOD)',
-        title: `CHB Continuous Footing (${dimLabel}, L=${fmtNum(L)}m, Class ${mixClass})`,
+        title: `CHB Continuous Footing (${descSize}, ${fmtNum(L, 2)}m, Class ${mixClass})`,
         cards: [
           { label: `Cement (${state.bagWeight} kg/bag)`, orderPrefix: 'say', orderDisplay: cementOrder.toLocaleString(), unit: 'bags', exactDisplay: `${fmtNum(cementExact, 2)} bags`, theme: 'amber', cost: cementOrder * state.rates.cement },
           { label: 'Sand (Fine Agg.)', orderPrefix: 'say', orderDisplay: fmtNum(sandOrder, sandOrder % 1 === 0 ? 0 : 1), unit: 'm³', exactDisplay: `${fmtNum(sandExact, 3)} cu.m.`, theme: 'slate', cost: sandOrder * state.rates.sand },
@@ -3032,7 +2803,7 @@
         ],
         steps,
         bomItems: {
-          description: `Ch.2 CHB Footing (${dimLabel}, L=${fmtNum(L)}m, Class ${mixClass})`,
+          description: `Ch.2 CHB Footing (${descSize} × ${fmtNum(L, 1)}m, Cl.${mixClass})`,
           cementExact, cementOrder, sandExact, sandOrder, gravelExact, gravelOrder,
           chbExact: 0, chbOrder: 0, rebarKgExact: 0, rebarKgOrder: 0, tieWireExact: 0, tieWireOrder: 0, bdftExact: 0, bdftOrder: 0
         }
@@ -3043,72 +2814,59 @@
       const stoneKey = document.getElementById('adobe-stone-size').value;
       const mixClass = document.getElementById('adobe-class').value;
       const wallArea = Math.max(0, parseFloat(document.getElementById('adobe-wall-area').value) || 0);
-      const pFaces = parseInt(document.getElementById('adobe-plaster-faces').value) || 0;
-      const bKey = document.getElementById('adobe-buttress-size').value;
-      const bHt = Math.max(0, parseFloat(document.getElementById('adobe-buttress-ht').value) || 0);
-      const extraStones = Math.max(0, parseInt(document.getElementById('adobe-extra-stones').value) || 0);
-      const bagKey = state.bagWeight === 40 ? 'c40' : 'c50';
+      const pFaces   = parseInt(document.getElementById('adobe-plaster-faces').value) || 0;
+      const buttKey  = document.getElementById('adobe-buttress-size').value;
+      const buttHt   = Math.max(0, parseFloat(document.getElementById('adobe-buttress-ht').value) || 0);
+      const extraSt  = Math.max(0, parseInt(document.getElementById('adobe-extra-stones').value) || 0);
+      const bagKey   = state.bagWeight === 40 ? 'c40' : 'c50';
 
       const wRow = FAJARDO_DATA.adobeWallTable[stoneKey];
-      const bRow = FAJARDO_DATA.adobeButtressTable[bKey];
+      const bRow = FAJARDO_DATA.adobeButtressTable[buttKey];
 
-      const wallStones = wallArea * wRow.pcs;
-      const buttressStones = (bHt * bRow.stonesPerM) + extraStones;
-      const totalStonesExact = wallStones + buttressStones;
-      const totalStonesOrder = practicalOrder(totalStonesExact, 'pcs');
+      const wallStones   = wallArea * wRow.pcs;
+      const buttStones   = buttHt * bRow.stonesPerM;
+      const stonesExact  = wallStones + buttStones + extraSt;
+      const stonesOrder  = practicalOrder(stonesExact, 'pcs');
 
-      // Wall mortar (Table 2-10)
-      const wCement = wallArea * wRow[bagKey][mixClass];
-      const wSand   = wallArea * wRow.sand;
+      const wallCement   = wallArea * wRow[bagKey][mixClass];
+      const wallSand     = wallArea * wRow.sand;
 
-      // Buttress & footing mortar (Table 2-11)
-      const bCement = buttressStones * bRow[bagKey][mixClass];
-      const bSand   = buttressStones * bRow.sand;
+      const buttCement   = buttHt * bRow[bagKey][mixClass];
+      const buttSand     = buttHt * bRow.sand;
 
-      // Plastering (Table 2-12)
-      let pCement = 0, pSand = 0;
+      let plasterCement = 0, plasterSand = 0;
       if (pFaces > 0) {
-        const pRow = pFaces === 1 ? FAJARDO_DATA.adobePlasterTable.one : FAJARDO_DATA.adobePlasterTable.two;
-        pCement = wallArea * pRow[bagKey][mixClass];
-        pSand   = wallArea * pRow.sand * pFaces;
+        const pKey = pFaces === 1 ? 'one' : 'two';
+        const pRow = FAJARDO_DATA.adobePlasterTable[pKey];
+        plasterCement = wallArea * pRow[bagKey][mixClass];
+        plasterSand   = wallArea * pRow.sand;
       }
 
-      const cementExact = wCement + bCement + pCement;
-      const sandExact   = wSand + bSand + pSand;
+      const cementExact = wallCement + buttCement + plasterCement;
+      const sandExact   = wallSand + buttSand + plasterSand;
       const cementOrder = practicalOrder(cementExact, 'bags');
       const sandOrder   = practicalOrder(sandExact, 'cum');
 
-      const steps = [
-        `Wall Adobe Stones (Table 2-10, ${wRow.pcs}/m²): <code>${fmtNum(wallArea, 2)} m² &times; ${wRow.pcs} = <strong>${fmtNum(wallStones, 1)} pcs</strong></code>.`,
-        `Buttress &amp; Footing Stones (Table 2-11, ${bKey} cm @ ${bRow.stonesPerM}/m): <code>(${fmtNum(bHt, 2)} m &times; ${bRow.stonesPerM}) + ${extraStones} footing stones = <strong>${fmtNum(buttressStones, 0)} pcs</strong></code>.`,
-        `Wall &amp; Buttress Mortar (Class ${mixClass}, ${state.bagWeight} kg): Wall = <code>${fmtNum(wCement, 2)} bags</code> + Buttress/Footing = <code>${fmtNum(bCement, 2)} bags</code>; Sand = <code>${fmtNum(wSand + bSand, 3)} cu.m.</code>`,
-        pFaces > 0
-          ? `Plastering (${pFaces} face${pFaces > 1 ? 's' : ''}, Table 2-12 Class ${mixClass}): Cement = <code>${fmtNum(pCement, 2)} bags</code>; Sand = <code>${fmtNum(pSand, 3)} cu.m.</code>`
-          : `Plastering: None (exposed natural adobe stone texture).`
-      ];
-
-      setLiveBreakdown(
-        'adobe',
-        'Total Scope & Stone Breakdown',
-        `${fmtNum(wallArea, 2)} sq.m | ${totalStonesOrder} pcs`,
-        `Wall = ${fmtNum(wallArea, 2)} sq.m × ${wRow.pcs}/m² (${fmtNum(wallStones, 1)} pcs) + Buttress/Ftg (${fmtNum(buttressStones, 0)} pcs) = ${fmtNum(totalStonesExact, 1)} stones`
-      );
-
       renderResultCard('result-ch2-adobe', {
         scopeKey: 'ch2-adobe',
-        reference: 'SEC. 2-4 • TABLES 2-10, 2-11 & 2-12 (ADOBE MASONRY)',
-        title: `Adobe Stone Fence & Buttress (${stoneKey} cm, Class ${mixClass})`,
+        reference: 'SEC. 2-4 • TABLES 2-10, 2-11 & 2-12',
+        title: `Adobe Wall & Buttress (${stoneKey} cm, ${fmtNum(wallArea, 2)} m², Cl. ${mixClass})`,
         cards: [
-          { label: 'Adobe Stones', orderPrefix: 'say', orderDisplay: totalStonesOrder.toLocaleString(), unit: 'pcs', exactDisplay: `${fmtNum(totalStonesExact, 1)} pcs`, theme: 'blue', cost: totalStonesOrder * state.rates.chb },
+          { label: `Adobe Stones (${stoneKey})`, orderPrefix: '', orderDisplay: stonesOrder.toLocaleString(), unit: 'pcs', exactDisplay: `${fmtNum(stonesExact, 1)} pcs`, theme: 'blue', cost: stonesOrder * state.rates.chb },
           { label: `Cement (${state.bagWeight} kg/bag)`, orderPrefix: 'say', orderDisplay: cementOrder.toLocaleString(), unit: 'bags', exactDisplay: `${fmtNum(cementExact, 2)} bags`, theme: 'amber', cost: cementOrder * state.rates.cement },
           { label: 'Sand (Fine Agg.)', orderPrefix: 'say', orderDisplay: fmtNum(sandOrder, sandOrder % 1 === 0 ? 0 : 1), unit: 'm³', exactDisplay: `${fmtNum(sandExact, 3)} cu.m.`, theme: 'slate', cost: sandOrder * state.rates.sand }
         ],
-        steps,
+        steps: [
+          `<strong>Wall Stones (Table 2-10, ${wRow.pcs} pcs/m&sup2;):</strong> <code>${fmtNum(wallArea, 2)} &times; ${wRow.pcs} = ${fmtNum(wallStones, 1)} pcs</code>; Mortar = <code>${fmtNum(wallCement, 2)} bags</code> cement, <code>${fmtNum(wallSand, 3)} cu.m.</code> sand.`,
+          `<strong>Buttresses &amp; Footing Stones (Table 2-11, ${buttKey} cm @ ${bRow.stonesPerM}/m):</strong> <code>(${fmtNum(buttHt, 2)} m &times; ${bRow.stonesPerM}) + ${extraSt} footing = ${fmtNum(buttStones + extraSt, 1)} pcs</code>; Mortar = <code>${fmtNum(buttCement, 2)} bags</code> cement, <code>${fmtNum(buttSand, 3)} cu.m.</code> sand.`,
+          pFaces > 0
+            ? `<strong>Plastering (Table 2-12, ${pFaces} face${pFaces > 1 ? 's' : ''}, Class ${mixClass}):</strong> Cement = <code>${fmtNum(plasterCement, 2)} bags</code>; Sand = <code>${fmtNum(plasterSand, 3)} cu.m.</code>`
+            : `No plastering selected.`
+        ],
         bomItems: {
-          description: `Ch.2 Adobe Wall & Buttress (${stoneKey}cm, Class ${mixClass})`,
+          description: `Ch.2 Adobe Wall/Buttress (${stoneKey}cm, ${fmtNum(wallArea, 1)}m², Cl.${mixClass})`,
           cementExact, cementOrder, sandExact, sandOrder, gravelExact: 0, gravelOrder: 0,
-          chbExact: totalStonesExact, chbOrder: totalStonesOrder,
-          rebarKgExact: 0, rebarKgOrder: 0, tieWireExact: 0, tieWireOrder: 0, bdftExact: 0, bdftOrder: 0
+          chbExact: stonesExact, chbOrder: stonesOrder, rebarKgExact: 0, rebarKgOrder: 0, tieWireExact: 0, tieWireOrder: 0, bdftExact: 0, bdftOrder: 0
         }
       });
     }
@@ -3116,309 +2874,273 @@
     // =========================================================================
     // CHAPTER 3 CALCULATORS (3A–3E)
     // =========================================================================
+    function getRebarKg(dia, commLen) {
+      const dStr = String(dia);
+      const lStr = Number(commLen).toFixed(1);
+      if (FAJARDO_DATA.rebarWeights[dStr] && FAJARDO_DATA.rebarWeights[dStr][lStr]) {
+        return FAJARDO_DATA.rebarWeights[dStr][lStr];
+      }
+      // Fallback formula w = 0.006165 * d^2 * L
+      return 0.006165 * Number(dia) * Number(dia) * Number(commLen);
+    }
+
     function calcChbReinf() {
       const area = Math.max(0, parseFloat(document.getElementById('chbr-area').value) || 0);
       const dia = document.getElementById('chbr-bar-dia').value;
-      const vSpace = document.getElementById('chbr-vert-spacing').value;
-      const hLayers = document.getElementById('chbr-horiz-layers').value;
+      const vSp = document.getElementById('chbr-vert-spacing').value;
+      const hLay = document.getElementById('chbr-horiz-layers').value;
       const barLen = document.getElementById('chbr-bar-len').value;
       const tieLen = document.getElementById('chbr-tie-len').value;
 
-      const vFactor = FAJARDO_DATA.chbRebarTable.vert[vSpace].perSqm;
-      const hFactor = FAJARDO_DATA.chbRebarTable.horiz[hLayers].perSqm;
-      const vMeters = area * vFactor;
-      const hMeters = area * hFactor;
-      const totalMeters = vMeters + hMeters;
-
-      const lenFloat = parseFloat(barLen);
-      const vBars = Math.ceil((vMeters / lenFloat) - 1e-9);
-      const hBars = Math.ceil((hMeters / lenFloat) - 1e-9);
-      const totalBars = vBars + hBars;
-
-      const wtPerBar = FAJARDO_DATA.rebarWeights[dia][barLen];
-      const rebarKgExact = totalBars * wtPerBar;
-      const rebarKgOrder = Math.ceil(rebarKgExact - 1e-9);
-
       const chbCount = area * 12.5;
-      const tieKey = `${vSpace}-${hLayers}`;
-      const tieFactor = FAJARDO_DATA.chbTieWireTable[tieKey][`t${tieLen}`];
-      const tieWireExact = chbCount * tieFactor;
-      const tieWireOrder = Math.ceil(tieWireExact - 1e-9);
+      const vRow = FAJARDO_DATA.chbRebarTable.vert[vSp];
+      const hRow = FAJARDO_DATA.chbRebarTable.horiz[hLay];
 
-      setLiveBreakdown(
-        'chbreinf',
-        'Total Rebar Length & Breakdown',
-        `${fmtNum(totalMeters, 2)} lin.m (${totalBars} pcs)`,
-        `L = (${fmtNum(area, 2)} m² × ${vFactor} V) + (${fmtNum(area, 2)} m² × ${hFactor} H) = ${fmtNum(vMeters, 2)} + ${fmtNum(hMeters, 2)} = ${fmtNum(totalMeters, 2)} m`
-      );
+      const vertMeters  = chbCount * vRow.perBlock;
+      const horizMeters = chbCount * hRow.perBlock;
+      const totalMeters = vertMeters + horizMeters;
+
+      const barsExact = totalMeters / parseFloat(barLen);
+      const barsOrder = practicalOrder(barsExact, 'pcs');
+      const kgPerBar  = getRebarKg(dia, barLen);
+      const rebarKgExact = barsExact * kgPerBar;
+      const rebarKgOrder = barsOrder * kgPerBar;
+
+      const twKey = `${vSp}-${hLay}`;
+      const twFactor = FAJARDO_DATA.chbTieWireTable[twKey][tieLen === '25' ? 't25' : 't30'];
+      const tieWireExact = chbCount * twFactor;
+      const tieWireOrder = practicalOrder(tieWireExact, 'kg');
 
       renderResultCard('result-ch3-chbreinf', {
         scopeKey: 'ch3-chbreinf',
         reference: 'SEC. 3-4 & 3-5 • TABLES 3-1, 3-4 & 3-5',
-        title: `CHB Reinforcement (${area} m², ${dia}mm @ ${vSpace}cm V / ${hLayers} layers H)`,
+        title: `CHB Reinforcement (${dia}mm @ ${vSp}cm V / ${hLay}-layer H, ${barLen}m bars)`,
         cards: [
-          { label: `${dia}mm × ${barLen}m Rebar`, orderPrefix: '', orderDisplay: totalBars.toLocaleString(), unit: 'pcs', exactDisplay: `${vBars} vert + ${hBars} horiz (${fmtNum(totalMeters, 2)} m)`, theme: 'rose', cost: 0 },
-          { label: 'Total Steel Weight', orderPrefix: 'say', orderDisplay: rebarKgOrder.toLocaleString(), unit: 'kg', exactDisplay: `${fmtNum(rebarKgExact, 2)} kg (${wtPerBar} kg/pc)`, theme: 'slate', cost: rebarKgOrder * state.rates.rebar },
-          { label: `No. 16 G.I. Tie Wire (${tieLen}cm)`, orderPrefix: 'say', orderDisplay: tieWireOrder.toLocaleString(), unit: 'kg', exactDisplay: `${fmtNum(tieWireExact, 2)} kg`, theme: 'amber', cost: tieWireOrder * state.rates.tiewire }
+          { label: `${dia}mm Rebars (${barLen}m)`, orderPrefix: 'say', orderDisplay: barsOrder.toLocaleString(), unit: 'pcs', exactDisplay: `${fmtNum(barsExact, 2)} pcs (${fmtNum(totalMeters, 2)} m)`, theme: 'rose', cost: rebarKgOrder * state.rates.rebar },
+          { label: 'Total Steel Weight', orderPrefix: '≈', orderDisplay: fmtNum(rebarKgOrder, 2), unit: 'kg', exactDisplay: `${fmtNum(rebarKgExact, 2)} kg @ ${fmtNum(kgPerBar, 2)} kg/pc`, theme: 'slate', cost: 0 },
+          { label: `No. 16 Tie Wire (${tieLen}cm)`, orderPrefix: 'say', orderDisplay: fmtNum(tieWireOrder, tieWireOrder % 1 === 0 ? 0 : 1), unit: 'kg', exactDisplay: `${fmtNum(tieWireExact, 3)} kg`, theme: 'amber', cost: tieWireOrder * state.rates.tiewire }
         ],
         steps: [
-          `Vertical Rebar (Table 3-4 @ ${vSpace} cm o.c.): <code>${fmtNum(area, 2)} m² &times; ${vFactor} = ${fmtNum(vMeters, 2)} m</code> &divide; ${barLen}m = <strong>${vBars} pcs</strong>.`,
-          `Horizontal Rebar (Table 3-4 @ every ${hLayers} layers): <code>${fmtNum(area, 2)} m² &times; ${hFactor} = ${fmtNum(hMeters, 2)} m</code> &divide; ${barLen}m = <strong>${hBars} pcs</strong>.`,
-          `Total Steel Order &amp; Weight (Table 3-1): <code>${vBars} + ${hBars} = <strong>${totalBars} pcs</strong></code> of ${dia}mm &times; ${barLen}m (&times; ${wtPerBar} kg/pc = <strong>${fmtNum(rebarKgExact, 2)} kg</strong>).`,
-          `No. 16 G.I. Tie Wire (Table 3-5, ${tieLen} cm cuts): <code>${fmtNum(chbCount, 0)} CHB &times; ${tieFactor} = <strong>${fmtNum(tieWireExact, 2)} kg</strong></code>.`
+          `CHB Count: <code>${fmtNum(area, 2)} m&sup2; &times; 12.5 = <strong>${fmtNum(chbCount, 0)} pcs</strong></code>.`,
+          `<strong>Table 3-4 Lengths:</strong> Vertical (${vSp} cm) = <code>${fmtNum(chbCount, 0)} &times; ${vRow.perBlock} = ${fmtNum(vertMeters, 2)} m</code>; Horizontal (every ${hLay} layers) = <code>${fmtNum(chbCount, 0)} &times; ${hRow.perBlock} = ${fmtNum(horizMeters, 2)} m</code>; Total = <code><strong>${fmtNum(totalMeters, 2)} m</strong></code>.`,
+          `Commercial Bars (${barLen} m): <code>${fmtNum(totalMeters, 2)} / ${barLen} = <strong>${fmtNum(barsExact, 2)} pcs</strong></code> &rarr; Order <code>${barsOrder} pcs</code> (${fmtNum(rebarKgOrder, 2)} kg per Table 3-1).`,
+          `Tie Wire (Table 3-5, ${tieLen} cm ties): <code>${fmtNum(chbCount, 0)} &times; ${twFactor} = <strong>${fmtNum(tieWireExact, 3)} kg</strong></code> &rarr; Order <code>${fmtNum(tieWireOrder, 1)} kg</code>.`
         ],
         bomItems: {
-          description: `Ch.3 CHB Rebar (${totalBars} pcs ${dia}mm×${barLen}m + Tie Wire)`,
-          cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0,
-          chbExact: 0, chbOrder: 0, rebarKgExact, rebarKgOrder, tieWireExact, tieWireOrder, bdftExact: 0, bdftOrder: 0
+          description: `Ch.3 CHB Rebar (${dia}mm × ${barLen}m, ${fmtNum(area, 1)}m²)`,
+          cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0, chbExact: 0, chbOrder: 0,
+          rebarKgExact, rebarKgOrder, tieWireExact, tieWireOrder, bdftExact: 0, bdftOrder: 0
         }
       });
     }
 
     function calcFootingReinf() {
-      const L = Math.max(0.2, parseFloat(document.getElementById('ftgr-l').value) || 1.5);
-      const W = Math.max(0.2, parseFloat(document.getElementById('ftgr-w').value) || 1.5);
+      const fL = Math.max(0.2, parseFloat(document.getElementById('ftgr-l').value) || 1.5);
+      const fW = Math.max(0.2, parseFloat(document.getElementById('ftgr-w').value) || 1.5);
       const count = Math.max(1, parseInt(document.getElementById('ftgr-count').value) || 1);
-      const barsPerWay = Math.max(2, parseInt(document.getElementById('ftgr-bars-per-way').value) || 13);
+      const barsPerWay = Math.max(2, parseInt(document.getElementById('ftgr-bars-per-way').value) || 4);
       const hookAllow = Math.max(0, parseFloat(document.getElementById('ftgr-hook-allow').value) || 0);
       const dia = document.getElementById('ftgr-dia').value;
-      const commLenStr = document.getElementById('ftgr-comm-len').value;
-      const commLen = parseFloat(commLenStr);
-      const tieCutCm = Math.max(15, parseFloat(document.getElementById('ftgr-tie-cut').value) || 25);
+      const commLen = parseFloat(document.getElementById('ftgr-comm-len').value);
+      const tieCutCm = Math.max(10, parseFloat(document.getElementById('ftgr-tie-cut').value) || 25);
 
-      // Net cut length deducting 7.5 cm concrete cover on both ends (0.15 m total)
-      const netCutL = Math.max(0.05, L - 0.15 + hookAllow);
-      const netCutW = Math.max(0.05, W - 0.15 + hookAllow);
+      // Cut length along Length L and Width W with 0.075 m cover each side (0.15 m total)
+      const cutLenL = Math.max(0.1, (fL - 0.15) + hookAllow);
+      const cutLenW = Math.max(0.1, (fW - 0.15) + hookAllow);
 
-      const cutsPerBarL = Math.max(1, Math.floor((commLen + 1e-9) / netCutL));
-      const cutsPerBarW = Math.max(1, Math.floor((commLen + 1e-9) / netCutW));
+      const cutsPerBarL = Math.max(1, Math.floor(commLen / cutLenL));
+      const cutsPerBarW = Math.max(1, Math.floor(commLen / cutLenW));
 
-      const totalCutBarsL = barsPerWay * count;
-      const totalCutBarsW = barsPerWay * count;
+      const totalCutsL = barsPerWay * count;
+      const totalCutsW = barsPerWay * count;
 
-      const orderBarsL = Math.ceil((totalCutBarsL / cutsPerBarL) - 1e-9);
-      const orderBarsW = Math.ceil((totalCutBarsW / cutsPerBarW) - 1e-9);
-      const totalOrderBars = orderBarsL + orderBarsW;
+      const commBarsL_Exact = totalCutsL / cutsPerBarL;
+      const commBarsW_Exact = totalCutsW / cutsPerBarW;
 
-      const wtPerBar = FAJARDO_DATA.rebarWeights[dia][commLenStr];
-      const rebarKgExact = totalOrderBars * wtPerBar;
-      const rebarKgOrder = Math.ceil(rebarKgExact - 1e-9);
+      const commBarsL_Order = Math.ceil(commBarsL_Exact - 1e-9);
+      const commBarsW_Order = Math.ceil(commBarsW_Exact - 1e-9);
 
-      // Tie Wire: intersections = barsPerWay * barsPerWay * count; 1 kg No. 16 GI = 53 meters
-      const totalIntersections = barsPerWay * barsPerWay * count;
-      const tieMeters = totalIntersections * (tieCutCm / 100);
-      const tieWireExact = tieMeters / 53.0;
-      const tieWireOrder = Math.ceil(tieWireExact - 1e-9);
+      const barsExact = commBarsL_Exact + commBarsW_Exact;
+      const barsOrder = commBarsL_Order + commBarsW_Order;
 
-      const ftgCutTotalM = (totalCutBarsL * netCutL) + (totalCutBarsW * netCutW);
-      setLiveBreakdown(
-        'ftgreinf',
-        'Total Cut Length & Breakdown',
-        `${fmtNum(ftgCutTotalM, 2)} lin.m (${totalOrderBars} pcs)`,
-        `L = ${count} ftgs × [(${barsPerWay} × ${fmtNum(netCutL, 2)}m) + (${barsPerWay} × ${fmtNum(netCutW, 2)}m)] = ${fmtNum(ftgCutTotalM, 2)} m`
-      );
+      const kgPerBar = getRebarKg(dia, commLen);
+      const rebarKgExact = barsExact * kgPerBar;
+      const rebarKgOrder = barsOrder * kgPerBar;
+
+      // Tie wire estimate: intersections per footing = barsPerWay * barsPerWay
+      const intersections = barsPerWay * barsPerWay * count;
+      const tieWireExact = (intersections * (tieCutCm / 100)) / 54.5; // ~54.5 m/kg No. 16 GI tie wire
+      const tieWireOrder = practicalOrder(tieWireExact, 'kg');
 
       renderResultCard('result-ch3-ftgreinf', {
         scopeKey: 'ch3-ftgreinf',
-        reference: 'SEC. 3-6 • ILLUSTRATIONS 3-4 & 3-5 (FAJARDO CUT-BAR RULE)',
-        title: `Independent Footing Rebar (${count} ftgs @ ${fmtNum(L)}×${fmtNum(W)}m, ${dia}mm)`,
+        reference: 'SEC. 3-6 • CUT-BAR INTEGER RULE & TABLE 3-1',
+        title: `Independent Footing Rebar (${fmtNum(fL)}×${fmtNum(fW)}m, ${count} footings, ${dia}mm)`,
         cards: [
-          { label: `${dia}mm × ${commLenStr}m Rebar`, orderPrefix: '', orderDisplay: totalOrderBars.toLocaleString(), unit: 'pcs', exactDisplay: `${totalCutBarsL + totalCutBarsW} total cut bars`, theme: 'rose', cost: 0 },
-          { label: 'Total Steel Weight', orderPrefix: 'say', orderDisplay: rebarKgOrder.toLocaleString(), unit: 'kg', exactDisplay: `${fmtNum(rebarKgExact, 2)} kg`, theme: 'slate', cost: rebarKgOrder * state.rates.rebar },
-          { label: 'No. 16 G.I. Tie Wire', orderPrefix: 'say', orderDisplay: tieWireOrder.toLocaleString(), unit: 'kg', exactDisplay: `${fmtNum(tieWireExact, 2)} kg (${totalIntersections} ties)`, theme: 'amber', cost: tieWireOrder * state.rates.tiewire }
+          { label: `${dia}mm Bars (${commLen.toFixed(1)}m)`, orderPrefix: 'say', orderDisplay: barsOrder.toLocaleString(), unit: 'pcs', exactDisplay: `${fmtNum(barsExact, 2)} pcs (${commBarsL_Order} L + ${commBarsW_Order} W)`, theme: 'rose', cost: rebarKgOrder * state.rates.rebar },
+          { label: 'Total Steel Weight', orderPrefix: '≈', orderDisplay: fmtNum(rebarKgOrder, 2), unit: 'kg', exactDisplay: `${fmtNum(rebarKgExact, 2)} kg`, theme: 'slate', cost: 0 },
+          { label: `No. 16 Tie Wire (${tieCutCm}cm)`, orderPrefix: 'say', orderDisplay: fmtNum(tieWireOrder, tieWireOrder % 1 === 0 ? 0 : 1), unit: 'kg', exactDisplay: `${fmtNum(tieWireExact, 2)} kg (${intersections} ties)`, theme: 'amber', cost: tieWireOrder * state.rates.tiewire }
         ],
         steps: [
-          `Net Cut-Bar Length (deducting 7.5 cm cover at both ends = 0.15 m): <code>L_cut = ${fmtNum(L)} - 0.15 + ${fmtNum(hookAllow)} = <strong>${fmtNum(netCutL, 2)} m</strong></code>${L !== W ? `; <code>W_cut = <strong>${fmtNum(netCutW, 2)} m</strong></code>` : ''}.`,
-          `Fajardo Integer Cuts per ${commLenStr}m Bar: <code>floor(${commLenStr} / ${fmtNum(netCutL, 2)}) = <strong>${cutsPerBarL} cuts/bar</strong></code> (discarding unusable fractional off-cuts).`,
-          `Total Cut Bars for ${count} Footings: <code>(${barsPerWay} &times; 2 ways) &times; ${count} = <strong>${totalCutBarsL + totalCutBarsW} cut bars</strong></code> &rarr; Order: <code><strong>${totalOrderBars} pcs</strong></code> of ${dia}mm &times; ${commLenStr}m (${fmtNum(rebarKgExact, 2)} kg).`,
-          `Tie Wire (53 m/kg): <code>(${barsPerWay}&times;${barsPerWay} intersections) &times; ${count} = ${totalIntersections} ties &times; ${tieCutCm/100}m = ${fmtNum(tieMeters, 1)}m &divide; 53 = <strong>${fmtNum(tieWireExact, 2)} kg</strong></code>.`
+          `Cut length per bar (minus 0.15 m cover + ${fmtNum(hookAllow, 2)} m hooks): Along L = <code>${fmtNum(cutLenL, 3)} m</code> (<code>${cutsPerBarL} cuts/bar</code>); Along W = <code>${fmtNum(cutLenW, 3)} m</code> (<code>${cutsPerBarW} cuts/bar</code>).`,
+          `Total cuts needed for ${count} footings (${barsPerWay} bars/way): <code>${totalCutsL}</code> cuts along L &rarr; <code>${commBarsL_Order} bars</code>; <code>${totalCutsW}</code> cuts along W &rarr; <code>${commBarsW_Order} bars</code>.`,
+          `Total Commercial Bars = <code><strong>${barsOrder} pcs</strong></code> (<code>${fmtNum(rebarKgOrder, 2)} kg</code>) + <code>${fmtNum(tieWireOrder, 1)} kg</code> tie wire (${intersections} intersections @ ${tieCutCm} cm).`
         ],
         bomItems: {
-          description: `Ch.3 Footing Rebar (${totalOrderBars} pcs ${dia}mm×${commLenStr}m + Tie Wire)`,
-          cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0,
-          chbExact: 0, chbOrder: 0, rebarKgExact, rebarKgOrder, tieWireExact, tieWireOrder, bdftExact: 0, bdftOrder: 0
+          description: `Ch.3 Footing Rebar (${count}× ${fmtNum(fL)}×${fmtNum(fW)}m, ${dia}mm)`,
+          cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0, chbExact: 0, chbOrder: 0,
+          rebarKgExact, rebarKgOrder, tieWireExact, tieWireOrder, bdftExact: 0, bdftOrder: 0
         }
       });
     }
 
     function calcTies() {
-      const lenM = Math.max(0.1, parseFloat(document.getElementById('ties-member-len').value) || 7.0);
-      const count = Math.max(1, parseInt(document.getElementById('ties-member-count').value) || 1);
-      const spacingCm = Math.max(5, parseFloat(document.getElementById('ties-spacing-cm').value) || 30);
+      const mLen = Math.max(0.1, parseFloat(document.getElementById('ties-member-len').value) || 3);
+      const mCount = Math.max(1, parseInt(document.getElementById('ties-member-count').value) || 1);
+      const spCm = Math.max(5, parseFloat(document.getElementById('ties-spacing-cm').value) || 30);
       const cutCm = Math.max(20, parseFloat(document.getElementById('ties-cut-cm').value) || 120);
       const dia = document.getElementById('ties-dia').value;
-      const commLenStr = document.getElementById('ties-comm-len').value;
-      const commLen = parseFloat(commLenStr);
-      const verts = Math.max(4, parseInt(document.getElementById('ties-verts').value) || 8);
+      const commLen = parseFloat(document.getElementById('ties-comm-len').value);
+      const verts = Math.max(4, parseInt(document.getElementById('ties-verts').value) || 4);
 
-      const tiesPerMember = Math.floor((lenM / (spacingCm / 100)) + 1e-9) + 1;
-      const totalTies = tiesPerMember * count;
-      const cutsPerBar = Math.max(1, Math.floor(((commLen * 100) + 1e-9) / cutCm));
-      const orderBars = Math.ceil((totalTies / cutsPerBar) - 1e-9);
+      const tiesPerMember = Math.floor((mLen * 100) / spCm) + 1;
+      const totalTies = tiesPerMember * mCount;
+      const cutM = cutCm / 100;
+      const cutsPerBar = Math.max(1, Math.floor(commLen / cutM));
 
-      const wtPerBar = FAJARDO_DATA.rebarWeights[dia][commLenStr];
-      const rebarKgExact = orderBars * wtPerBar;
-      const rebarKgOrder = Math.ceil(rebarKgExact - 1e-9);
+      const barsExact = totalTies / cutsPerBar;
+      const barsOrder = practicalOrder(barsExact, 'pcs');
+      const kgPerBar = getRebarKg(dia, commLen);
+      const rebarKgExact = barsExact * kgPerBar;
+      const rebarKgOrder = barsOrder * kgPerBar;
 
-      // Tie Wire: totalTies * verts * 0.30 m / 53 m/kg
-      const totalJoints = totalTies * verts;
-      const tieMeters = totalJoints * 0.30;
-      const tieWireExact = tieMeters / 53.0;
-      const tieWireOrder = Math.ceil(tieWireExact - 1e-9);
-
-      const tiesTotalLenM = totalTies * (cutCm / 100);
-      setLiveBreakdown(
-        'ties',
-        'Total Tie Length & Breakdown',
-        `${fmtNum(tiesTotalLenM, 2)} lin.m (${totalTies} ties)`,
-        `L = (${tiesPerMember} ties/col × ${count} cols) × ${fmtNum(cutCm / 100, 2)} m = ${totalTies} ties × ${fmtNum(cutCm / 100, 2)} m = ${fmtNum(tiesTotalLenM, 2)} m`
-      );
+      const intersections = totalTies * verts;
+      const tieWireExact = (intersections * 0.25) / 54.5;
+      const tieWireOrder = practicalOrder(tieWireExact, 'kg');
 
       renderResultCard('result-ch3-ties', {
         scopeKey: 'ch3-ties',
-        reference: 'SEC. 3-9 & 3-10 • TABLE 3-6 (LATERAL TIES & STIRRUPS)',
-        title: `Lateral Ties / Stirrups (${count} members @ ${fmtNum(lenM)}m, ${dia}mm)`,
+        reference: 'SEC. 3-9 & 3-10 • LATERAL TIES & STIRRUPS',
+        title: `Lateral Ties / Stirrups (${dia}mm @ ${spCm}cm o.c., ${mCount} members)`,
         cards: [
-          { label: `${dia}mm × ${commLenStr}m Rebar`, orderPrefix: '', orderDisplay: orderBars.toLocaleString(), unit: 'pcs', exactDisplay: `${totalTies} ties (${cutsPerBar} cuts/bar)`, theme: 'rose', cost: 0 },
-          { label: 'Total Steel Weight', orderPrefix: 'say', orderDisplay: rebarKgOrder.toLocaleString(), unit: 'kg', exactDisplay: `${fmtNum(rebarKgExact, 2)} kg`, theme: 'slate', cost: rebarKgOrder * state.rates.rebar },
-          { label: 'No. 16 G.I. Tie Wire (30cm)', orderPrefix: 'say', orderDisplay: tieWireOrder.toLocaleString(), unit: 'kg', exactDisplay: `${fmtNum(tieWireExact, 2)} kg (${totalJoints} joints)`, theme: 'amber', cost: tieWireOrder * state.rates.tiewire }
+          { label: `${dia}mm Bars (${commLen.toFixed(1)}m)`, orderPrefix: 'say', orderDisplay: barsOrder.toLocaleString(), unit: 'pcs', exactDisplay: `${fmtNum(barsExact, 2)} pcs (${totalTies} ties)`, theme: 'rose', cost: rebarKgOrder * state.rates.rebar },
+          { label: 'Total Steel Weight', orderPrefix: '≈', orderDisplay: fmtNum(rebarKgOrder, 2), unit: 'kg', exactDisplay: `${fmtNum(rebarKgExact, 2)} kg`, theme: 'slate', cost: 0 },
+          { label: 'No. 16 Tie Wire', orderPrefix: 'say', orderDisplay: fmtNum(tieWireOrder, tieWireOrder % 1 === 0 ? 0 : 1), unit: 'kg', exactDisplay: `${fmtNum(tieWireExact, 2)} kg (${intersections} ties)`, theme: 'amber', cost: tieWireOrder * state.rates.tiewire }
         ],
         steps: [
-          `Number of Ties per Member: <code>floor(${fmtNum(lenM)}m &divide; ${fmtNum(spacingCm/100, 2)}m) + 1 = <strong>${tiesPerMember} ties/member</strong></code> &times; ${count} = <strong>${totalTies} ties</strong>.`,
-          `Cuts per ${commLenStr}m Bar (Table 3-6 rule): <code>floor(${commLen*100} cm &divide; ${cutCm} cm) = <strong>${cutsPerBar} cuts/bar</strong></code>.`,
-          `Commercial Bars Required: <code>${totalTies} &divide; ${cutsPerBar} = <strong>${orderBars} pcs</strong></code> of ${dia}mm &times; ${commLenStr}m (${fmtNum(rebarKgExact, 2)} kg).`,
-          `No. 16 G.I. Tie Wire (30 cm cuts @ ${verts} bars): <code>${totalTies} &times; ${verts} joints &times; 0.30m = ${fmtNum(tieMeters, 1)}m &divide; 53 = <strong>${fmtNum(tieWireExact, 2)} kg</strong></code>.`
+          `Ties per member (${fmtNum(mLen)} m @ ${spCm} cm spacing): <code>(${fmtNum(mLen*100, 0)} / ${spCm}) + 1 = ${tiesPerMember} ties</code> &times; ${mCount} members = <code><strong>${totalTies} ties</strong></code>.`,
+          `Cuts per ${commLen.toFixed(1)} m bar (${cutCm} cm/tie): <code>Math.floor(${commLen} / ${fmtNum(cutM, 2)}) = ${cutsPerBar} ties/bar</code>.`,
+          `Commercial Bars Needed: <code>${totalTies} / ${cutsPerBar} = <strong>${fmtNum(barsExact, 2)} pcs</strong></code> &rarr; Order <code>${barsOrder} pcs</code> (<code>${fmtNum(rebarKgOrder, 2)} kg</code>).`
         ],
         bomItems: {
-          description: `Ch.3 Lateral Ties/Stirrups (${orderBars} pcs ${dia}mm×${commLenStr}m + Tie Wire)`,
-          cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0,
-          chbExact: 0, chbOrder: 0, rebarKgExact, rebarKgOrder, tieWireExact, tieWireOrder, bdftExact: 0, bdftOrder: 0
+          description: `Ch.3 Ties/Stirrups (${dia}mm @ ${spCm}cm, ${mCount} pcs)`,
+          cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0, chbExact: 0, chbOrder: 0,
+          rebarKgExact, rebarKgOrder, tieWireExact, tieWireOrder, bdftExact: 0, bdftOrder: 0
         }
       });
     }
 
     function calcSpiral() {
-      const diaKey = document.getElementById('spiral-dia').value;
-      const pitchKey = document.getElementById('spiral-pitch').value;
-      const h = Math.max(0.5, parseFloat(document.getElementById('spiral-height').value) || 7.0);
+      const diaCm = document.getElementById('spiral-dia').value;
+      const pitchCm = document.getElementById('spiral-pitch').value;
+      const h = Math.max(0.5, parseFloat(document.getElementById('spiral-height').value) || 3);
       const count = Math.max(1, parseInt(document.getElementById('spiral-count').value) || 1);
       const barDia = document.getElementById('spiral-bar-dia').value;
-      const commLenStr = document.getElementById('spiral-comm-len').value;
-      const verts = Math.max(6, parseInt(document.getElementById('spiral-verts').value) || 12);
+      const commLen = document.getElementById('spiral-comm-len').value;
+      const verts = Math.max(6, parseInt(document.getElementById('spiral-verts').value) || 8);
 
+      const row = FAJARDO_DATA.spiralColumnTable[diaCm][pitchCm];
+      const factorPerM = row[commLen];
       const totalH = h * count;
-      const row = FAJARDO_DATA.spiralColumnTable[diaKey][pitchKey];
-      const barFactor = row[commLenStr];
-      const exactBars = totalH * barFactor;
-      const orderBars = Math.ceil(exactBars - 1e-9);
 
-      const wtPerBar = FAJARDO_DATA.rebarWeights[barDia][commLenStr];
-      const rebarKgExact = orderBars * wtPerBar;
-      const rebarKgOrder = Math.ceil(rebarKgExact - 1e-9);
+      const barsExact = totalH * factorPerM;
+      const barsOrder = practicalOrder(barsExact, 'pcs');
+      const kgPerBar = getRebarKg(barDia, commLen);
+      const rebarKgExact = barsExact * kgPerBar;
+      const rebarKgOrder = barsOrder * kgPerBar;
 
-      // Tie Wire: verts * turnsPerMeter * totalH * 0.30 / 53
-      const totalIntersections = verts * row.turns * totalH;
-      const tieMeters = totalIntersections * 0.30;
-      const tieWireExact = tieMeters / 53.0;
-      const tieWireOrder = Math.ceil(tieWireExact - 1e-9);
-
-      const totalSpiralTurns = totalH * row.turns;
-      setLiveBreakdown(
-        'spiral',
-        'Total Column Height & Turns',
-        `${fmtNum(totalH, 2)} lin.m (${fmtNum(totalSpiralTurns, 1)} turns)`,
-        `H = ${count} cols × ${fmtNum(h)} m = ${fmtNum(totalH, 2)} m | Turns = ${fmtNum(totalH, 2)} m × ${row.turns} turns/m = ${fmtNum(totalSpiralTurns, 1)} turns`
-      );
+      const turnsTotal = totalH * row.turns;
+      const intersections = turnsTotal * verts;
+      const tieWireExact = (intersections * 0.25) / 54.5;
+      const tieWireOrder = practicalOrder(tieWireExact, 'kg');
 
       renderResultCard('result-ch3-spiral', {
         scopeKey: 'ch3-spiral',
-        reference: 'SEC. 3-11 • TABLE 3-7 (SPIRAL COLUMN REINFORCEMENT)',
-        title: `Spiral Column Ties (${diaKey} cm dia., ${pitchKey} cm pitch, ${count} cols)`,
+        reference: 'SEC. 3-11 • TABLE 3-7 (SPIRAL REINFORCEMENT)',
+        title: `Spiral Column Ties (${diaCm}cm dia., ${pitchCm}cm pitch, ${count} cols × ${fmtNum(h)}m)`,
         cards: [
-          { label: `${barDia}mm × ${commLenStr}m Spiral Bars`, orderPrefix: 'say', orderDisplay: orderBars.toLocaleString(), unit: 'pcs', exactDisplay: `${fmtNum(exactBars, 2)} pcs (incl. lap)`, theme: 'rose', cost: 0 },
-          { label: 'Total Steel Weight', orderPrefix: 'say', orderDisplay: rebarKgOrder.toLocaleString(), unit: 'kg', exactDisplay: `${fmtNum(rebarKgExact, 2)} kg`, theme: 'slate', cost: rebarKgOrder * state.rates.rebar },
-          { label: 'No. 16 G.I. Tie Wire (30cm)', orderPrefix: 'say', orderDisplay: tieWireOrder.toLocaleString(), unit: 'kg', exactDisplay: `${fmtNum(tieWireExact, 2)} kg (${row.turns} turns/m)`, theme: 'amber', cost: tieWireOrder * state.rates.tiewire }
+          { label: `${barDia}mm Spiral Bars (${commLen}m)`, orderPrefix: 'say', orderDisplay: barsOrder.toLocaleString(), unit: 'pcs', exactDisplay: `${fmtNum(barsExact, 2)} pcs`, theme: 'rose', cost: rebarKgOrder * state.rates.rebar },
+          { label: 'Total Steel Weight', orderPrefix: '≈', orderDisplay: fmtNum(rebarKgOrder, 2), unit: 'kg', exactDisplay: `${fmtNum(rebarKgExact, 2)} kg`, theme: 'slate', cost: 0 },
+          { label: 'No. 16 Tie Wire', orderPrefix: 'say', orderDisplay: fmtNum(tieWireOrder, tieWireOrder % 1 === 0 ? 0 : 1), unit: 'kg', exactDisplay: `${fmtNum(tieWireExact, 2)} kg`, theme: 'amber', cost: tieWireOrder * state.rates.tiewire }
         ],
         steps: [
-          `Total Spiral Column Height: <code>${count} columns &times; ${fmtNum(h)} m = <strong>${fmtNum(totalH, 2)} meters</strong></code>.`,
-          `Refer to <strong>Table 3-7 (${diaKey} cm dia., ${pitchKey} cm pitch, ${commLenStr} m bar)</strong>: Factor = <code>${barFactor} bars/m</code> (includes end-lap splice).`,
-          `Spiral Rebar Order: <code>${fmtNum(totalH, 2)} m &times; ${barFactor} = ${fmtNum(exactBars, 2)}</code> &rarr; Order <strong>${orderBars} pcs</strong> of ${barDia}mm &times; ${commLenStr}m (${fmtNum(rebarKgExact, 2)} kg).`,
-          `Tie Wire (${verts} vertical bars &times; ${row.turns} turns/m): <code>${verts} &times; ${row.turns} &times; ${fmtNum(totalH, 2)}m = ${fmtNum(totalIntersections, 0)} ties &times; 0.30m &divide; 53 = <strong>${fmtNum(tieWireExact, 2)} kg</strong></code>.`
+          `Total Spiral Height: <code>${count} cols &times; ${fmtNum(h)} m = <strong>${fmtNum(totalH, 2)} m</strong></code>.`,
+          `Refer to <strong>Table 3-7 (${diaCm} cm dia., ${pitchCm} cm pitch, ${commLen} m bar)</strong>: Factor = <code>${factorPerM} bars/m</code> (includes splice allowance).`,
+          `Bars Needed: <code>${fmtNum(totalH, 2)} &times; ${factorPerM} = <strong>${fmtNum(barsExact, 2)} pcs</strong></code> &rarr; Order <code>${barsOrder} pcs</code> (<code>${fmtNum(rebarKgOrder, 2)} kg</code>).`
         ],
         bomItems: {
-          description: `Ch.3 Spiral Ties (${orderBars} pcs ${barDia}mm×${commLenStr}m + Tie Wire)`,
-          cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0,
-          chbExact: 0, chbOrder: 0, rebarKgExact, rebarKgOrder, tieWireExact, tieWireOrder, bdftExact: 0, bdftOrder: 0
+          description: `Ch.3 Spiral Column (${diaCm}cm dia., ${count} cols, ${barDia}mm)`,
+          cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0, chbExact: 0, chbOrder: 0,
+          rebarKgExact, rebarKgOrder, tieWireExact, tieWireOrder, bdftExact: 0, bdftOrder: 0
         }
       });
     }
 
     function setSlabReinfType(type) {
       state.slabReinfType = type;
-      const b1 = document.getElementById('slabr-type-one');
-      const b2 = document.getElementById('slabr-type-two');
+      const bOne = document.getElementById('slabr-type-one');
+      const bTwo = document.getElementById('slabr-type-two');
       if (type === 'one') {
-        b1.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition';
-        b2.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+        bOne.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition';
+        bTwo.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
       } else {
-        b2.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition';
-        b1.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+        bTwo.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition';
+        bOne.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
       }
       calcSlabReinf();
     }
 
     function calcSlabReinf() {
-      const L = Math.max(0.1, parseFloat(document.getElementById('slabr-l').value) || 4.7);
-      const W = Math.max(0.1, parseFloat(document.getElementById('slabr-w').value) || 4.3);
-      const spacing = document.getElementById('slabr-spacing').value;
+      const L = Math.max(0.1, parseFloat(document.getElementById('slabr-l').value) || 0);
+      const W = Math.max(0.1, parseFloat(document.getElementById('slabr-w').value) || 0);
+      const spKey = document.getElementById('slabr-spacing').value;
       const dia = document.getElementById('slabr-dia').value;
-      const commLenStr = document.getElementById('slabr-comm-len').value;
+      const commLen = document.getElementById('slabr-comm-len').value;
       const tieLen = document.getElementById('slabr-tie-len').value;
 
       const area = L * W;
       const tbl = state.slabReinfType === 'one' ? FAJARDO_DATA.oneWaySlabTable : FAJARDO_DATA.twoWaySlabTable;
-      const row = tbl[spacing];
+      const row = tbl[spKey];
+      const barFactor = row[commLen];
+      const tieFactor = tieLen === '25' ? row.tie25 : row.tie30;
 
-      const barFactor = row[commLenStr];
-      const exactBars = area * barFactor;
-      const orderBars = Math.ceil(exactBars - 1e-9);
+      const barsExact = area * barFactor;
+      const barsOrder = practicalOrder(barsExact, 'pcs');
+      const kgPerBar = getRebarKg(dia, commLen);
+      const rebarKgExact = barsExact * kgPerBar;
+      const rebarKgOrder = barsOrder * kgPerBar;
 
-      const wtPerBar = FAJARDO_DATA.rebarWeights[dia][commLenStr];
-      const rebarKgExact = orderBars * wtPerBar;
-      const rebarKgOrder = Math.ceil(rebarKgExact - 1e-9);
-
-      const tieFactor = row[`tie${tieLen}`];
       const tieWireExact = area * tieFactor;
-      const tieWireOrder = Math.ceil(tieWireExact - 1e-9);
-
-      const tblName = state.slabReinfType === 'one' ? 'Table 3-8 (One-Way Slab)' : 'Table 3-9 (Two-Way Slab)';
-
-      setLiveBreakdown(
-        'slabreinf',
-        'Total Slab Area & Rebar Breakdown',
-        `${fmtNum(area, 2)} sq.m (${orderBars} pcs)`,
-        `A = ${fmtNum(L)} m × ${fmtNum(W)} m = ${fmtNum(area, 2)} sq.m × ${barFactor} pcs/m² = ${fmtNum(exactBars, 2)} bars`
-      );
+      const tieWireOrder = practicalOrder(tieWireExact, 'kg');
 
       renderResultCard('result-ch3-slabreinf', {
         scopeKey: 'ch3-slabreinf',
-        reference: state.slabReinfType === 'one' ? 'SEC. 3-12 • TABLE 3-8 (AREA METHOD)' : 'SEC. 3-13 • TABLE 3-9 (AREA METHOD)',
-        title: `${state.slabReinfType === 'one' ? 'One-Way' : 'Two-Way'} Slab Rebar (${fmtNum(L)}×${fmtNum(W)}m @ ${spacing} cm)`,
+        reference: state.slabReinfType === 'one' ? 'SEC. 3-12 • TABLE 3-8 (ONE-WAY SLAB AREA METHOD)' : 'SEC. 3-13 • TABLE 3-9 (TWO-WAY SLAB AREA METHOD)',
+        title: `${state.slabReinfType === 'one' ? 'One-Way' : 'Two-Way'} Slab Rebar (${fmtNum(area, 2)} m², ${dia}mm @ ${spKey}cm)`,
         cards: [
-          { label: `${dia}mm × ${commLenStr}m Rebar`, orderPrefix: 'say', orderDisplay: orderBars.toLocaleString(), unit: 'pcs', exactDisplay: `${fmtNum(exactBars, 2)} pcs`, theme: 'rose', cost: 0 },
-          { label: 'Total Steel Weight', orderPrefix: 'say', orderDisplay: rebarKgOrder.toLocaleString(), unit: 'kg', exactDisplay: `${fmtNum(rebarKgExact, 2)} kg`, theme: 'slate', cost: rebarKgOrder * state.rates.rebar },
-          { label: `No. 16 G.I. Tie Wire (${tieLen}cm)`, orderPrefix: 'say', orderDisplay: tieWireOrder.toLocaleString(), unit: 'kg', exactDisplay: `${fmtNum(tieWireExact, 2)} kg`, theme: 'amber', cost: tieWireOrder * state.rates.tiewire }
+          { label: `${dia}mm Bars (${commLen}m)`, orderPrefix: 'say', orderDisplay: barsOrder.toLocaleString(), unit: 'pcs', exactDisplay: `${fmtNum(barsExact, 2)} pcs`, theme: 'rose', cost: rebarKgOrder * state.rates.rebar },
+          { label: 'Total Steel Weight', orderPrefix: '≈', orderDisplay: fmtNum(rebarKgOrder, 2), unit: 'kg', exactDisplay: `${fmtNum(rebarKgExact, 2)} kg`, theme: 'slate', cost: 0 },
+          { label: `No. 16 Tie Wire (${tieLen}cm)`, orderPrefix: 'say', orderDisplay: fmtNum(tieWireOrder, tieWireOrder % 1 === 0 ? 0 : 1), unit: 'kg', exactDisplay: `${fmtNum(tieWireExact, 2)} kg`, theme: 'amber', cost: tieWireOrder * state.rates.tiewire }
         ],
         steps: [
-          `Floor Slab Area: <code>${fmtNum(L)} m &times; ${fmtNum(W)} m = <strong>${fmtNum(area, 2)} sq.m.</strong></code>`,
-          `Refer to <strong>${tblName} (${spacing} cm spacing, ${commLenStr} m bar)</strong>: Steel multiplier = <code>${barFactor} pcs/m²</code>; Tie wire = <code>${tieFactor} kg/m²</code>.`,
-          `Steel Bars Order: <code>${fmtNum(area, 2)} &times; ${barFactor} = ${fmtNum(exactBars, 2)}</code> &rarr; Order <strong>${orderBars} pcs</strong> of ${dia}mm &times; ${commLenStr}m (${fmtNum(rebarKgExact, 2)} kg).`,
-          `No. 16 G.I. Tie Wire: <code>${fmtNum(area, 2)} &times; ${tieFactor} = ${fmtNum(tieWireExact, 2)}</code> &rarr; Order <strong>${tieWireOrder} kg</strong>.`
+          `Slab Area: <code>${fmtNum(L)} m &times; ${fmtNum(W)} m = <strong>${fmtNum(area, 2)} sq.m.</strong></code>`,
+          `Refer to <strong>${state.slabReinfType === 'one' ? 'Table 3-8' : 'Table 3-9'} (${spKey} cm spacing, ${commLen} m bar)</strong>: Rebar = <code>${barFactor} pcs/m&sup2;</code>; Tie wire (${tieLen} cm) = <code>${tieFactor} kg/m&sup2;</code>.`,
+          `Multiply by Area: Bars = <code>${fmtNum(area, 2)} &times; ${barFactor} = <strong>${fmtNum(barsExact, 2)} pcs</strong></code> &rarr; Order <code>${barsOrder} pcs</code> (<code>${fmtNum(rebarKgOrder, 2)} kg</code>); Tie wire = <code>${fmtNum(tieWireExact, 2)} kg</code>.`
         ],
         bomItems: {
-          description: `Ch.3 ${state.slabReinfType === 'one' ? 'One-Way' : 'Two-Way'} Slab Rebar (${orderBars} pcs ${dia}mm×${commLenStr}m + Tie Wire)`,
-          cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0,
-          chbExact: 0, chbOrder: 0, rebarKgExact, rebarKgOrder, tieWireExact, tieWireOrder, bdftExact: 0, bdftOrder: 0
+          description: `Ch.3 ${state.slabReinfType === 'one' ? 'One-Way' : 'Two-Way'} Slab (${fmtNum(area, 1)}m², ${dia}mm)`,
+          cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0, chbExact: 0, chbOrder: 0,
+          rebarKgExact, rebarKgOrder, tieWireExact, tieWireOrder, bdftExact: 0, bdftOrder: 0
         }
       });
     }
@@ -3438,265 +3160,200 @@
       const mode = document.getElementById('lumb-mode').value;
 
       if (mode === 'lumber') {
-        const t = Math.max(0.25, parseFloat(document.getElementById('lumb-t').value) || 2);
-        const w = Math.max(1, parseFloat(document.getElementById('lumb-w').value) || 6);
-        const l = Math.max(1, parseFloat(document.getElementById('lumb-l').value) || 14);
+        const t = Math.max(0.1, parseFloat(document.getElementById('lumb-t').value) || 0);
+        const w = Math.max(0.1, parseFloat(document.getElementById('lumb-w').value) || 0);
+        const l = Math.max(0.1, parseFloat(document.getElementById('lumb-l').value) || 0);
         const pcs = Math.max(1, parseInt(document.getElementById('lumb-pcs').value) || 1);
 
-        const bdftExact = (pcs * t * w * l) / 12;
+        const bdftPerPc = (t * w * l) / 12;
+        const bdftExact = bdftPerPc * pcs;
         const bdftOrder = Math.ceil(bdftExact - 1e-9);
-
-        setLiveBreakdown(
-          'bdft',
-          'Total Lumber Volume & Breakdown',
-          `${fmtNum(bdftExact, 2)} bd.ft`,
-          `Bd.Ft = (${pcs} pcs × ${t}" × ${w}" × ${l}') ÷ 12 = ${fmtNum(bdftExact, 2)} bd.ft`
-        );
 
         renderResultCard('result-ch4-bdft', {
           scopeKey: 'ch4-bdft',
-          reference: 'SEC. 4-7 • ILLUSTRATION 4-1 (BOARD FOOT FORMULA)',
-          title: `Commercial Lumber (${pcs} pcs — ${t}" × ${w}" × ${l}')`,
+          reference: 'SEC. 4-7 • BOARD FOOT FORMULA (T" × W" × L\' / 12)',
+          title: `Commercial Lumber (${t}" × ${w}" × ${l}\', ${pcs} pcs)`,
           cards: [
-            { label: 'Total Board Feet', orderPrefix: '', orderDisplay: fmtNum(bdftExact, 2), unit: 'bd.ft.', exactDisplay: `${pcs} pcs × ${fmtNum((t*w*l)/12, 2)} bd.ft/pc`, theme: 'emerald', cost: bdftExact * state.rates.lumber },
-            { label: 'Commercial Order', orderPrefix: '', orderDisplay: pcs.toLocaleString(), unit: 'pcs', exactDisplay: `${t}" × ${w}" × ${l} ft`, theme: 'slate', cost: 0 }
+            { label: 'Total Board Foot', orderPrefix: 'say', orderDisplay: bdftOrder.toLocaleString(), unit: 'bd.ft', exactDisplay: `${fmtNum(bdftExact, 2)} bd.ft (${fmtNum(bdftPerPc, 2)} / pc)`, theme: 'emerald', cost: bdftOrder * state.rates.lumber },
+            { label: 'Pieces Ordered', orderPrefix: '', orderDisplay: pcs.toLocaleString(), unit: 'pcs', exactDisplay: `${t}" × ${w}" × ${l} ft`, theme: 'slate', cost: 0 }
           ],
           steps: [
-            `Fajardo Board Foot Formula: <code>Bd. Ft. = (Pieces &times; T&Prime; &times; W&Prime; &times; L&prime;) &divide; 12</code>.`,
-            `Substitute values: <code>(${pcs} &times; ${t} &times; ${w} &times; ${l}) &divide; 12 = <strong>${fmtNum(bdftExact, 2)} bd. ft.</strong></code>`
+            `Board Foot per piece: <code>(${t} &times; ${w} &times; ${l}) / 12 = <strong>${fmtNum(bdftPerPc, 3)} bd.ft</strong></code>.`,
+            `Total for ${pcs} pcs: <code>${fmtNum(bdftPerPc, 3)} &times; ${pcs} = <strong>${fmtNum(bdftExact, 2)} bd.ft</strong></code> &rarr; Order <code>${bdftOrder} bd.ft</code>.`
           ],
           bomItems: {
-            description: `Ch.4 Lumber (${pcs} pcs ${t}"×${w}"×${l}')`,
-            cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0,
-            chbExact: 0, chbOrder: 0, rebarKgExact: 0, rebarKgOrder: 0, tieWireExact: 0, tieWireOrder: 0,
-            bdftExact, bdftOrder
+            description: `Ch.4 Lumber ${t}"×${w}"×${l}' (${pcs} pcs)`,
+            cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0, chbExact: 0, chbOrder: 0,
+            rebarKgExact: 0, rebarKgOrder: 0, tieWireExact: 0, tieWireOrder: 0, bdftExact, bdftOrder
           }
         });
       } else if (mode === 'log') {
-        const d = Math.max(5, parseFloat(document.getElementById('log-d').value) || 28);
-        const l = Math.max(1, parseFloat(document.getElementById('log-l').value) || 20);
+        const d = Math.max(5, parseFloat(document.getElementById('log-d').value) || 20);
+        const l = Math.max(1, parseFloat(document.getElementById('log-l').value) || 12);
         const bdftExact = (Math.pow(d - 4, 2) * l) / 16;
         const bdftOrder = Math.ceil(bdftExact - 1e-9);
 
-        setLiveBreakdown(
-          'bdft',
-          'Log Volume & Breakdown',
-          `${fmtNum(bdftExact, 2)} bd.ft`,
-          `Bd.Ft = ((${d}" − 4)² × ${l}') ÷ 16 = ${fmtNum(bdftExact, 2)} bd.ft`
-        );
-
         renderResultCard('result-ch4-bdft', {
           scopeKey: 'ch4-bdft',
-          reference: 'SEC. 4-7 • ILLUSTRATION 4-2 (LOG VOLUME FORMULA)',
-          title: `Round Log Lumber Yield (D = ${d}", L = ${l}')`,
+          reference: 'SEC. 4-8 • ROUND LOG VOLUME FORMULA ((D − 4)² × L / 16)',
+          title: `Round Log Volume (Dia. ${d}", Length ${l} ft)`,
           cards: [
-            { label: 'Recoverable Volume', orderPrefix: '', orderDisplay: fmtNum(bdftExact, 2), unit: 'bd.ft.', exactDisplay: `D=${d}", slab allowance=4"`, theme: 'emerald', cost: bdftExact * state.rates.lumber }
+            { label: 'Log Volume', orderPrefix: 'say', orderDisplay: bdftOrder.toLocaleString(), unit: 'bd.ft', exactDisplay: `${fmtNum(bdftExact, 2)} bd.ft`, theme: 'emerald', cost: bdftOrder * state.rates.lumber }
           ],
           steps: [
-            `Fajardo Log Formula: <code>Bd. Ft. = ((D &minus; 4)&sup2; &times; L) &divide; 16</code> (where 4 is slab reduction allowance).`,
-            `Compute: <code>((${d} &minus; 4)&sup2; &times; ${l}) &divide; 16 = (${d-4}&sup2; &times; ${l}) &divide; 16 = <strong>${fmtNum(bdftExact, 2)} bd. ft.</strong></code>`
+            `Apply Fajardo Round Log Formula: <code>((${d} &minus; 4)&sup2; &times; ${l}) / 16 = (${Math.pow(d - 4, 2)} &times; ${l}) / 16 = <strong>${fmtNum(bdftExact, 2)} bd.ft</strong></code>.`
           ],
           bomItems: {
-            description: `Ch.4 Log Yield (D=${d}", L=${l}')`,
-            cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0,
-            chbExact: 0, chbOrder: 0, rebarKgExact: 0, rebarKgOrder: 0, tieWireExact: 0, tieWireOrder: 0,
-            bdftExact, bdftOrder
+            description: `Ch.4 Log Vol. (${d}" dia × ${l}')`,
+            cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0, chbExact: 0, chbOrder: 0,
+            rebarKgExact: 0, rebarKgOrder: 0, tieWireExact: 0, tieWireOrder: 0, bdftExact, bdftOrder
           }
         });
       } else {
-        const w = Math.max(1, parseFloat(document.getElementById('pulg-w').value) || 6);
-        const lenM = Math.max(0.5, parseFloat(document.getElementById('pulg-len-m').value) || 3);
-        const runs = Math.max(1, parseInt(document.getElementById('pulg-runs').value) || 2);
-        const rate = Math.max(0, parseFloat(document.getElementById('pulg-rate').value) || 0.5);
+        const w = Math.max(0.5, parseFloat(document.getElementById('pulg-w').value) || 6);
+        const lenM = Math.max(0.1, parseFloat(document.getElementById('pulg-len-m').value) || 3);
+        const runs = Math.max(1, parseInt(document.getElementById('pulg-runs').value) || 1);
+        const rate = Math.max(0, parseFloat(document.getElementById('pulg-rate').value) || 0);
 
-        const pulgPerRun = w * lenM;
-        const totalPulg = pulgPerRun * runs;
-        const laborCost = totalPulg * rate;
-
-        setLiveBreakdown(
-          'bdft',
-          'Total Pulgada & Breakdown',
-          `${fmtNum(totalPulg, 2)} pulgadas`,
-          `Pulgada = ${w}" × ${fmtNum(lenM)} m × ${runs} runs = ${fmtNum(totalPulg, 2)} pulgadas`
-        );
+        const pulgadaPerCut = (w * lenM) / 0.30;
+        const totalPulgada = pulgadaPerCut * runs;
+        const laborCost = totalPulgada * rate;
 
         renderResultCard('result-ch4-bdft', {
           scopeKey: 'ch4-bdft',
-          reference: 'SEC. 4-7 • ILLUSTRATIONS 4-3 & 4-4 (PULGADA SYSTEM)',
-          title: `Manual Hand-Sawing Pulgada Labor (${w}" × ${fmtNum(lenM)}m, ${runs} runs)`,
+          reference: 'SEC. 4-9 • PULGADA HAND-SAWING SYSTEM',
+          title: `Hand-Sawing Pulgada (${w}" wide × ${fmtNum(lenM)}m, ${runs} run${runs > 1 ? 's' : ''})`,
           cards: [
-            { label: 'Total Pulgadas', orderPrefix: '', orderDisplay: fmtNum(totalPulg, 2), unit: 'pulgadas', exactDisplay: `${fmtNum(pulgPerRun, 2)} pulgadas/run`, theme: 'amber', cost: 0 },
-            { label: 'Sawing Labor Cost', orderPrefix: '', orderDisplay: fmtPeso(laborCost), unit: '', exactDisplay: `@ ₱${fmtNum(rate, 2)} / pulgada`, theme: 'emerald', cost: 0 }
+            { label: 'Total Pulgada', orderPrefix: '', orderDisplay: fmtNum(totalPulgada, 2), unit: 'pulgada', exactDisplay: `${fmtNum(pulgadaPerCut, 2)} pulgada/run`, theme: 'emerald', cost: 0 },
+            { label: 'Sawing Labor Cost', orderPrefix: '', orderDisplay: fmtPeso(laborCost), unit: '', exactDisplay: `@ ₱${fmtNum(rate, 2)} / pulgada`, theme: 'amber', cost: 0 }
           ],
           steps: [
-            `Pulgada per Saw Run: <code>${w} inches &times; ${fmtNum(lenM)} m = <strong>${fmtNum(pulgPerRun, 2)} pulgadas</strong></code>.`,
-            `Total for ${runs} Run(s): <code>${fmtNum(pulgPerRun, 2)} &times; ${runs} = <strong>${fmtNum(totalPulg, 2)} pulgadas</strong></code>.`,
-            `Sawing Labor Cost: <code>${fmtNum(totalPulg, 2)} &times; ₱${fmtNum(rate, 2)} = <strong>${fmtPeso(laborCost)}</strong></code>.`
+            `Pulgada per cut: <code>(${w}" &times; ${fmtNum(lenM)} m) / 0.30 = <strong>${fmtNum(pulgadaPerCut, 2)} pulgada</strong></code>.`,
+            `Total for ${runs} cut run(s): <code>${fmtNum(pulgadaPerCut, 2)} &times; ${runs} = <strong>${fmtNum(totalPulgada, 2)} pulgada</strong></code> (Labor: <code>${fmtPeso(laborCost)}</code>).`
           ],
-          bomItems: null
+          bomItems: {
+            description: `Ch.4 Pulgada (${w}" × ${fmtNum(lenM)}m, ${runs} runs)`,
+            cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0, chbExact: 0, chbOrder: 0,
+            rebarKgExact: 0, rebarKgOrder: 0, tieWireExact: 0, tieWireOrder: 0, bdftExact: 0, bdftOrder: 0
+          }
         });
       }
     }
 
     function setTgType(type) {
       state.tgType = type;
-      const b1 = document.getElementById('tg-type-floor');
-      const b2 = document.getElementById('tg-type-siding');
-      document.getElementById('tg-floor-size-wrap').classList.toggle('hidden', type !== 'floor');
-      document.getElementById('tg-siding-size-wrap').classList.toggle('hidden', type !== 'siding');
+      const bFloor = document.getElementById('tg-type-floor');
+      const bSiding = document.getElementById('tg-type-siding');
       if (type === 'floor') {
-        b1.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition';
-        b2.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+        bFloor.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition';
+        bSiding.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+        document.getElementById('tg-floor-size-wrap').classList.remove('hidden');
+        document.getElementById('tg-siding-size-wrap').classList.add('hidden');
       } else {
-        b2.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition';
-        b1.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+        bSiding.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition';
+        bFloor.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+        document.getElementById('tg-siding-size-wrap').classList.remove('hidden');
+        document.getElementById('tg-floor-size-wrap').classList.add('hidden');
       }
       calcTgSiding();
     }
 
-    function nextEvenFeet(meters) {
-      const rawFt = meters / 0.30;
-      const ceilFt = Math.ceil(rawFt - 1e-9);
-      return ceilFt % 2 === 0 ? ceilFt : ceilFt + 1;
-    }
-
     function calcTgSiding() {
-      const runM = Math.max(0.1, parseFloat(document.getElementById('tg-run-m').value) || 7.0);
-      const lenM = Math.max(0.1, parseFloat(document.getElementById('tg-board-len-m').value) || 5.0);
-      const rawFt = lenM / 0.30;
-      const orderFt = nextEvenFeet(lenM);
+      const runM = Math.max(0.1, parseFloat(document.getElementById('tg-run-m').value) || 0);
+      const boardLenM = Math.max(0.1, parseFloat(document.getElementById('tg-board-len-m').value) || 0);
+
+      const rawFt = boardLenM / 0.30;
+      const evenFt = Math.max(8, Math.ceil(rawFt / 2) * 2);
+
+      let pcsExact = 0, bdftExact = 0, labelTitle = '', refCode = '';
 
       if (state.tgType === 'floor') {
         const sizeKey = document.getElementById('tg-floor-size').value;
         const row = FAJARDO_DATA.tgFloorTable[sizeKey];
-        const exactPcs = runM * row.perMeterRun;
-        const orderPcs = Math.ceil(exactPcs - 1e-9);
-        const bdftExact = (orderPcs * 1 * row.widthIn * orderFt) / 12;
-        const bdftOrder = Math.ceil(bdftExact - 1e-9);
-
-        setLiveBreakdown(
-          'tgfloor',
-          'Total Coverage & Board Feet',
-          `${fmtNum(runM * lenM, 2)} sq.m (${fmtNum(bdftExact, 1)} bd.ft)`,
-          `A = ${fmtNum(runM)} m × ${fmtNum(lenM)} m = ${fmtNum(runM * lenM, 2)} sq.m | Bd.Ft = (${orderPcs} × 1" × ${row.widthIn}" × ${orderFt}') ÷ 12 = ${fmtNum(bdftExact, 2)} bd.ft`
-        );
-
-        renderResultCard('result-ch4-tgfloor', {
-          scopeKey: 'ch4-tgfloor',
-          reference: 'SEC. 4-10 • TABLE 4-1 (T&G FLOORING / CEILING)',
-          title: `T&G Flooring (${row.label}, Run=${fmtNum(runM)}m)`,
-          cards: [
-            { label: `T&G Boards (${orderFt}' long)`, orderPrefix: 'say', orderDisplay: orderPcs.toLocaleString(), unit: 'pcs', exactDisplay: `${fmtNum(exactPcs, 2)} pcs`, theme: 'blue', cost: 0 },
-            { label: 'Total Board Feet', orderPrefix: '', orderDisplay: fmtNum(bdftExact, 1), unit: 'bd.ft.', exactDisplay: `${orderPcs} pcs × 1" × ${row.widthIn}" × ${orderFt}' / 12`, theme: 'emerald', cost: bdftExact * state.rates.lumber }
-          ],
-          steps: [
-            `Convert Board Length to Commercial Even Feet: <code>${fmtNum(lenM)} m &divide; 0.30 = ${fmtNum(rawFt, 2)} ft</code> &rarr; Adjust to next even length = <strong>${orderFt} ft</strong>.`,
-            `Refer to <strong>Table 4-1 (${row.label})</strong>: Multiplier = <code>${row.perMeterRun} pcs per meter run</code>.`,
-            `Required Pieces: <code>${fmtNum(runM, 2)} m &times; ${row.perMeterRun} = ${fmtNum(exactPcs, 2)}</code> &rarr; Order <strong>${orderPcs} pcs</strong>.`,
-            `Board Feet (computed at 1" nominal thickness): <code>(${orderPcs} &times; 1" &times; ${row.widthIn}" &times; ${orderFt}') &divide; 12 = <strong>${fmtNum(bdftExact, 2)} bd. ft.</strong></code>`
-          ],
-          bomItems: {
-            description: `Ch.4 T&G Flooring (${orderPcs} pcs 1"×${row.widthIn}"×${orderFt}')`,
-            cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0,
-            chbExact: 0, chbOrder: 0, rebarKgExact: 0, rebarKgOrder: 0, tieWireExact: 0, tieWireOrder: 0,
-            bdftExact, bdftOrder
-          }
-        });
+        pcsExact = runM * row.perMeterRun;
+        bdftExact = pcsExact * ((row.thickIn * row.widthIn * evenFt) / 12);
+        labelTitle = `T&G Flooring (${row.label}, ${fmtNum(runM)}m run × ${fmtNum(boardLenM)}m)`;
+        refCode = 'SEC. 4-10 • TABLE 4-1 (T&G FLOORING)';
       } else {
         const sizeKey = document.getElementById('tg-siding-size').value;
         const row = FAJARDO_DATA.sidingTable[sizeKey];
-        const exactPcs = runM * row.perMeterRun;
-        const orderPcs = Math.ceil(exactPcs - 1e-9);
-        const bdftExact = (orderPcs * 1 * row.widthIn * orderFt) / 12;
-        const bdftOrder = Math.ceil(bdftExact - 1e-9);
-
-        setLiveBreakdown(
-          'tgfloor',
-          'Total Coverage & Board Feet',
-          `${fmtNum(runM * lenM, 2)} sq.m (${fmtNum(bdftExact, 1)} bd.ft)`,
-          `A = ${fmtNum(runM)} m × ${fmtNum(lenM)} m = ${fmtNum(runM * lenM, 2)} sq.m | Bd.Ft = (${orderPcs} × 1" × ${row.widthIn}" × ${orderFt}') ÷ 12 = ${fmtNum(bdftExact, 2)} bd.ft`
-        );
-
-        renderResultCard('result-ch4-tgfloor', {
-          scopeKey: 'ch4-tgfloor',
-          reference: 'SEC. 4-11 • TABLE 4-2 (SIDING WOOD BOARD)',
-          title: `Siding Wood Board (${row.label}, Net Run=${fmtNum(runM)}m)`,
-          cards: [
-            { label: `Siding Boards (${orderFt}' long)`, orderPrefix: 'say', orderDisplay: orderPcs.toLocaleString(), unit: 'pcs', exactDisplay: `${fmtNum(exactPcs, 2)} pcs`, theme: 'blue', cost: 0 },
-            { label: 'Total Board Feet', orderPrefix: '', orderDisplay: fmtNum(bdftExact, 1), unit: 'bd.ft.', exactDisplay: `${orderPcs} pcs × 1" × ${row.widthIn}" × ${orderFt}' / 12`, theme: 'emerald', cost: bdftExact * state.rates.lumber }
-          ],
-          steps: [
-            `Convert Board Height/Length to Commercial Even Feet: <code>${fmtNum(lenM)} m &divide; 0.30 = ${fmtNum(rawFt, 2)} ft</code> &rarr; Order <strong>${orderFt} ft</strong>.`,
-            `Refer to <strong>Table 4-2 (${row.label})</strong>: Multiplier = <code>${row.perMeterRun} pcs per meter run</code>.`,
-            `Required Pieces: <code>${fmtNum(runM, 2)} m &times; ${row.perMeterRun} = ${fmtNum(exactPcs, 2)}</code> &rarr; Order <strong>${orderPcs} pcs</strong>.`,
-            `Board Feet: <code>(${orderPcs} &times; 1" &times; ${row.widthIn}" &times; ${orderFt}') &divide; 12 = <strong>${fmtNum(bdftExact, 2)} bd. ft.</strong></code>`
-          ],
-          bomItems: {
-            description: `Ch.4 Siding Board (${orderPcs} pcs 1"×${row.widthIn}"×${orderFt}')`,
-            cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0,
-            chbExact: 0, chbOrder: 0, rebarKgExact: 0, rebarKgOrder: 0, tieWireExact: 0, tieWireOrder: 0,
-            bdftExact, bdftOrder
-          }
-        });
+        const area = runM * boardLenM;
+        pcsExact = runM * row.perMeterRun;
+        bdftExact = area * row.bdftPerSqm;
+        labelTitle = `Wood Siding (${row.label}, ${fmtNum(area, 2)} m²)`;
+        refCode = 'SEC. 4-11 • TABLE 4-2 (SIDING WOOD BOARD)';
       }
+
+      const pcsOrder = practicalOrder(pcsExact, 'pcs');
+      const bdftOrder = Math.ceil(bdftExact - 1e-9);
+
+      renderResultCard('result-ch4-tgfloor', {
+        scopeKey: 'ch4-tgfloor',
+        reference: refCode,
+        title: labelTitle,
+        cards: [
+          { label: 'Total Board Foot', orderPrefix: 'say', orderDisplay: bdftOrder.toLocaleString(), unit: 'bd.ft', exactDisplay: `${fmtNum(bdftExact, 2)} bd.ft (${evenFt} ft stock)`, theme: 'emerald', cost: bdftOrder * state.rates.lumber },
+          { label: 'Boards Needed', orderPrefix: 'say', orderDisplay: pcsOrder.toLocaleString(), unit: 'pcs', exactDisplay: `${fmtNum(pcsExact, 2)} pcs`, theme: 'slate', cost: 0 }
+        ],
+        steps: [
+          `Board pieces needed across <code>${fmtNum(runM)} m</code> run: <code>${fmtNum(pcsExact, 2)} pcs</code> (Order: <code>${pcsOrder} pcs</code>).`,
+          `Board length conversion: <code>${fmtNum(boardLenM)} m / 0.30 = ${fmtNum(rawFt, 2)} ft</code> &rarr; Next commercial even length = <code><strong>${evenFt} ft</strong></code>.`,
+          `Total Board Foot: <code><strong>${fmtNum(bdftExact, 2)} bd.ft</strong></code> &rarr; Order <code>${bdftOrder} bd.ft</code>.`
+        ],
+        bomItems: {
+          description: `Ch.4 ${state.tgType === 'floor' ? 'T&G Floor' : 'Siding'} (${evenFt}' stock)`,
+          cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0, chbExact: 0, chbOrder: 0,
+          rebarKgExact: 0, rebarKgOrder: 0, tieWireExact: 0, tieWireOrder: 0, bdftExact, bdftOrder
+        }
+      });
     }
 
     function calcStuds() {
-      const L = Math.max(0.1, parseFloat(document.getElementById('stud-length').value) || 7.0);
-      const W = Math.max(0.1, parseFloat(document.getElementById('stud-width').value) || 4.0);
+      const L = Math.max(0.1, parseFloat(document.getElementById('stud-length').value) || 0);
+      const W = Math.max(0.1, parseFloat(document.getElementById('stud-width').value) || 0);
       const sizeKey = document.getElementById('stud-size').value;
-      const spaceKey = document.getElementById('stud-spacing').value;
+      const spKey = document.getElementById('stud-spacing').value;
 
       const area = L * W;
-      const factor = FAJARDO_DATA.studsTable[sizeKey][spaceKey];
+      const factor = FAJARDO_DATA.studsTable[sizeKey][spKey];
       const bdftExact = area * factor;
       const bdftOrder = Math.ceil(bdftExact - 1e-9);
 
-      setLiveBreakdown(
-        'studs',
-        'Total Surface Area & Board Feet',
-        `${fmtNum(area, 2)} sq.m (${fmtNum(bdftExact, 2)} bd.ft)`,
-        `A = ${fmtNum(L)} m × ${fmtNum(W)} m = ${fmtNum(area, 2)} sq.m × ${factor} bd.ft/m² = ${fmtNum(bdftExact, 2)} bd.ft`
-      );
-
       renderResultCard('result-ch4-studs', {
         scopeKey: 'ch4-studs',
-        reference: 'SEC. 4-13 & 4-14 • TABLE 4-3 (AREA METHOD)',
-        title: `Wall Studs / Ceiling Joists (${sizeKey.replace('x', '" × ')}" @ ${spaceKey.replace('x', ' × ')} cm)`,
+        reference: 'SEC. 4-13 & 4-14 • TABLE 4-3 (STUDS & NAILING JOISTS)',
+        title: `Studs / Joists (${sizeKey.replace('x', '" × ')}" @ ${spKey.replace('x', ' × ')} cm, ${fmtNum(area, 2)} m²)`,
         cards: [
-          { label: 'Total Board Feet', orderPrefix: 'say', orderDisplay: bdftOrder.toLocaleString(), unit: 'bd.ft.', exactDisplay: `${fmtNum(bdftExact, 2)} bd. ft.`, theme: 'emerald', cost: bdftOrder * state.rates.lumber },
-          { label: 'Surface Area Covered', orderPrefix: '', orderDisplay: fmtNum(area, 2), unit: 'm²', exactDisplay: `${fmtNum(L)}m × ${fmtNum(W)}m`, theme: 'slate', cost: 0 }
+          { label: 'Total Board Foot', orderPrefix: 'say', orderDisplay: bdftOrder.toLocaleString(), unit: 'bd.ft', exactDisplay: `${fmtNum(bdftExact, 2)} bd.ft (${factor} bd.ft/m²)`, theme: 'emerald', cost: bdftOrder * state.rates.lumber }
         ],
         steps: [
-          `Surface Area: <code>${fmtNum(L)} m &times; ${fmtNum(W)} m = <strong>${fmtNum(area, 2)} sq.m.</strong></code>`,
-          `Refer to <strong>Table 4-3 (${sizeKey.replace('x', '" × ')}" lumber @ ${spaceKey.replace('x', ' × ')} cm o.c.)</strong>: Factor = <code>${factor} bd. ft. per sq.m.</code>`,
-          `Total Board Feet: <code>${fmtNum(area, 2)} sq.m. &times; ${factor} = ${fmtNum(bdftExact, 2)}</code> &rarr; Order <strong>${bdftOrder} bd. ft.</strong>`
+          `Area: <code>${fmtNum(L)} m &times; ${fmtNum(W)} m = <strong>${fmtNum(area, 2)} sq.m.</strong></code>`,
+          `Refer to <strong>Table 4-3 (${sizeKey.replace('x', '" × ')}" lumber, ${spKey.replace('x', ' × ')} cm grid)</strong>: Multiplier = <code>${factor} bd.ft/sq.m.</code>`,
+          `Total Lumber: <code>${fmtNum(area, 2)} &times; ${factor} = <strong>${fmtNum(bdftExact, 2)} bd.ft</strong></code> &rarr; Order <code>${bdftOrder} bd.ft</code>.`
         ],
         bomItems: {
-          description: `Ch.4 Studs/Ceiling Joist (${sizeKey.replace('x', '"×')}" @ ${spaceKey}cm, ${fmtNum(area, 1)}m²)`,
-          cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0,
-          chbExact: 0, chbOrder: 0, rebarKgExact: 0, rebarKgOrder: 0, tieWireExact: 0, tieWireOrder: 0,
-          bdftExact, bdftOrder
+          description: `Ch.4 Studs/Joists ${sizeKey}" @ ${spKey}cm (${fmtNum(area, 1)}m²)`,
+          cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0, chbExact: 0, chbOrder: 0,
+          rebarKgExact: 0, rebarKgOrder: 0, tieWireExact: 0, tieWireOrder: 0, bdftExact, bdftOrder
         }
       });
     }
 
     // =========================================================================
-    // PROJECT BILL OF MATERIALS (BOM) DRAWER & AGGREGATOR
+    // PROJECT BILL OF MATERIALS (BOM) MANAGER
     // =========================================================================
     function addScopeToBom(scopeKey) {
       const res = state.latestResults[scopeKey];
-      if (!res || !res.bomItems) {
-        showToast('Labor-only calculation (no material quantities to add).');
-        return;
-      }
-      state.bom.push({
-        id: Date.now() + Math.random(),
+      if (!res || !res.bomItems) return;
+
+      const entry = {
+        id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         ...res.bomItems
-      });
+      };
+      state.bom.push(entry);
       updateBomBadge();
       renderBom();
-      showToast(`Added "${res.bomItems.description}" to Project BOM`);
+      showToast(`Added "${entry.description}" to Project BOM`);
     }
 
     function removeBomItem(id) {
@@ -3728,138 +3385,130 @@
 
     function renderBom() {
       const totalsBar = document.getElementById('bom-totals-bar');
-      const tableWrap = document.getElementById('bom-table-wrapper');
+      const wrapper = document.getElementById('bom-table-wrapper');
 
       if (state.bom.length === 0) {
-        totalsBar.innerHTML = `<div class="text-xs text-slate-500">No scopes added yet. Click <strong>&ldquo;+ Add to Project BOM&rdquo;</strong> on any calculator result card to build your consolidated project estimate.</div>`;
-        tableWrap.innerHTML = `
+        totalsBar.innerHTML = `<div class="text-xs text-slate-500">No items added yet. Click <strong>"+ Add to Project BOM"</strong> on any calculator result card.</div>`;
+        wrapper.innerHTML = `
           <div class="text-center py-12 border-2 border-dashed border-slate-200 rounded-2xl">
             <p class="text-sm font-semibold text-slate-600">Your Project Bill of Materials is empty</p>
-            <p class="text-xs text-slate-400 mt-1">Calculate slabs, walls, footings, rebars, or lumber and add them here.</p>
+            <p class="text-xs text-slate-400 mt-1">Calculate any concrete, masonry, rebar, or lumber item and add it here.</p>
           </div>
         `;
         return;
       }
 
-      let totCementExact = 0, totSandExact = 0, totGravelExact = 0, totChbOrder = 0;
-      let totRebarKgOrder = 0, totTieWireOrder = 0, totBdftOrder = 0;
-
-      state.bom.forEach(item => {
-        totCementExact  += item.cementExact;
-        totSandExact    += item.sandExact;
-        totGravelExact  += item.gravelExact;
-        totChbOrder     += item.chbOrder;
-        totRebarKgOrder += item.rebarKgOrder;
-        totTieWireOrder += item.tieWireOrder;
-        totBdftOrder    += item.bdftOrder;
+      const sum = state.bom.reduce((acc, it) => {
+        acc.cementExact += it.cementExact || 0;
+        acc.cementOrder += it.cementOrder || 0;
+        acc.sandExact   += it.sandExact || 0;
+        acc.sandOrder   += it.sandOrder || 0;
+        acc.gravelExact += it.gravelExact || 0;
+        acc.gravelOrder += it.gravelOrder || 0;
+        acc.chbExact    += it.chbExact || 0;
+        acc.chbOrder    += it.chbOrder || 0;
+        acc.rebarKgExact+= it.rebarKgExact || 0;
+        acc.rebarKgOrder+= it.rebarKgOrder || 0;
+        acc.tieWireExact+= it.tieWireExact || 0;
+        acc.tieWireOrder+= it.tieWireOrder || 0;
+        acc.bdftExact   += it.bdftExact || 0;
+        acc.bdftOrder   += it.bdftOrder || 0;
+        return acc;
+      }, {
+        cementExact: 0, cementOrder: 0, sandExact: 0, sandOrder: 0, gravelExact: 0, gravelOrder: 0,
+        chbExact: 0, chbOrder: 0, rebarKgExact: 0, rebarKgOrder: 0, tieWireExact: 0, tieWireOrder: 0,
+        bdftExact: 0, bdftOrder: 0
       });
 
-      const totCementOrder = practicalOrder(totCementExact, 'bags');
-      const totSandOrder   = practicalOrder(totSandExact, 'cum');
-      const totGravelOrder = practicalOrder(totGravelExact, 'cum');
+      const costCement  = sum.cementOrder * state.rates.cement;
+      const costSand    = sum.sandOrder * state.rates.sand;
+      const costGravel  = sum.gravelOrder * state.rates.gravel;
+      const costChb     = sum.chbOrder * state.rates.chb;
+      const costRebar   = sum.rebarKgOrder * state.rates.rebar;
+      const costTie     = sum.tieWireOrder * state.rates.tiewire;
+      const costLumber  = sum.bdftOrder * state.rates.lumber;
+      const grandTotal  = costCement + costSand + costGravel + costChb + costRebar + costTie + costLumber;
 
-      const grandCost =
-        (totCementOrder * state.rates.cement) +
-        (totSandOrder * state.rates.sand) +
-        (totGravelOrder * state.rates.gravel) +
-        (totChbOrder * state.rates.chb) +
-        (totRebarKgOrder * state.rates.rebar) +
-        (totTieWireOrder * state.rates.tiewire) +
-        (totBdftOrder * state.rates.lumber);
+      const pills = [];
+      if (sum.cementOrder > 0) pills.push(`<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-mono text-xs font-bold">Cement: ${sum.cementOrder} bags (${state.bagWeight}kg)</span>`);
+      if (sum.sandOrder > 0)   pills.push(`<span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-900 font-mono text-xs font-bold">Sand: ${fmtNum(sum.sandOrder, 1)} m³</span>`);
+      if (sum.gravelOrder > 0) pills.push(`<span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-900 font-mono text-xs font-bold">Gravel: ${fmtNum(sum.gravelOrder, 1)} m³</span>`);
+      if (sum.chbOrder > 0)    pills.push(`<span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900 font-mono text-xs font-bold">CHB/Stone: ${sum.chbOrder.toLocaleString()} pcs</span>`);
+      if (sum.rebarKgOrder > 0)pills.push(`<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900 font-mono text-xs font-bold">Rebar: ${fmtNum(sum.rebarKgOrder, 2)} kg</span>`);
+      if (sum.tieWireOrder > 0)pills.push(`<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-mono text-xs font-bold">Tie Wire: ${fmtNum(sum.tieWireOrder, 1)} kg</span>`);
+      if (sum.bdftOrder > 0)   pills.push(`<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 font-mono text-xs font-bold">Lumber: ${sum.bdftOrder.toLocaleString()} bd.ft</span>`);
 
       totalsBar.innerHTML = `
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <div class="bg-white border border-slate-200 rounded-xl p-2">
-            <div class="text-[10px] font-bold text-amber-700 uppercase">Cement (${state.bagWeight}kg)</div>
-            <div class="text-sm font-extrabold font-mono text-slate-900">${totCementOrder} bags</div>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-xl p-2">
-            <div class="text-[10px] font-bold text-slate-500 uppercase">Sand / Gravel</div>
-            <div class="text-sm font-extrabold font-mono text-slate-900">${totSandOrder} / ${totGravelOrder} m³</div>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-xl p-2">
-            <div class="text-[10px] font-bold text-rose-700 uppercase">Rebar / Wire</div>
-            <div class="text-sm font-extrabold font-mono text-slate-900">${totRebarKgOrder} / ${totTieWireOrder} kg</div>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-xl p-2">
-            <div class="text-[10px] font-bold text-emerald-700 uppercase">Lumber / CHB</div>
-            <div class="text-sm font-extrabold font-mono text-slate-900">${totBdftOrder} bd.ft / ${totChbOrder}</div>
-          </div>
-        </div>
-        ${grandCost > 0 ? `
-          <div class="mt-2.5 flex items-center justify-between bg-emerald-600 text-white px-3.5 py-2 rounded-xl">
-            <span class="text-xs font-bold">Consolidated Project Material Cost</span>
-            <span class="text-base font-extrabold font-mono">${fmtPeso(grandCost)}</span>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Aggregated Material Order Totals</div>
+        <div class="flex flex-wrap gap-1.5">${pills.join('')}</div>
+        ${grandTotal > 0 ? `
+          <div class="mt-3 pt-2.5 border-t border-slate-200 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">Total Estimated Material Cost:</span>
+            <span class="text-base font-extrabold font-mono text-emerald-700">${fmtPeso(grandTotal)}</span>
           </div>
         ` : ''}
       `;
 
-      const rowsHtml = state.bom.map((item, idx) => `
-        <tr class="border-b border-slate-100 hover:bg-slate-50/80 text-xs">
-          <td class="py-2.5 pr-2 font-medium text-slate-800">
-            <span class="text-slate-400 font-mono mr-1">${idx + 1}.</span>${item.description}
-          </td>
-          <td class="py-2.5 px-1.5 text-right font-mono">${item.cementExact > 0 ? fmtNum(item.cementExact, 2) : '—'}</td>
-          <td class="py-2.5 px-1.5 text-right font-mono">${item.sandExact > 0 ? fmtNum(item.sandExact, 2) : '—'}</td>
-          <td class="py-2.5 px-1.5 text-right font-mono">${item.gravelExact > 0 ? fmtNum(item.gravelExact, 2) : '—'}</td>
-          <td class="py-2.5 px-1.5 text-right font-mono">${item.chbOrder > 0 ? item.chbOrder : '—'}</td>
-          <td class="py-2.5 px-1.5 text-right font-mono">${item.rebarKgOrder > 0 ? item.rebarKgOrder : '—'}</td>
-          <td class="py-2.5 px-1.5 text-right font-mono">${item.tieWireOrder > 0 ? item.tieWireOrder : '—'}</td>
-          <td class="py-2.5 px-1.5 text-right font-mono">${item.bdftOrder > 0 ? item.bdftOrder : '—'}</td>
-          <td class="py-2.5 pl-1 text-right no-print">
-            <button type="button" onclick="removeBomItem(${item.id})" class="text-slate-400 hover:text-rose-600 p-1" title="Remove">
-              &times;
-            </button>
-          </td>
-        </tr>
-      `).join('');
+      const rowsHtml = state.bom.map(it => {
+        const parts = [];
+        if (it.cementOrder > 0) parts.push(`Cement: ${it.cementOrder} bags`);
+        if (it.sandOrder > 0)   parts.push(`Sand: ${fmtNum(it.sandOrder, 1)} m³`);
+        if (it.gravelOrder > 0) parts.push(`Gravel: ${fmtNum(it.gravelOrder, 1)} m³`);
+        if (it.chbOrder > 0)    parts.push(`CHB/Stone: ${it.chbOrder} pcs`);
+        if (it.rebarKgOrder > 0)parts.push(`Rebar: ${fmtNum(it.rebarKgOrder, 2)} kg`);
+        if (it.tieWireOrder > 0)parts.push(`Tie Wire: ${fmtNum(it.tieWireOrder, 1)} kg`);
+        if (it.bdftOrder > 0)   parts.push(`Lumber: ${it.bdftOrder} bd.ft`);
 
-      tableWrap.innerHTML = `
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-100 text-[10px] font-bold uppercase tracking-wider text-slate-600 border-b border-slate-200">
-                <th class="py-2.5 px-2.5">Scope</th>
-                <th class="py-2.5 px-1.5 text-right">Cem</th>
-                <th class="py-2.5 px-1.5 text-right">Sand</th>
-                <th class="py-2.5 px-1.5 text-right">Grav</th>
-                <th class="py-2.5 px-1.5 text-right">CHB</th>
-                <th class="py-2.5 px-1.5 text-right">Rebar</th>
-                <th class="py-2.5 px-1.5 text-right">Wire</th>
-                <th class="py-2.5 px-1.5 text-right">Bd.Ft</th>
-                <th class="py-2.5 px-1.5 no-print"></th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 px-2">
-              ${rowsHtml}
-            </tbody>
-          </table>
-        </div>
+        return `
+          <tr class="border-b border-slate-100 last:border-0">
+            <td class="py-2.5 pr-3 text-xs font-semibold text-slate-800">${it.description}</td>
+            <td class="py-2.5 px-2 text-xs font-mono text-slate-600">${parts.join(' • ')}</td>
+            <td class="py-2.5 pl-2 text-right no-print">
+              <button type="button" onclick="removeBomItem('${it.id}')" class="text-xs font-semibold text-rose-600 hover:text-rose-800">Remove</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      wrapper.innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <th class="pb-2">Scope Item</th>
+              <th class="pb-2">Order Quantities</th>
+              <th class="pb-2 text-right no-print">Action</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
       `;
     }
 
     function copyBomCsv() {
-      if (state.bom.length === 0) return;
-      const headers = ['Item No.', 'Scope Description', `Cement (${state.bagWeight}kg bags)`, 'Sand (cu.m.)', 'Gravel (cu.m.)', 'CHB/Adobe (pcs)', 'Rebar (kg)', 'Tie Wire (kg)', 'Lumber (bd.ft.)'];
+      if (state.bom.length === 0) {
+        showToast('Project BOM is empty');
+        return;
+      }
+      const headers = ['Scope Item', 'Cement Bags (Exact)', 'Cement Bags (Order)', 'Sand m3 (Order)', 'Gravel m3 (Order)', 'CHB/Stone pcs (Order)', 'Rebar kg (Order)', 'Tie Wire kg (Order)', 'Lumber bd.ft (Order)'];
       const lines = [headers.join(',')];
-      state.bom.forEach((item, i) => {
+      state.bom.forEach(it => {
         lines.push([
-          i + 1,
-          `"${item.description.replace(/"/g, '""')}"`,
-          item.cementExact.toFixed(2),
-          item.sandExact.toFixed(3),
-          item.gravelExact.toFixed(3),
-          item.chbOrder,
-          item.rebarKgOrder,
-          item.tieWireOrder,
-          item.bdftOrder
+          `"${it.description.replace(/"/g, '""')}"`,
+          fmtNum(it.cementExact, 2),
+          it.cementOrder,
+          it.sandOrder,
+          it.gravelOrder,
+          it.chbOrder,
+          fmtNum(it.rebarKgOrder, 2),
+          it.tieWireOrder,
+          it.bdftOrder
         ].join(','));
       });
-      const csv = lines.join('\n');
+      const csvText = lines.join('\n');
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(csv).then(() => showToast('BOM CSV copied to clipboard!'));
+        navigator.clipboard.writeText(csvText).then(() => showToast('BOM CSV copied to clipboard!'));
       } else {
-        showToast('CSV generated.');
+        showToast('CSV prepared');
       }
     }
 
@@ -3867,6 +3516,7 @@
     // INITIALIZATION & DROPDOWN POPULATION
     // =========================================================================
     function populateSelects() {
+      // 1B: Rectangular Member Table 1-4
       const cbSel = document.getElementById('cb-size-preset');
       Object.keys(FAJARDO_DATA.rectMemberTable).forEach(k => {
         const opt = document.createElement('option');
@@ -3876,40 +3526,44 @@
         cbSel.appendChild(opt);
       });
 
+      // 1D: Circular Column Table 1-5
       const circSel = document.getElementById('circ-dia-preset');
       Object.keys(FAJARDO_DATA.circularColumnTable).forEach(k => {
         const opt = document.createElement('option');
         opt.value = k;
-        opt.textContent = k + ' cm diameter';
+        opt.textContent = `${k} cm diameter`;
         if (k === '60') opt.selected = true;
         circSel.appendChild(opt);
       });
 
+      // 1E: Concrete Pipes Table 1-6
       const pipeSel = document.getElementById('pipe-size');
       FAJARDO_DATA.concretePipesTable.forEach(p => {
         const opt = document.createElement('option');
         opt.value = p.id;
-        opt.textContent = `Inner d = ${p.d} cm | Outer D = ${p.D} cm`;
+        opt.textContent = `Inner d = ${p.d} cm / Outer D = ${p.D} cm`;
         if (p.id === '60-80') opt.selected = true;
         pipeSel.appendChild(opt);
       });
 
+      // 2B: CHB Footing Table 2-3
       const chbfSel = document.getElementById('chbf-size-preset');
-      Object.keys(FAJARDO_DATA.chbFootingTable).forEach(k => {
+      Object.entries(FAJARDO_DATA.chbFootingTable).forEach(([k, v]) => {
         const opt = document.createElement('option');
         opt.value = k;
-        opt.textContent = k.replace('x', ' × ') + ' cm';
+        opt.textContent = `t = ${fmtNum(v.t / 100, 2)} m (${v.t} cm) × w = ${fmtNum(v.w / 100, 2)} m (${v.w} cm)`;
         if (k === '15x40') opt.selected = true;
         chbfSel.appendChild(opt);
       });
 
-      const spiralSel = document.getElementById('spiral-dia');
+      // 3D: Spiral Column Table 3-7
+      const spSel = document.getElementById('spiral-dia');
       Object.keys(FAJARDO_DATA.spiralColumnTable).forEach(k => {
         const opt = document.createElement('option');
         opt.value = k;
-        opt.textContent = k + ' cm diameter';
+        opt.textContent = `${k} cm`;
         if (k === '50.0') opt.selected = true;
-        spiralSel.appendChild(opt);
+        spSel.appendChild(opt);
       });
     }
 
@@ -3932,9 +3586,11 @@
       calcStuds();
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', () => {
       populateSelects();
       recalculateAll();
+      renderBom();
+      renderSciCalc();
     });
   </script>
 </body>
