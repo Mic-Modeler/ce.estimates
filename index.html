@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simplified Construction Estimate Calculator — Max B. Fajardo Jr. (3rd Ed.)</title>
+  <!-- Load Tailwind CSS for responsive engineering UI -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter & JetBrains Mono for technical readouts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Print formatting for Bill of Materials export */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-area, #print-area * {
+        visibility: visible;
+      }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification Banner (Replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Engineering Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Title & Edition Badge -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="bg-amber-500 text-slate-950 p-2.5 rounded-xl shrink-0 shadow-sm">
+            <!-- Blueprint / Ruler SVG Icon -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l9-3 9 3v12l-9 3-9-3V6z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 6l9 3 9-3" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+                Simplified Construction Estimate Calculator
+              </h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                Batch 1: Ch. 1 & 2
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+              Based on <span class="text-slate-200 font-medium">Max B. Fajardo Jr., 3rd Edition</span> &bull; Chapter 1 (Concrete) &amp; Chapter 2 (Masonry)
+            </p>
+          </div>
+        </div>
+
+        <!-- Global Controls: Bag Size Toggle, Unit Prices Toggle, BOM Drawer Trigger -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Cement Bag Size Toggle (40 kg / 50 kg) -->
+          <div class="bg-slate-800 p-1 rounded-xl border border-slate-700 flex items-center" role="group" aria-label="Cement Bag Weight">
+            <span class="text-xs text-slate-400 px-2 font-medium hidden sm:inline">Cement:</span>
+            <button type="button" id="btn-bag-40" onclick="setBagSize(40)"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500 text-slate-950 shadow-sm">
+              40 kg/bag
+            </button>
+            <button type="button" id="btn-bag-50" onclick="setBagSize(50)"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white">
+              50 kg/bag
+            </button>
+          </div>
+
+          <!-- Toggle Unit Cost Panel -->
+          <button type="button" onclick="toggleCostPanel()" id="btn-toggle-cost"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+            <span>&#8369; Unit Prices</span>
+            <svg id="cost-chevron" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <!-- Open Project BOM Summary Drawer -->
+          <button type="button" onclick="toggleBomDrawer(true)"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <span>Project BOM</span>
+            <span id="bom-count-badge" class="bg-slate-950/50 text-emerald-200 px-2 py-0.5 rounded-full font-mono text-xs">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Unit Price Bar -->
+      <div id="unit-price-panel" class="hidden mt-4 pt-4 border-t border-slate-800">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-800/80 p-2.5 rounded-xl border border-slate-700">
+            <label for="price-cement" class="block text-[11px] font-medium text-slate-400">Cement (&#8369; / bag)</label>
+            <div class="mt-1 flex items-center">
+              <span class="text-slate-400 text-xs mr-1">&#8369;</span>
+              <input type="number" id="price-cement" min="0" step="1" placeholder="240" value="240" oninput="recalculateAll()"
+                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-sm font-mono text-white focus:outline-none focus:border-amber-500" />
+            </div>
+          </div>
+          <div class="bg-slate-800/80 p-2.5 rounded-xl border border-slate-700">
+            <label for="price-sand" class="block text-[11px] font-medium text-slate-400">Sand (&#8369; / cu.m.)</label>
+            <div class="mt-1 flex items-center">
+              <span class="text-slate-400 text-xs mr-1">&#8369;</span>
+              <input type="number" id="price-sand" min="0" step="10" placeholder="1200" value="1200" oninput="recalculateAll()"
+                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-sm font-mono text-white focus:outline-none focus:border-amber-500" />
+            </div>
+          </div>
+          <div class="bg-slate-800/80 p-2.5 rounded-xl border border-slate-700">
+            <label for="price-gravel" class="block text-[11px] font-medium text-slate-400">Gravel (&#8369; / cu.m.)</label>
+            <div class="mt-1 flex items-center">
+              <span class="text-slate-400 text-xs mr-1">&#8369;</span>
+              <input type="number" id="price-gravel" min="0" step="10" placeholder="1400" value="1400" oninput="recalculateAll()"
+                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-sm font-mono text-white focus:outline-none focus:border-amber-500" />
+            </div>
+          </div>
+          <div class="bg-slate-800/80 p-2.5 rounded-xl border border-slate-700">
+            <label for="price-chb" class="block text-[11px] font-medium text-slate-400">CHB Block (&#8369; / pc)</label>
+            <div class="mt-1 flex items-center">
+              <span class="text-slate-400 text-xs mr-1">&#8369;</span>
+              <input type="number" id="price-chb" min="0" step="0.5" placeholder="18" value="18" oninput="recalculateAll()"
+                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-sm font-mono text-white focus:outline-none focus:border-amber-500" />
+            </div>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-2">
+          * Optional unit rates dynamically compute estimated material costs using practical rounded-up order quantities (&ldquo;say X bags / cu.m.&rdquo;). Set to 0 to hide cost figures.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Chapter Navigation Tabs (Modular Architecture for Future Chapters) -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div class="flex flex-wrap gap-2 bg-slate-200/80 p-1.5 rounded-2xl border border-slate-300/70" role="tablist">
+        <button type="button" id="tab-ch1" onclick="switchChapter('ch1')" role="tab" aria-selected="true"
+          class="px-4 py-2.5 rounded-xl text-sm font-bold transition bg-white text-slate-900 shadow-sm flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span>Chapter 1: Concrete</span>
+        </button>
+        <button type="button" id="tab-ch2" onclick="switchChapter('ch2')" role="tab" aria-selected="false"
+          class="px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+          <span>Chapter 2: Masonry (CHB)</span>
+        </button>
+        <button type="button" onclick="showToast('Future batches (Ch. 3 Rebar, Ch. 4 Lumber, Ch. 5 Forms, etc.) will plug directly into this tab bar!', 'info')"
+          class="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-700 border border-dashed border-slate-300 transition">
+          + Future Chapters (Ch. 3–11)
+        </button>
+      </div>
+
+      <!-- Quick Metric Conversion Reference Pill -->
+      <div class="text-xs bg-white px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 shadow-sm">
+        <span class="font-bold text-slate-800">Fajardo Metric Guide (Sec. 1-3):</span>
+        1&Prime; = <code class="font-mono text-amber-700">0.025m</code> &bull;
+        2&Prime; = <code class="font-mono text-amber-700">0.050m</code> &bull;
+        3&Prime; = <code class="font-mono text-amber-700">0.075m</code> &bull;
+        4&Prime; = <code class="font-mono text-amber-700">0.100m</code> &bull;
+        6&Prime; = <code class="font-mono text-amber-700">0.150m</code>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 1: CONCRETE SECTION                                           -->
+    <!-- ===================================================================== -->
+    <section id="panel-ch1" class="space-y-6">
+      <!-- Sub-Calculator Selector Pills for Chapter 1 -->
+      <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap gap-1.5">
+        <button type="button" onclick="switchSubCalc('ch1', '1A')" id="btn-sub-1A"
+          class="sub-btn-ch1 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white transition">
+          1A. Slab &amp; Wall
+        </button>
+        <button type="button" onclick="switchSubCalc('ch1', '1B')" id="btn-sub-1B"
+          class="sub-btn-ch1 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          1B. Rectangular Column, Beam &amp; Girder
+        </button>
+        <button type="button" onclick="switchSubCalc('ch1', '1C')" id="btn-sub-1C"
+          class="sub-btn-ch1 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          1C. Post &amp; Footing Combined
+        </button>
+        <button type="button" onclick="switchSubCalc('ch1', '1D')" id="btn-sub-1D"
+          class="sub-btn-ch1 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          1D. Circular Column
+        </button>
+        <button type="button" onclick="switchSubCalc('ch1', '1E')" id="btn-sub-1E"
+          class="sub-btn-ch1 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          1E. Concrete Pipes
+        </button>
+      </div>
+
+      <!-- CALCULATOR 1A: CONCRETE SLAB & WALL -->
+      <div id="calc-1A" class="sub-panel-ch1 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Sec. 1-5 &amp; 1-6 &bull; Table 1-2 &amp; 1-3</span>
+            <h2 class="text-lg font-bold text-slate-900">1A. Concrete Slab &amp; Wall</h2>
+          </div>
+
+          <!-- Method Selector -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Estimation Method</label>
+            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+              <button type="button" id="m1a-volume" onclick="setMethod1A('volume')"
+                class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">
+                Volume Method (L&times;W&times;T)
+              </button>
+              <button type="button" id="m1a-area" onclick="setMethod1A('area')"
+                class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition">
+                Area Method (Table 1-3)
+              </button>
+            </div>
+          </div>
+
+          <!-- Volume Inputs -->
+          <div id="inputs-1a-volume" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Length (m)</label>
+              <input type="number" id="c1a-length" value="5.00" min="0.01" step="0.01" oninput="calc1A()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Width (m)</label>
+              <input type="number" id="c1a-width" value="3.00" min="0.01" step="0.01" oninput="calc1A()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Thickness (cm)</label>
+              <input type="number" id="c1a-thick-cm" value="10.0" min="0.5" step="0.5" oninput="calc1A()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Area Inputs (Table 1-3) -->
+          <div id="inputs-1a-area" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Total Area (sq.m.)</label>
+              <input type="number" id="c1a-area" value="15.0" min="0.01" step="0.1" oninput="calc1A()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Slab Thickness (Table 1-3)</label>
+              <select id="c1a-table-thick" onchange="calc1A()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono bg-white focus:border-amber-500 focus:outline-none">
+                <option value="5.0">5.0 cm (2&Prime;)</option>
+                <option value="7.5">7.5 cm (3&Prime;)</option>
+                <option value="10.0" selected>10.0 cm (4&Prime;)</option>
+                <option value="12.5">12.5 cm (5&Prime;)</option>
+                <option value="15.0">15.0 cm (6&Prime;)</option>
+                <option value="17.5">17.5 cm (7&Prime;)</option>
+                <option value="20.0">20.0 cm (8&Prime;)</option>
+                <option value="22.5">22.5 cm (9&Prime;)</option>
+                <option value="25.0">25.0 cm (10&Prime;)</option>
+                <option value="27.5">27.5 cm (11&Prime;)</option>
+                <option value="30.0">30.0 cm (12&Prime;)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Concrete Mixture Class</label>
+              <select id="c1a-class" onchange="calc1A()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white focus:border-amber-500 focus:outline-none">
+                <option value="AA">Class AA (1 : 1&frac12; : 3)</option>
+                <option value="A">Class A (1 : 2 : 4)</option>
+                <option value="B">Class B (1 : 2&frac12; : 5)</option>
+                <option value="C" selected>Class C (1 : 3 : 6)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Quantity / Units</label>
+              <input type="number" id="c1a-qty" value="1" min="1" step="1" oninput="calc1A()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Item Description (for Project BOM)</label>
+            <input type="text" id="c1a-label" value="Concrete Slab / Pavement"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Results 1A -->
+        <div id="res-1A" class="lg:col-span-7"></div>
+      </div>
+
+      <!-- CALCULATOR 1B: RECTANGULAR COLUMN, POST, BEAM & GIRDER -->
+      <div id="calc-1B" class="sub-panel-ch1 hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Sec. 1-7, 1-8, 1-10 &amp; 1-11 &bull; Table 1-4</span>
+            <h2 class="text-lg font-bold text-slate-900">1B. Rectangular Column, Beam &amp; Girder</h2>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Estimation Method</label>
+            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+              <button type="button" id="m1b-linear" onclick="setMethod1B('linear')"
+                class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">
+                Linear Meter (Table 1-4)
+              </button>
+              <button type="button" id="m1b-volume" onclick="setMethod1B('volume')"
+                class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition">
+                Volume Method (W&times;D&times;L)
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Cross-Section Width (cm)</label>
+              <input type="number" id="c1b-width" value="25" min="5" step="5" oninput="calc1B()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Cross-Section Depth (cm)</label>
+              <input type="number" id="c1b-depth" value="30" min="5" step="5" oninput="calc1B()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Height / Span Length (m)</label>
+              <input type="number" id="c1b-length" value="5.00" min="0.1" step="0.1" oninput="calc1B()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Number of Members (pcs)</label>
+              <input type="number" id="c1b-qty" value="8" min="1" step="1" oninput="calc1B()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Concrete Mixture Class</label>
+            <select id="c1b-class" onchange="calc1B()"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white focus:border-amber-500 focus:outline-none">
+              <option value="AA">Class AA (1 : 1&frac12; : 3)</option>
+              <option value="A" selected>Class A (1 : 2 : 4)</option>
+              <option value="B">Class B (1 : 2&frac12; : 5)</option>
+              <option value="C">Class C (1 : 3 : 6)</option>
+            </select>
+            <p class="text-[11px] text-slate-500 mt-1">Note: Table 1-4 covers Class A &amp; B directly; Class AA &amp; C automatically compute using Fajardo's unit-volume formula.</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Item Description (for Project BOM)</label>
+            <input type="text" id="c1b-label" value="Rectangular Columns (25x30 cm)"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="res-1B" class="lg:col-span-7"></div>
+      </div>
+
+      <!-- CALCULATOR 1C: POST & ISOLATED FOOTING COMBINED -->
+      <div id="calc-1C" class="sub-panel-ch1 hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Sec. 1-9 &bull; Illustration 1-6 &amp; 1-7</span>
+            <h2 class="text-lg font-bold text-slate-900">1C. Post &amp; Isolated Footing Combined</h2>
+          </div>
+
+          <!-- Post Dimensions -->
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 space-y-2.5">
+            <p class="text-xs font-bold text-slate-800 uppercase tracking-wide">1. Post / Pedestal Dimensions</p>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Width (cm)</label>
+                <input type="number" id="c1c-post-w" value="20" min="5" step="5" oninput="calc1C()"
+                  class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-mono bg-white focus:border-amber-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Depth (cm)</label>
+                <input type="number" id="c1c-post-d" value="25" min="5" step="5" oninput="calc1C()"
+                  class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-mono bg-white focus:border-amber-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Height (m)</label>
+                <input type="number" id="c1c-post-h" value="4.00" min="0.1" step="0.1" oninput="calc1C()"
+                  class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-mono bg-white focus:border-amber-500 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Footing Slab Dimensions -->
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 space-y-2.5">
+            <p class="text-xs font-bold text-slate-800 uppercase tracking-wide">2. Isolated Footing Slab Dimensions</p>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Width (m)</label>
+                <input type="number" id="c1c-foot-w" value="0.80" min="0.1" step="0.05" oninput="calc1C()"
+                  class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-mono bg-white focus:border-amber-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Length (m)</label>
+                <input type="number" id="c1c-foot-l" value="0.80" min="0.1" step="0.05" oninput="calc1C()"
+                  class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-mono bg-white focus:border-amber-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Thick (cm)</label>
+                <input type="number" id="c1c-foot-t" value="20" min="5" step="2.5" oninput="calc1C()"
+                  class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-mono bg-white focus:border-amber-500 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Quantity (Sets)</label>
+              <input type="number" id="c1c-qty" value="12" min="1" step="1" oninput="calc1C()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Concrete Class</label>
+              <select id="c1c-class" onchange="calc1C()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white focus:border-amber-500 focus:outline-none">
+                <option value="AA">Class AA (1:1&frac12;:3)</option>
+                <option value="A" selected>Class A (1:2:4)</option>
+                <option value="B">Class B (1:2&frac12;:5)</option>
+                <option value="C">Class C (1:3:6)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Item Description (for Project BOM)</label>
+            <input type="text" id="c1c-label" value="Posts & Isolated Footings (12 sets)"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="res-1C" class="lg:col-span-7"></div>
+      </div>
+
+      <!-- CALCULATOR 1D: CIRCULAR COLUMN -->
+      <div id="calc-1D" class="sub-panel-ch1 hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Sec. 1-12 &bull; Table 1-5 &amp; Illustration 1-10</span>
+            <h2 class="text-lg font-bold text-slate-900">1D. Circular Concrete Column</h2>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Estimation Method</label>
+            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+              <button type="button" id="m1d-linear" onclick="setMethod1D('linear')"
+                class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">
+                Linear Meter (Table 1-5)
+              </button>
+              <button type="button" id="m1d-volume" onclick="setMethod1D('volume')"
+                class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition">
+                Volume Method (&pi;r&sup2;h)
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Diameter (cm)</label>
+              <input type="number" id="c1d-dia" value="60" min="10" step="5" oninput="calc1D()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Height (m)</label>
+              <input type="number" id="c1d-height" value="6.00" min="0.1" step="0.1" oninput="calc1D()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Quantity (pcs)</label>
+              <input type="number" id="c1d-qty" value="5" min="1" step="1" oninput="calc1D()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Concrete Mixture Class</label>
+            <select id="c1d-class" onchange="calc1D()"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white focus:border-amber-500 focus:outline-none">
+              <option value="AA">Class AA (1 : 1&frac12; : 3)</option>
+              <option value="A" selected>Class A (1 : 2 : 4)</option>
+              <option value="B">Class B (1 : 2&frac12; : 5)</option>
+              <option value="C">Class C (1 : 3 : 6)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Item Description (for Project BOM)</label>
+            <input type="text" id="c1d-label" value="Circular Columns (60 cm dia.)"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="res-1D" class="lg:col-span-7"></div>
+      </div>
+
+      <!-- CALCULATOR 1E: CONCRETE PIPES -->
+      <div id="calc-1E" class="sub-panel-ch1 hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Sec. 1-13 &bull; Table 1-6 &amp; Illustration 1-11</span>
+            <h2 class="text-lg font-bold text-slate-900">1E. Concrete Pipes (RCPC / Culvert)</h2>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Calculation Method</label>
+            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+              <button type="button" id="m1e-table" onclick="setMethod1E('table')"
+                class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">
+                Table 1-6 Standard Pipe
+              </button>
+              <button type="button" id="m1e-volume" onclick="setMethod1E('volume')"
+                class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition">
+                Custom Hollow Cylinder
+              </button>
+            </div>
+          </div>
+
+          <!-- Standard Table 1-6 Preset Selector -->
+          <div id="inputs-1e-table" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Standard Pipe Size (Inner d<sub>i</sub> &times; Outer D, cm)</label>
+              <select id="c1e-preset" onchange="calc1E()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono bg-white focus:border-amber-500 focus:outline-none">
+                <option value="15x25">15 cm inner &times; 25 cm outer (1.0m)</option>
+                <option value="20x30">20 cm inner &times; 30 cm outer (1.0m)</option>
+                <option value="25x40">25 cm inner &times; 40 cm outer (1.0m)</option>
+                <option value="30x45">30 cm inner &times; 45 cm outer (1.0m)</option>
+                <option value="40x55">40 cm inner &times; 55 cm outer (1.0m)</option>
+                <option value="45x60">45 cm inner &times; 60 cm outer (1.0m)</option>
+                <option value="50x65">50 cm inner &times; 65 cm outer (1.0m)</option>
+                <option value="60x80">60 cm inner &times; 80 cm outer (1.0m)</option>
+                <option value="65x85">65 cm inner &times; 85 cm outer (1.0m)</option>
+                <option value="70x90">70 cm inner &times; 90 cm outer (1.0m)</option>
+                <option value="80x100">80 cm inner &times; 100 cm outer (1.0m)</option>
+                <option value="90x110" selected>90 cm inner &times; 110 cm outer (1.0m)</option>
+                <option value="100x120">100 cm inner &times; 120 cm outer (1.0m)</option>
+                <option value="120x145">120 cm inner &times; 145 cm outer (1.0m)</option>
+                <option value="150x175">150 cm inner &times; 175 cm outer (1.0m)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Custom Volume Inputs -->
+          <div id="inputs-1e-volume" class="hidden grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Inner d<sub>i</sub> (cm)</label>
+              <input type="number" id="c1e-di" value="90" min="5" step="5" oninput="calc1E()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Outer D (cm)</label>
+              <input type="number" id="c1e-do" value="110" min="10" step="5" oninput="calc1E()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Length (m)</label>
+              <input type="number" id="c1e-len" value="1.00" min="0.1" step="0.1" oninput="calc1E()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Number of Pipes (pcs)</label>
+              <input type="number" id="c1e-qty" value="12" min="1" step="1" oninput="calc1E()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Concrete Class</label>
+              <select id="c1e-class" onchange="calc1E()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white focus:border-amber-500 focus:outline-none">
+                <option value="A" selected>Class A (1 : 2 : 4)</option>
+                <option value="B">Class B (1 : 2&frac12; : 5)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Item Description (for Project BOM)</label>
+            <input type="text" id="c1e-label" value="Concrete Drainage Pipes (90 cm dia.)"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="res-1E" class="lg:col-span-7"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 2: MASONRY (CONCRETE HOLLOW BLOCKS) SECTION                   -->
+    <!-- ===================================================================== -->
+    <section id="panel-ch2" class="hidden space-y-6">
+      <!-- Sub-Calculator Selector Pills for Chapter 2 -->
+      <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap gap-1.5">
+        <button type="button" onclick="switchSubCalc('ch2', '2A')" id="btn-sub-2A"
+          class="sub-btn-ch2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white transition">
+          2A. CHB Wall, Mortar &amp; Plastering
+        </button>
+        <button type="button" onclick="switchSubCalc('ch2', '2B')" id="btn-sub-2B"
+          class="sub-btn-ch2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          2B. CHB Continuous Footing
+        </button>
+      </div>
+
+      <!-- CALCULATOR 2A: CHB WALL, MORTAR & PLASTERING -->
+      <div id="calc-2A" class="sub-panel-ch2 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Sec. 2-1 &bull; Tables 2-1, 2-2, 2-4, 2-5 &amp; 2-6</span>
+            <h2 class="text-lg font-bold text-slate-900">2A. CHB Wall, Mortar &amp; Plastering</h2>
+          </div>
+
+          <!-- Method Selector -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Estimation Method</label>
+            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+              <button type="button" id="m2a-area" onclick="setMethod2A('area')"
+                class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">
+                Area Method (Table 2-2/2-4)
+              </button>
+              <button type="button" id="m2a-per100" onclick="setMethod2A('per100')"
+                class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition">
+                Per-100-CHB (Table 2-5/2-6)
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Wall Length (m)</label>
+              <input type="number" id="c2a-length" value="20.00" min="0.1" step="0.1" oninput="calc2A()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-blue-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Wall Height (m)</label>
+              <input type="number" id="c2a-height" value="3.00" min="0.1" step="0.1" oninput="calc2A()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-blue-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Openings (m&sup2;)</label>
+              <input type="number" id="c2a-openings" value="0" min="0" step="0.1" oninput="calc2A()"
+                title="Deduction area for doors/windows in sq.m."
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-blue-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">CHB Size (12.5 pcs/m&sup2;)</label>
+              <select id="c2a-size" onchange="calc2A()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono bg-white focus:border-blue-500 focus:outline-none">
+                <option value="10x20x40" selected>10 &times; 20 &times; 40 cm (4&Prime;)</option>
+                <option value="15x20x40">15 &times; 20 &times; 40 cm (6&Prime;)</option>
+                <option value="20x20x40">20 &times; 20 &times; 40 cm (8&Prime;)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Mortar Mixture Class</label>
+              <select id="c2a-mortar-class" onchange="calc2A()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white focus:border-blue-500 focus:outline-none">
+                <option value="A">Class A (1 : 2)</option>
+                <option value="B" selected>Class B (1 : 3)</option>
+                <option value="C">Class C (1 : 4)</option>
+                <option value="D">Class D (1 : 5)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Plastering Controls -->
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 space-y-2.5">
+            <p class="text-xs font-bold text-slate-800 uppercase tracking-wide">Plastering Option (16 mm avg. thickness)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Faces to Plaster</label>
+                <select id="c2a-plaster-faces" onchange="calc2A()"
+                  class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-semibold bg-white focus:border-blue-500 focus:outline-none">
+                  <option value="0">None (Unplastered)</option>
+                  <option value="1">One Face (1 Side)</option>
+                  <option value="2" selected>Two Faces (Both Sides)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Plaster Mixture Class</label>
+                <select id="c2a-plaster-class" onchange="calc2A()"
+                  class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-semibold bg-white focus:border-blue-500 focus:outline-none">
+                  <option value="A">Class A (1 : 2)</option>
+                  <option value="B" selected>Class B (1 : 3)</option>
+                  <option value="C">Class C (1 : 4)</option>
+                  <option value="D">Class D (1 : 5)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Item Description (for Project BOM)</label>
+            <input type="text" id="c2a-label" value="CHB Wall with Mortar & Plastering"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="res-2A" class="lg:col-span-7"></div>
+      </div>
+
+      <!-- CALCULATOR 2B: CHB CONTINUOUS FOOTING -->
+      <div id="calc-2B" class="sub-panel-ch2 hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Sec. 2-1 &bull; Table 2-3 (CHB Footing)</span>
+            <h2 class="text-lg font-bold text-slate-900">2B. CHB Continuous Wall Footing</h2>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Estimation Method</label>
+            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+              <button type="button" id="m2b-linear" onclick="setMethod2B('linear')"
+                class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">
+                Linear Meter (Table 2-3)
+              </button>
+              <button type="button" id="m2b-volume" onclick="setMethod2B('volume')"
+                class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition">
+                Volume Method (t&times;w&times;L)
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Footing Total Length (m)</label>
+            <input type="number" id="c2b-length" value="20.00" min="0.1" step="0.1" oninput="calc2B()"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:border-blue-500 focus:outline-none" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Thickness t (cm)</label>
+              <select id="c2b-thick" onchange="calc2B()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono bg-white focus:border-blue-500 focus:outline-none">
+                <option value="10">10 cm</option>
+                <option value="15" selected>15 cm</option>
+                <option value="20">20 cm</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Width w (cm)</label>
+              <select id="c2b-width" onchange="calc2B()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono bg-white focus:border-blue-500 focus:outline-none">
+                <option value="30">30 cm</option>
+                <option value="35">35 cm</option>
+                <option value="40" selected>40 cm</option>
+                <option value="45">45 cm</option>
+                <option value="50">50 cm</option>
+                <option value="60">60 cm</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Concrete Mixture Class</label>
+            <select id="c2b-class" onchange="calc2B()"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white focus:border-blue-500 focus:outline-none">
+              <option value="A">Class A (1 : 2 : 4)</option>
+              <option value="B" selected>Class B (1 : 2&frac12; : 5)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Item Description (for Project BOM)</label>
+            <input type="text" id="c2b-label" value="CHB Wall Footing (15x40 cm)"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="res-2B" class="lg:col-span-7"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PROJECT BILL OF MATERIALS (BOM) SLIDE-OVER DRAWER                     -->
+  <!-- ===================================================================== -->
+  <div id="bom-backdrop" onclick="toggleBomDrawer(false)" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 hidden transition-opacity"></div>
+  <aside id="bom-drawer" class="fixed top-0 right-0 h-full w-full max-w-2xl bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between border-b border-slate-800 no-print">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+          <span>Project Bill of Materials (BOM) Summary</span>
+        </h2>
+        <p class="text-xs text-slate-400">Combined quantities &amp; estimated costs across added scopes</p>
+      </div>
+      <button type="button" onclick="toggleBomDrawer(false)" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Printable Area Container -->
+    <div id="print-area" class="flex-1 overflow-y-auto p-6 space-y-6">
+      <div class="hidden print:block border-b pb-3 mb-4">
+        <h1 class="text-xl font-bold">Project Bill of Materials (BOM)</h1>
+        <p class="text-xs text-slate-600">Reference: Simplified Construction Estimate by Max B. Fajardo Jr. (3rd Ed.)</p>
+      </div>
+
+      <!-- Grand Totals Cards -->
+      <div id="bom-totals-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Line Items Table -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Added Scope Line Items</h3>
+          <button type="button" onclick="clearBomItems()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 no-print">
+            Clear All Items
+          </button>
+        </div>
+
+        <div id="bom-table-wrapper" class="border border-slate-200 rounded-xl overflow-x-auto">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Footer Actions -->
+    <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2 no-print">
+      <button type="button" onclick="copyBomCsv()"
+        class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white transition flex items-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        </svg>
+        <span>Copy CSV</span>
+      </button>
+
+      <button type="button" onclick="window.print()"
+        class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+        </svg>
+        <span>Print / Save PDF</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-4 px-4 text-center text-xs text-slate-500">
+    Simplified Construction Estimate Web Calculator &bull; Reference Data: Max B. Fajardo Jr. (3rd Edition, Chapters 1 &amp; 2) &bull; Ready for GitHub Pages
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODULAR JAVASCRIPT ENGINE (FAJARDO TABLES & FORMULA CORE)             -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * FAJARDO_DATA: Exact Lookup Tables from Max B. Fajardo Jr. (3rd Ed.)
+     * Structured cleanly so Chapters 3–11 can be appended in future batches.
+     * =========================================================================
+     */
+    const FAJARDO_DATA = {
+      // TABLE 1-2: Concrete Proportion per Cubic Meter of Solid Concrete
+      table1_2: {
+        AA: { ratio: '1 : 1½ : 3', bag40: 12.0, bag50: 9.5, sand: 0.50, gravel: 1.00 },
+        A:  { ratio: '1 : 2 : 4',  bag40: 9.0,  bag50: 7.0, sand: 0.50, gravel: 1.00 },
+        B:  { ratio: '1 : 2½ : 5', bag40: 7.5,  bag50: 6.0, sand: 0.50, gravel: 1.00 },
+        C:  { ratio: '1 : 3 : 6',  bag40: 6.0,  bag50: 5.0, sand: 0.50, gravel: 1.00 },
+      },
+
+      // TABLE 1-3: Quantity of Cement, Sand & Gravel on Slabs & Walls per Sq.M.
+      // Note: Typographical column swaps in the 1995 print edition are normalized
+      // to match exact mathematical product (thickness_m * Table 1-2 factor) as verified in Illustration 1-3.
+      table1_3: {
+        '5.0':  { bag40: { A: 0.450, B: 0.375, C: 0.300 }, bag50: { A: 0.350, B: 0.300, C: 0.250 }, sand: 0.0250, gravel: 0.050 },
+        '7.5':  { bag40: { A: 0.675, B: 0.563, C: 0.450 }, bag50: { A: 0.525, B: 0.450, C: 0.375 }, sand: 0.0375, gravel: 0.075 },
+        '10.0': { bag40: { A: 0.900, B: 0.750, C: 0.600 }, bag50: { A: 0.700, B: 0.600, C: 0.500 }, sand: 0.0500, gravel: 0.100 },
+        '12.5': { bag40: { A: 1.125, B: 0.938, C: 0.750 }, bag50: { A: 0.875, B: 0.750, C: 0.625 }, sand: 0.0630, gravel: 0.125 },
+        '15.0': { bag40: { A: 1.350, B: 1.125, C: 0.900 }, bag50: { A: 1.050, B: 0.900, C: 0.750 }, sand: 0.0750, gravel: 0.150 },
+        '17.5': { bag40: { A: 1.575, B: 1.313, C: 1.050 }, bag50: { A: 1.225, B: 1.050, C: 0.875 }, sand: 0.0880, gravel: 0.175 },
+        '20.0': { bag40: { A: 1.800, B: 1.500, C: 1.200 }, bag50: { A: 1.400, B: 1.200, C: 1.000 }, sand: 0.1000, gravel: 0.200 },
+        '22.5': { bag40: { A: 2.030, B: 1.688, C: 1.350 }, bag50: { A: 1.575, B: 1.350, C: 1.125 }, sand: 0.1125, gravel: 0.225 },
+        '25.0': { bag40: { A: 2.250, B: 1.875, C: 1.500 }, bag50: { A: 1.750, B: 1.500, C: 1.250 }, sand: 0.1250, gravel: 0.250 },
+        '27.5': { bag40: { A: 2.475, B: 2.063, C: 1.650 }, bag50: { A: 1.925, B: 1.650, C: 1.375 }, sand: 0.1380, gravel: 0.275 },
+        '30.0': { bag40: { A: 2.700, B: 2.250, C: 1.800 }, bag50: { A: 2.100, B: 1.800, C: 1.500 }, sand: 0.1500, gravel: 0.300 },
+      },
+
+      // TABLE 1-4: Standard Post, Beam & Girder Multipliers per Meter Length (Sampled & Exact Area Formula)
+      table1_4: {
+        '15x15': { bag40A: 0.203, bag40B: 0.169, bag50A: 0.158, bag50B: 0.135, sand: 0.011, gravel: 0.023 },
+        '15x20': { bag40A: 0.270, bag40B: 0.225, bag50A: 0.210, bag50B: 0.180, sand: 0.015, gravel: 0.030 },
+        '15x25': { bag40A: 0.338, bag40B: 0.281, bag50A: 0.263, bag50B: 0.225, sand: 0.019, gravel: 0.038 },
+        '15x30': { bag40A: 0.405, bag40B: 0.338, bag50A: 0.315, bag50B: 0.270, sand: 0.023, gravel: 0.045 },
+        '20x20': { bag40A: 0.360, bag40B: 0.300, bag50A: 0.280, bag50B: 0.240, sand: 0.020, gravel: 0.040 },
+        '20x25': { bag40A: 0.450, bag40B: 0.375, bag50A: 0.350, bag50B: 0.300, sand: 0.025, gravel: 0.050 },
+        '20x30': { bag40A: 0.540, bag40B: 0.450, bag50A: 0.420, bag50B: 0.360, sand: 0.030, gravel: 0.060 },
+        '25x25': { bag40A: 0.563, bag40B: 0.469, bag50A: 0.438, bag50B: 0.375, sand: 0.031, gravel: 0.063 },
+        '25x30': { bag40A: 0.675, bag40B: 0.563, bag50A: 0.525, bag50B: 0.450, sand: 0.038, gravel: 0.075 },
+        '25x40': { bag40A: 0.900, bag40B: 0.750, bag50A: 0.700, bag50B: 0.600, sand: 0.050, gravel: 0.100 },
+        '30x30': { bag40A: 0.810, bag40B: 0.675, bag50A: 0.630, bag50B: 0.540, sand: 0.045, gravel: 0.090 },
+        '30x40': { bag40A: 1.080, bag40B: 0.900, bag50A: 0.840, bag50B: 0.720, sand: 0.060, gravel: 0.120 },
+        '40x40': { bag40A: 1.440, bag40B: 1.200, bag50A: 1.120, bag50B: 0.960, sand: 0.080, gravel: 0.160 },
+        '40x60': { bag40A: 2.160, bag40B: 1.800, bag50A: 1.680, bag50B: 1.440, sand: 0.120, gravel: 0.240 },
+        '50x75': { bag40A: 3.375, bag40B: 2.813, bag50A: 2.625, bag50B: 2.250, sand: 0.188, gravel: 0.375 },
+      },
+
+      // TABLE 1-5: Circular Column per Meter Length
+      table1_5: {
+        25:  { bag40A: 0.442, bag40B: 0.368, bag50A: 0.344, bag50B: 0.295, sand: 0.025, gravel: 0.059 },
+        30:  { bag40A: 0.636, bag40B: 0.530, bag50A: 0.495, bag50B: 0.424, sand: 0.035, gravel: 0.071 },
+        35:  { bag40A: 0.866, bag40B: 0.722, bag50A: 0.673, bag50B: 0.577, sand: 0.048, gravel: 0.096 },
+        40:  { bag40A: 1.131, bag40B: 0.942, bag50A: 0.880, bag50B: 0.754, sand: 0.063, gravel: 0.126 },
+        45:  { bag40A: 1.431, bag40B: 1.193, bag50A: 1.113, bag50B: 0.954, sand: 0.080, gravel: 0.159 },
+        50:  { bag40A: 1.767, bag40B: 1.473, bag50A: 1.374, bag50B: 1.178, sand: 0.098, gravel: 0.196 },
+        55:  { bag40A: 2.138, bag40B: 1.782, bag50A: 1.663, bag50B: 1.425, sand: 0.119, gravel: 0.238 },
+        60:  { bag40A: 2.545, bag40B: 2.121, bag50A: 1.979, bag50B: 1.696, sand: 0.141, gravel: 0.283 },
+        65:  { bag40A: 2.986, bag40B: 2.488, bag50A: 2.323, bag50B: 1.991, sand: 0.166, gravel: 0.332 },
+        70:  { bag40A: 3.464, bag40B: 2.886, bag50A: 2.694, bag50B: 2.309, sand: 0.192, gravel: 0.385 },
+        75:  { bag40A: 3.976, bag40B: 3.313, bag50A: 3.093, bag50B: 2.651, sand: 0.221, gravel: 0.442 },
+        80:  { bag40A: 4.524, bag40B: 3.770, bag50A: 3.519, bag50B: 3.016, sand: 0.251, gravel: 0.503 },
+        85:  { bag40A: 5.107, bag40B: 4.256, bag50A: 3.972, bag50B: 3.405, sand: 0.284, gravel: 0.567 },
+        90:  { bag40A: 5.726, bag40B: 4.771, bag50A: 4.453, bag50B: 3.817, sand: 0.318, gravel: 0.636 },
+        100: { bag40A: 7.069, bag40B: 5.890, bag50A: 5.498, bag50B: 4.712, sand: 0.393, gravel: 0.785 },
+      },
+
+      // TABLE 1-6: Concrete Pipe per 1.00 m Pipe (Cement in kg, Sand & Gravel in cu.m.)
+      table1_6: {
+        '15x25':   { di: 15,  D: 25,  kgA: 11.31,  kgB: 9.42,   sand: 0.016, gravel: 0.0314 },
+        '20x30':   { di: 20,  D: 30,  kgA: 14.14,  kgB: 11.78,  sand: 0.020, gravel: 0.0400 },
+        '25x40':   { di: 25,  D: 40,  kgA: 27.57,  kgB: 22.97,  sand: 0.038, gravel: 0.0770 },
+        '30x45':   { di: 30,  D: 45,  kgA: 31.81,  kgB: 26.51,  sand: 0.044, gravel: 0.0884 },
+        '40x55':   { di: 40,  D: 55,  kgA: 40.29,  kgB: 33.58,  sand: 0.056, gravel: 0.1120 },
+        '45x60':   { di: 45,  D: 60,  kgA: 44.53,  kgB: 37.11,  sand: 0.062, gravel: 0.1240 },
+        '50x65':   { di: 50,  D: 65,  kgA: 48.77,  kgB: 40.64,  sand: 0.068, gravel: 0.1360 },
+        '60x80':   { di: 60,  D: 80,  kgA: 79.17,  kgB: 65.97,  sand: 0.110, gravel: 0.2200 },
+        '65x85':   { di: 65,  D: 85,  kgA: 84.82,  kgB: 70.69,  sand: 0.118, gravel: 0.2360 },
+        '70x90':   { di: 70,  D: 90,  kgA: 90.48,  kgB: 75.40,  sand: 0.126, gravel: 0.2510 },
+        '80x100':  { di: 80,  D: 100, kgA: 101.79, kgB: 84.82,  sand: 0.141, gravel: 0.2830 },
+        '90x110':  { di: 90,  D: 110, kgA: 113.10, kgB: 94.25,  sand: 0.157, gravel: 0.3140 },
+        '100x120': { di: 100, D: 120, kgA: 124.41, kgB: 103.67, sand: 0.173, gravel: 0.3460 },
+        '120x145': { di: 120, D: 145, kgA: 187.32, kgB: 156.10, sand: 0.260, gravel: 0.5200 },
+        '150x175': { di: 150, D: 175, kgA: 229.73, kgB: 191.44, sand: 0.319, gravel: 0.6380 },
+      },
+
+      // TABLE 2-1: Mortar & Plaster Mixture per Cubic Meter
+      table2_1: {
+        A: { ratio: '1 : 2', bag40: 18.0, bag50: 14.5, sand: 1.0 },
+        B: { ratio: '1 : 3', bag40: 12.0, bag50: 9.5,  sand: 1.0 },
+        C: { ratio: '1 : 4', bag40: 9.0,  bag50: 7.0,  sand: 1.0 },
+        D: { ratio: '1 : 5', bag40: 7.5,  bag50: 6.0,  sand: 1.0 },
+      },
+
+      // TABLE 2-2: Cement & Sand for CHB Mortar per Sq.M. Wall (12.5 pcs/sq.m.)
+      table2_2: {
+        '10x20x40': {
+          pcsPerSqm: 12.5,
+          bag40: { A: 0.788, B: 0.525, C: 0.394, D: 0.328 },
+          bag50: { A: 0.635, B: 0.416, C: 0.306, D: 0.263 },
+          sand: 0.0438,
+        },
+        '15x20x40': {
+          pcsPerSqm: 12.5,
+          bag40: { A: 1.519, B: 1.013, C: 0.759, D: 0.633 },
+          bag50: { A: 1.224, B: 0.802, C: 0.591, D: 0.506 },
+          sand: 0.0844,
+        },
+        '20x20x40': {
+          pcsPerSqm: 12.5,
+          bag40: { A: 2.250, B: 1.500, C: 1.125, D: 0.938 },
+          bag50: { A: 1.813, B: 1.138, C: 0.875, D: 0.750 },
+          sand: 0.1250,
+        },
+      },
+
+      // TABLE 2-3: Cement, Sand & Gravel for CHB Footing per Linear Meter
+      table2_3: {
+        '10x30': { bag40A: 0.270, bag40B: 0.225, bag50A: 0.210, bag50B: 0.180, sand: 0.015, gravel: 0.030 },
+        '10x35': { bag40A: 0.315, bag40B: 0.263, bag50A: 0.245, bag50B: 0.210, sand: 0.018, gravel: 0.035 },
+        '10x40': { bag40A: 0.360, bag40B: 0.300, bag50A: 0.280, bag50B: 0.240, sand: 0.020, gravel: 0.040 },
+        '10x50': { bag40A: 0.450, bag40B: 0.375, bag50A: 0.350, bag50B: 0.300, sand: 0.025, gravel: 0.050 },
+        '15x40': { bag40A: 0.540, bag40B: 0.450, bag50A: 0.420, bag50B: 0.360, sand: 0.030, gravel: 0.060 },
+        '15x45': { bag40A: 0.608, bag40B: 0.506, bag50A: 0.473, bag50B: 0.405, sand: 0.034, gravel: 0.068 },
+        '15x50': { bag40A: 0.675, bag40B: 0.563, bag50A: 0.525, bag50B: 0.450, sand: 0.038, gravel: 0.075 },
+        '15x60': { bag40A: 0.810, bag40B: 0.675, bag50A: 0.630, bag50B: 0.540, sand: 0.045, gravel: 0.090 },
+        '20x40': { bag40A: 0.720, bag40B: 0.600, bag50A: 0.560, bag50B: 0.480, sand: 0.040, gravel: 0.080 },
+        '20x50': { bag40A: 0.900, bag40B: 0.750, bag50A: 0.700, bag50B: 0.600, sand: 0.050, gravel: 0.100 },
+        '20x60': { bag40A: 1.080, bag40B: 0.900, bag50A: 0.840, bag50B: 0.720, sand: 0.060, gravel: 0.120 },
+      },
+
+      // TABLE 2-4: Plastering per Sq.M. (16 mm average thickness)
+      table2_4: {
+        A: { bag40: 0.288, bag50: 0.232, sand: 0.016 },
+        B: { bag40: 0.192, bag50: 0.152, sand: 0.016 },
+        C: { bag40: 0.144, bag50: 0.112, sand: 0.016 },
+        D: { bag40: 0.120, bag50: 0.096, sand: 0.016 },
+      },
+
+      // TABLE 2-5: Mortar per 100 CHB
+      table2_5: {
+        '10x20x40': {
+          bag40: { A: 6.300, B: 4.200, C: 3.152, D: 2.624 },
+          bag50: { A: 5.075, B: 3.328, C: 2.448, D: 2.104 },
+          sand: 0.350,
+        },
+        '15x20x40': {
+          bag40: { A: 12.150, B: 8.104, C: 6.072, D: 5.064 },
+          bag50: { A: 9.788,  B: 6.416, C: 4.728, D: 4.048 },
+          sand: 0.675,
+        },
+        '20x20x40': {
+          bag40: { A: 18.000, B: 12.000, C: 9.000, D: 7.504 },
+          bag50: { A: 14.500, B: 9.504,  C: 7.000, D: 6.000 },
+          sand: 1.000,
+        },
+      },
+
+      // TABLE 2-6: Plastering per 100 CHB (16 mm average thickness)
+      table2_6: {
+        1: {
+          bag40: { A: 2.304, B: 1.536, C: 1.152, D: 0.960 },
+          bag50: { A: 1.856, B: 1.216, C: 0.896, D: 0.768 },
+          sand: 0.128,
+        },
+        2: {
+          bag40: { A: 4.608, B: 3.072, C: 2.304, D: 1.920 },
+          bag50: { A: 3.712, B: 2.432, C: 1.792, D: 1.536 },
+          sand: 0.256,
+        },
+      },
+    };
+
+    /**
+     * =========================================================================
+     * APPLICATION STATE
+     * =========================================================================
+     */
+    const STATE = {
+      bagSize: 40, // 40 or 50 kg
+      activeChapter: 'ch1',
+      methods: {
+        m1A: 'volume',
+        m1B: 'linear',
+        m1D: 'linear',
+        m1E: 'table',
+        m2A: 'area',
+        m2B: 'linear',
+      },
+      latestResults: {}, // Stores latest computed objects keyed by calcId ('1A', '1B', etc.)
+      bomItems: [],      // Array of items added to Project BOM
+    };
+
+    /**
+     * =========================================================================
+     * UTILITY & FORMATTING HELPERS
+     * =========================================================================
+     */
+    function fmtNum(val, decimals = 2) {
+      if (!isFinite(val) || isNaN(val)) return '0.00';
+      return Number(val).toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      });
+    }
+
+    function fmtPeso(val) {
+      return '₱' + Number(val || 0).toLocaleString('en-PH', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+    }
+
+    /**
+     * Fajardo Practical Order Rounding Rule:
+     * Whole bags / whole CHB pieces / practical cubic meters rounded up ("say X")
+     */
+    function roundOrderBags(exact) {
+      if (exact <= 0) return 0;
+      return Math.ceil(exact - 1e-9);
+    }
+
+    function roundOrderAgg(exact) {
+      if (exact <= 0) return 0;
+      // Round up to nearest 0.5 cu.m. if small, or whole cu.m. per Fajardo's "say X cu.m."
+      // We display both exact cu.m. and Fajardo's rounded-up whole cu.m. (or 0.5 step if < 1)
+      if (exact < 1) return Math.ceil(exact * 2 - 1e-9) / 2;
+      return Math.ceil(exact - 1e-9);
+    }
+
+    function roundOrderChb(exact) {
+      if (exact <= 0) return 0;
+      return Math.ceil(exact - 1e-9);
+    }
+
+    function getUnitPrices() {
+      return {
+        cement: Math.max(0, parseFloat(document.getElementById('price-cement')?.value) || 0),
+        sand:   Math.max(0, parseFloat(document.getElementById('price-sand')?.value) || 0),
+        gravel: Math.max(0, parseFloat(document.getElementById('price-gravel')?.value) || 0),
+        chb:    Math.max(0, parseFloat(document.getElementById('price-chb')?.value) || 0),
+      };
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-900 text-white border-rose-700'
+        : type === 'info'
+        ? 'bg-slate-900 text-white border-slate-700'
+        : 'bg-emerald-900 text-white border-emerald-700';
+
+      toast.className = `${colors} border px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto max-w-sm`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    /**
+     * =========================================================================
+     * SHARED RESULT CARD RENDERER (WITH FORMULA VERIFICATION & ADD TO BOM)
+     * =========================================================================
+     */
+    function renderResultCard(calcId, data) {
+      STATE.latestResults[calcId] = data;
+      const prices = getUnitPrices();
+
+      const orderCement = roundOrderBags(data.cementBags);
+      const orderSand   = roundOrderAgg(data.sandCum);
+      const orderGravel = roundOrderAgg(data.gravelCum);
+      const orderChb    = roundOrderChb(data.chbPcs || 0);
+
+      const costCement = orderCement * prices.cement;
+      const costSand   = orderSand * prices.sand;
+      const costGravel = orderGravel * prices.gravel;
+      const costChb    = orderChb * prices.chb;
+      const totalCost  = costCement + costSand + costGravel + costChb;
+      const showCost   = totalCost > 0;
+
+      const container = document.getElementById(`res-${calcId}`);
+      if (!container) return;
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-full">
+          <!-- Card Header -->
+          <div class="bg-slate-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-mono text-amber-400 uppercase">${data.referenceTag}</span>
+              <h3 class="text-sm sm:text-base font-bold">${data.title}</h3>
+            </div>
+            <button type="button" onclick="addToBom('${calcId}')"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-sm transition flex items-center gap-1.5">
+              <span>+ Add to Project BOM</span>
+            </button>
+          </div>
+
+          <!-- Material Quantity Cards -->
+          <div class="p-5 space-y-5 flex-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 ${data.chbPcs > 0 ? 'xl:grid-cols-4' : 'xl:grid-cols-3'} gap-3">
+              ${data.chbPcs > 0 ? `
+              <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5">
+                <div class="text-[11px] font-bold uppercase text-blue-700">CHB (${data.chbSizeLabel || ''})</div>
+                <div class="mt-1 flex items-baseline justify-between">
+                  <span class="text-xl font-extrabold font-mono text-slate-900">${orderChb.toLocaleString()} <span class="text-xs font-semibold">pcs</span></span>
+                </div>
+                <div class="text-[11px] font-mono text-slate-500 mt-1">Exact: ${fmtNum(data.chbPcs, 2)} pcs</div>
+                ${showCost ? `<div class="text-xs font-bold text-blue-800 mt-1.5 pt-1.5 border-t border-blue-200/70">${fmtPeso(costChb)}</div>` : ''}
+              </div>
+              ` : ''}
+
+              <!-- Cement -->
+              <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5">
+                <div class="text-[11px] font-bold uppercase text-amber-800">Cement (${STATE.bagSize} kg/bag)</div>
+                <div class="mt-1">
+                  <span class="text-xl font-extrabold font-mono text-slate-900">say ${orderCement.toLocaleString()} <span class="text-xs font-semibold">bags</span></span>
+                </div>
+                <div class="text-[11px] font-mono text-slate-600 mt-1">
+                  Exact: ${fmtNum(data.cementBags, 3)} bags
+                  ${data.cementKg ? `<br/>(${fmtNum(data.cementKg, 2)} kg)` : ''}
+                </div>
+                ${showCost ? `<div class="text-xs font-bold text-amber-900 mt-1.5 pt-1.5 border-t border-amber-200/70">${fmtPeso(costCement)}</div>` : ''}
+              </div>
+
+              <!-- Sand -->
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                <div class="text-[11px] font-bold uppercase text-slate-600">Sand (Fine Agg.)</div>
+                <div class="mt-1">
+                  <span class="text-xl font-extrabold font-mono text-slate-900">say ${fmtNum(orderSand, orderSand % 1 === 0 ? 0 : 1)} <span class="text-xs font-semibold">m&sup3;</span></span>
+                </div>
+                <div class="text-[11px] font-mono text-slate-500 mt-1">Exact: ${fmtNum(data.sandCum, 3)} cu.m.</div>
+                ${showCost ? `<div class="text-xs font-bold text-slate-800 mt-1.5 pt-1.5 border-t border-slate-200">${fmtPeso(costSand)}</div>` : ''}
+              </div>
+
+              <!-- Gravel -->
+              ${data.gravelCum > 0 || data.showGravel ? `
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                <div class="text-[11px] font-bold uppercase text-slate-600">Gravel (Coarse Agg.)</div>
+                <div class="mt-1">
+                  <span class="text-xl font-extrabold font-mono text-slate-900">say ${fmtNum(orderGravel, orderGravel % 1 === 0 ? 0 : 1)} <span class="text-xs font-semibold">m&sup3;</span></span>
+                </div>
+                <div class="text-[11px] font-mono text-slate-500 mt-1">Exact: ${fmtNum(data.gravelCum, 3)} cu.m.</div>
+                ${showCost ? `<div class="text-xs font-bold text-slate-800 mt-1.5 pt-1.5 border-t border-slate-200">${fmtPeso(costGravel)}</div>` : ''}
+              </div>
+              ` : ''}
+            </div>
+
+            <!-- Estimated Cost Summary Banner -->
+            ${showCost ? `
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 flex items-center justify-between">
+              <div>
+                <span class="text-xs font-bold text-emerald-900">Estimated Material Cost</span>
+                <span class="block text-[11px] text-emerald-700">Based on practical rounded-up order quantities</span>
+              </div>
+              <span class="text-lg font-extrabold font-mono text-emerald-900">${fmtPeso(totalCost)}</span>
+            </div>
+            ` : ''}
+
+            <!-- Step-by-Step Fajardo Solution Breakdown -->
+            <div class="bg-slate-900/5 border border-slate-200 rounded-xl p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Step-by-Step Fajardo Solution Breakdown</span>
+                <span class="text-[11px] font-mono text-slate-500">${data.methodLabel}</span>
+              </div>
+              <ol class="space-y-1.5 text-xs font-mono text-slate-700 list-decimal list-inside">
+                ${data.steps.map(step => `<li class="leading-relaxed">${step}</li>`).join('')}
+              </ol>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * CHAPTER 1 CALCULATORS
+     * =========================================================================
+     */
+
+    // 1A: Concrete Slab & Wall
+    function setMethod1A(method) {
+      STATE.methods.m1A = method;
+      const isVol = method === 'volume';
+      document.getElementById('inputs-1a-volume').classList.toggle('hidden', !isVol);
+      document.getElementById('inputs-1a-area').classList.toggle('hidden', isVol);
+
+      document.getElementById('m1a-volume').className = isVol
+        ? 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition'
+        : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition';
+      document.getElementById('m1a-area').className = !isVol
+        ? 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition'
+        : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition';
+      calc1A();
+    }
+
+    function calc1A() {
+      const method = STATE.methods.m1A;
+      const cls = document.getElementById('c1a-class').value;
+      const qty = Math.max(1, parseFloat(document.getElementById('c1a-qty').value) || 1);
+      const label = document.getElementById('c1a-label').value.trim() || 'Concrete Slab & Wall';
+      const bagKey = STATE.bagSize === 40 ? 'bag40' : 'bag50';
+      const mix = FAJARDO_DATA.table1_2[cls];
+
+      let cementBags = 0, sandCum = 0, gravelCum = 0, steps = [];
+
+      if (method === 'volume') {
+        const L = Math.max(0, parseFloat(document.getElementById('c1a-length').value) || 0);
+        const W = Math.max(0, parseFloat(document.getElementById('c1a-width').value) || 0);
+        const T_cm = Math.max(0, parseFloat(document.getElementById('c1a-thick-cm').value) || 0);
+        const T_m = T_cm / 100;
+        const volOne = T_m * W * L;
+        const volTotal = volOne * qty;
+
+        const cFactor = mix[bagKey];
+        cementBags = volTotal * cFactor;
+        sandCum = volTotal * mix.sand;
+        gravelCum = volTotal * mix.gravel;
+
+        steps = [
+          `Convert thickness: ${T_cm} cm &divide; 100 = <strong>${fmtNum(T_m, 3)} m</strong>`,
+          `Volume = ${fmtNum(T_m, 3)} m &times; ${fmtNum(W, 2)} m &times; ${fmtNum(L, 2)} m${qty > 1 ? ` &times; ${qty} units` : ''} = <strong>${fmtNum(volTotal, 3)} cu.m.</strong>`,
+          `Table 1-2 (Class ${cls} [${mix.ratio}], ${STATE.bagSize}kg bag): Cement = ${cFactor}, Sand = ${mix.sand}, Gravel = ${mix.gravel}`,
+          `Cement = ${fmtNum(volTotal, 3)} &times; ${cFactor} = <strong>${fmtNum(cementBags, 3)} bags</strong> (say ${roundOrderBags(cementBags)} bags)`,
+          `Sand = ${fmtNum(volTotal, 3)} &times; ${mix.sand} = <strong>${fmtNum(sandCum, 3)} cu.m.</strong>`,
+          `Gravel = ${fmtNum(volTotal, 3)} &times; ${mix.gravel} = <strong>${fmtNum(gravelCum, 3)} cu.m.</strong>`,
+        ];
+      } else {
+        const areaOne = Math.max(0, parseFloat(document.getElementById('c1a-area').value) || 0);
+        const thickKey = document.getElementById('c1a-table-thick').value;
+        const totalArea = areaOne * qty;
+        const row = FAJARDO_DATA.table1_3[thickKey];
+
+        // Table 1-3 explicitly lists A, B, C; for Class AA derive proportionally from 12.0 / 9.5 bags/cu.m.
+        let cFactor = 0;
+        if (cls === 'AA') {
+          const t_m = parseFloat(thickKey) / 100;
+          cFactor = Number((t_m * mix[bagKey]).toFixed(3));
+        } else {
+          cFactor = row[bagKey][cls];
+        }
+
+        cementBags = totalArea * cFactor;
+        sandCum = totalArea * row.sand;
+        gravelCum = totalArea * row.gravel;
+
+        steps = [
+          `Total Area = ${fmtNum(areaOne, 2)} sq.m.${qty > 1 ? ` &times; ${qty} units` : ''} = <strong>${fmtNum(totalArea, 2)} sq.m.</strong>`,
+          `Table 1-3 (${thickKey} cm slab, Class ${cls}, ${STATE.bagSize}kg): Cement = ${cFactor}/m&sup2;, Sand = ${row.sand}/m&sup2;, Gravel = ${row.gravel}/m&sup2;`,
+          `Cement = ${fmtNum(totalArea, 2)} &times; ${cFactor} = <strong>${fmtNum(cementBags, 3)} bags</strong> (say ${roundOrderBags(cementBags)} bags)`,
+          `Sand = ${fmtNum(totalArea, 2)} &times; ${row.sand} = <strong>${fmtNum(sandCum, 3)} cu.m.</strong>`,
+          `Gravel = ${fmtNum(totalArea, 2)} &times; ${row.gravel} = <strong>${fmtNum(gravelCum, 3)} cu.m.</strong>`,
+        ];
+      }
+
+      renderResultCard('1A', {
+        referenceTag: method === 'volume' ? 'Sec. 1-5 &bull; Table 1-2' : 'Sec. 1-6 &bull; Table 1-3',
+        title: label,
+        methodLabel: method === 'volume' ? 'Volume Method' : 'Area Method',
+        cementBags,
+        sandCum,
+        gravelCum,
+        showGravel: true,
+        steps,
+      });
+    }
+
+    // 1B: Rectangular Column, Post, Beam & Girder
+    function setMethod1B(method) {
+      STATE.methods.m1B = method;
+      const isLin = method === 'linear';
+      document.getElementById('m1b-linear').className = isLin
+        ? 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition'
+        : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition';
+      document.getElementById('m1b-volume').className = !isLin
+        ? 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition'
+        : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition';
+      calc1B();
+    }
+
+    function calc1B() {
+      const method = STATE.methods.m1B;
+      const wCm = Math.max(1, parseFloat(document.getElementById('c1b-width').value) || 0);
+      const dCm = Math.max(1, parseFloat(document.getElementById('c1b-depth').value) || 0);
+      const lenM = Math.max(0.01, parseFloat(document.getElementById('c1b-length').value) || 0);
+      const qty = Math.max(1, parseFloat(document.getElementById('c1b-qty').value) || 1);
+      const cls = document.getElementById('c1b-class').value;
+      const label = document.getElementById('c1b-label').value.trim() || `Rectangular Members (${wCm}x${dCm} cm)`;
+      const bagKey = STATE.bagSize === 40 ? 'bag40' : 'bag50';
+      const mix = FAJARDO_DATA.table1_2[cls];
+
+      const wM = wCm / 100;
+      const dM = dCm / 100;
+      const totalLen = lenM * qty;
+      const crossArea = wM * dM;
+
+      let cementBags = 0, sandCum = 0, gravelCum = 0, steps = [];
+
+      if (method === 'linear') {
+        const key1 = `${wCm}x${dCm}`;
+        const key2 = `${dCm}x${wCm}`;
+        const preset = FAJARDO_DATA.table1_4[key1] || FAJARDO_DATA.table1_4[key2];
+
+        let cPerM, sPerM, gPerM, sourceNote;
+        if (preset && (cls === 'A' || cls === 'B')) {
+          const propKey = `${bagKey}${cls}`;
+          cPerM = preset[propKey];
+          sPerM = preset.sand;
+          gPerM = preset.gravel;
+          sourceNote = `Table 1-4 (${wCm}&times;${dCm} cm, Class ${cls})`;
+        } else {
+          cPerM = Number((crossArea * mix[bagKey]).toFixed(3));
+          sPerM = Number((crossArea * mix.sand).toFixed(3));
+          gPerM = Number((crossArea * mix.gravel).toFixed(3));
+          sourceNote = `Table 1-4 Formula (${fmtNum(wM, 2)}m &times; ${fmtNum(dM, 2)}m &times; Table 1-2 Class ${cls})`;
+        }
+
+        cementBags = totalLen * cPerM;
+        sandCum = totalLen * sPerM;
+        gravelCum = totalLen * gPerM;
+
+        steps = [
+          `Total Linear Length = ${qty} pcs &times; ${fmtNum(lenM, 2)} m = <strong>${fmtNum(totalLen, 2)} meters</strong>`,
+          `${sourceNote}: Cement = ${cPerM}/m, Sand = ${sPerM}/m, Gravel = ${gPerM}/m`,
+          `Cement = ${fmtNum(totalLen, 2)} &times; ${cPerM} = <strong>${fmtNum(cementBags, 3)} bags</strong> (say ${roundOrderBags(cementBags)} bags)`,
+          `Sand = ${fmtNum(totalLen, 2)} &times; ${sPerM} = <strong>${fmtNum(sandCum, 3)} cu.m.</strong>`,
+          `Gravel = ${fmtNum(totalLen, 2)} &times; ${gPerM} = <strong>${fmtNum(gravelCum, 3)} cu.m.</strong>`,
+        ];
+      } else {
+        const volOne = wM * dM * lenM;
+        const volTotal = volOne * qty;
+        const cFactor = mix[bagKey];
+
+        cementBags = volTotal * cFactor;
+        sandCum = volTotal * mix.sand;
+        gravelCum = volTotal * mix.gravel;
+
+        steps = [
+          `Volume per member = ${fmtNum(wM, 2)} m &times; ${fmtNum(dM, 2)} m &times; ${fmtNum(lenM, 2)} m = <strong>${fmtNum(volOne, 4)} cu.m.</strong>`,
+          `Total Volume (${qty} pcs) = ${fmtNum(volOne, 4)} &times; ${qty} = <strong>${fmtNum(volTotal, 3)} cu.m.</strong>`,
+          `Table 1-2 (Class ${cls}, ${STATE.bagSize}kg): Cement = ${fmtNum(volTotal, 3)} &times; ${cFactor} = <strong>${fmtNum(cementBags, 3)} bags</strong>`,
+          `Sand = ${fmtNum(volTotal, 3)} &times; ${mix.sand} = <strong>${fmtNum(sandCum, 3)} cu.m.</strong>`,
+          `Gravel = ${fmtNum(volTotal, 3)} &times; ${mix.gravel} = <strong>${fmtNum(gravelCum, 3)} cu.m.</strong>`,
+        ];
+      }
+
+      renderResultCard('1B', {
+        referenceTag: 'Sec. 1-7, 1-8, 1-10 &amp; 1-11 &bull; Table 1-4',
+        title: label,
+        methodLabel: method === 'linear' ? 'Linear Meter Method' : 'Volume Method',
+        cementBags,
+        sandCum,
+        gravelCum,
+        showGravel: true,
+        steps,
+      });
+    }
+
+    // 1C: Post & Isolated Footing Combined
+    function calc1C() {
+      const pW = (parseFloat(document.getElementById('c1c-post-w').value) || 0) / 100;
+      const pD = (parseFloat(document.getElementById('c1c-post-d').value) || 0) / 100;
+      const pH = parseFloat(document.getElementById('c1c-post-h').value) || 0;
+
+      const fW = parseFloat(document.getElementById('c1c-foot-w').value) || 0;
+      const fL = parseFloat(document.getElementById('c1c-foot-l').value) || 0;
+      const fT = (parseFloat(document.getElementById('c1c-foot-t').value) || 0) / 100;
+
+      const qty = Math.max(1, parseFloat(document.getElementById('c1c-qty').value) || 1);
+      const cls = document.getElementById('c1c-class').value;
+      const label = document.getElementById('c1c-label').value.trim() || 'Posts & Isolated Footings';
+      const bagKey = STATE.bagSize === 40 ? 'bag40' : 'bag50';
+      const mix = FAJARDO_DATA.table1_2[cls];
+
+      const volPosts = qty * (pW * pD * pH);
+      const volFootings = qty * (fT * fW * fL);
+      const totalVol = volPosts + volFootings;
+
+      const cFactor = mix[bagKey];
+      const cementBags = totalVol * cFactor;
+      const sandCum = totalVol * mix.sand;
+      const gravelCum = totalVol * mix.gravel;
+
+      const steps = [
+        `Volume of ${qty} Posts = ${qty} &times; (${fmtNum(pW, 2)} &times; ${fmtNum(pD, 2)} &times; ${fmtNum(pH, 2)}) = <strong>${fmtNum(volPosts, 3)} cu.m.</strong>`,
+        `Volume of ${qty} Footings = ${qty} &times; (${fmtNum(fT, 2)} &times; ${fmtNum(fW, 2)} &times; ${fmtNum(fL, 2)}) = <strong>${fmtNum(volFootings, 3)} cu.m.</strong>`,
+        `Combined Concrete Volume = ${fmtNum(volPosts, 3)} + ${fmtNum(volFootings, 3)} = <strong>${fmtNum(totalVol, 3)} cu.m.</strong>`,
+        `Table 1-2 (Class ${cls}, ${STATE.bagSize}kg): Cement = ${fmtNum(totalVol, 3)} &times; ${cFactor} = <strong>${fmtNum(cementBags, 3)} bags</strong> (say ${roundOrderBags(cementBags)} bags)`,
+        `Sand = ${fmtNum(totalVol, 3)} &times; ${mix.sand} = <strong>${fmtNum(sandCum, 3)} cu.m.</strong>`,
+        `Gravel = ${fmtNum(totalVol, 3)} &times; ${mix.gravel} = <strong>${fmtNum(gravelCum, 3)} cu.m.</strong>`,
+      ];
+
+      renderResultCard('1C', {
+        referenceTag: 'Sec. 1-9 &bull; Table 1-2',
+        title: label,
+        methodLabel: 'Combined Volume Method',
+        cementBags,
+        sandCum,
+        gravelCum,
+        showGravel: true,
+        steps,
+      });
+    }
+
+    // 1D: Circular Column
+    function setMethod1D(method) {
+      STATE.methods.m1D = method;
+      const isLin = method === 'linear';
+      document.getElementById('m1d-linear').className = isLin
+        ? 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition'
+        : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition';
+      document.getElementById('m1d-volume').className = !isLin
+        ? 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition'
+        : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition';
+      calc1D();
+    }
+
+    function calc1D() {
+      const method = STATE.methods.m1D;
+      const diaCm = Math.max(5, parseFloat(document.getElementById('c1d-dia').value) || 0);
+      const heightM = Math.max(0.1, parseFloat(document.getElementById('c1d-height').value) || 0);
+      const qty = Math.max(1, parseFloat(document.getElementById('c1d-qty').value) || 1);
+      const cls = document.getElementById('c1d-class').value;
+      const label = document.getElementById('c1d-label').value.trim() || `Circular Columns (${diaCm} cm dia.)`;
+      const bagKey = STATE.bagSize === 40 ? 'bag40' : 'bag50';
+      const mix = FAJARDO_DATA.table1_2[cls];
+
+      const radiusM = (diaCm / 100) / 2;
+      const areaCircle = 3.1416 * radiusM * radiusM;
+      const totalLen = qty * heightM;
+
+      let cementBags = 0, sandCum = 0, gravelCum = 0, steps = [];
+
+      if (method === 'linear') {
+        const preset = FAJARDO_DATA.table1_5[diaCm];
+        let cPerM, sPerM, gPerM, note;
+        if (preset && (cls === 'A' || cls === 'B')) {
+          cPerM = preset[`${bagKey}${cls}`];
+          sPerM = preset.sand;
+          gPerM = preset.gravel;
+          note = `Table 1-5 (${diaCm} cm dia., Class ${cls})`;
+        } else {
+          cPerM = Number((areaCircle * mix[bagKey]).toFixed(3));
+          sPerM = Number((areaCircle * mix.sand).toFixed(3));
+          gPerM = Number((areaCircle * mix.gravel).toFixed(3));
+          note = `Circular Area (&pi;r&sup2; = ${fmtNum(areaCircle, 4)} m&sup2;) &times; Table 1-2 Class ${cls}`;
+        }
+
+        cementBags = totalLen * cPerM;
+        sandCum = totalLen * sPerM;
+        gravelCum = totalLen * gPerM;
+
+        steps = [
+          `Total Height / Length = ${qty} pcs &times; ${fmtNum(heightM, 2)} m = <strong>${fmtNum(totalLen, 2)} meters</strong>`,
+          `${note}: Cement = ${cPerM}/m, Sand = ${sPerM}/m, Gravel = ${gPerM}/m`,
+          `Cement = ${fmtNum(totalLen, 2)} &times; ${cPerM} = <strong>${fmtNum(cementBags, 3)} bags</strong> (say ${roundOrderBags(cementBags)} bags)`,
+          `Sand = ${fmtNum(totalLen, 2)} &times; ${sPerM} = <strong>${fmtNum(sandCum, 3)} cu.m.</strong>`,
+          `Gravel = ${fmtNum(totalLen, 2)} &times; ${gPerM} = <strong>${fmtNum(gravelCum, 3)} cu.m.</strong>`,
+        ];
+      } else {
+        const volTotal = areaCircle * totalLen;
+        const cFactor = mix[bagKey];
+
+        cementBags = volTotal * cFactor;
+        sandCum = volTotal * mix.sand;
+        gravelCum = volTotal * mix.gravel;
+
+        steps = [
+          `Cross-sectional Area = 3.1416 &times; (${fmtNum(radiusM, 3)} m)&sup2; = <strong>${fmtNum(areaCircle, 4)} sq.m.</strong>`,
+          `Total Volume = ${fmtNum(areaCircle, 4)} &times; ${fmtNum(totalLen, 2)} m = <strong>${fmtNum(volTotal, 3)} cu.m.</strong>`,
+          `Table 1-2 (Class ${cls}, ${STATE.bagSize}kg): Cement = ${fmtNum(volTotal, 3)} &times; ${cFactor} = <strong>${fmtNum(cementBags, 3)} bags</strong>`,
+          `Sand = ${fmtNum(volTotal, 3)} &times; ${mix.sand} = <strong>${fmtNum(sandCum, 3)} cu.m.</strong>`,
+          `Gravel = ${fmtNum(volTotal, 3)} &times; ${mix.gravel} = <strong>${fmtNum(gravelCum, 3)} cu.m.</strong>`,
+        ];
+      }
+
+      renderResultCard('1D', {
+        referenceTag: 'Sec. 1-12 &bull; Table 1-5',
+        title: label,
+        methodLabel: method === 'linear' ? 'Linear Meter Method' : 'Volume Method',
+        cementBags,
+        sandCum,
+        gravelCum,
+        showGravel: true,
+        steps,
+      });
+    }
+
+    // 1E: Concrete Pipes
+    function setMethod1E(method) {
+      STATE.methods.m1E = method;
+      const isTbl = method === 'table';
+      document.getElementById('inputs-1e-table').classList.toggle('hidden', !isTbl);
+      document.getElementById('inputs-1e-volume').classList.toggle('hidden', isTbl);
+
+      document.getElementById('m1e-table').className = isTbl
+        ? 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition'
+        : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition';
+      document.getElementById('m1e-volume').className = !isTbl
+        ? 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition'
+        : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition';
+      calc1E();
+    }
+
+    function calc1E() {
+      const method = STATE.methods.m1E;
+      const qty = Math.max(1, parseFloat(document.getElementById('c1e-qty').value) || 1);
+      const cls = document.getElementById('c1e-class').value;
+      const label = document.getElementById('c1e-label').value.trim() || 'Concrete Pipes';
+      const bagKg = STATE.bagSize;
+
+      let cementKg = 0, cementBags = 0, sandCum = 0, gravelCum = 0, steps = [];
+
+      if (method === 'table') {
+        const presetKey = document.getElementById('c1e-preset').value;
+        const row = FAJARDO_DATA.table1_6[presetKey];
+        const kgPerPipe = cls === 'A' ? row.kgA : row.kgB;
+
+        cementKg = qty * kgPerPipe;
+        cementBags = cementKg / bagKg;
+        sandCum = qty * row.sand;
+        gravelCum = qty * row.gravel;
+
+        steps = [
+          `Table 1-6 (${row.di} cm inner &times; ${row.D} cm outer, 1.00 m pipe, Class ${cls}): Cement = ${kgPerPipe} kg/pipe, Sand = ${row.sand} m&sup3;/pipe, Gravel = ${row.gravel} m&sup3;/pipe`,
+          `Total Cement (kg) = ${qty} pcs &times; ${kgPerPipe} kg = <strong>${fmtNum(cementKg, 2)} kg</strong>`,
+          `Convert to ${bagKg} kg bags = ${fmtNum(cementKg, 2)} &divide; ${bagKg} = <strong>${fmtNum(cementBags, 3)} bags</strong> (say ${roundOrderBags(cementBags)} bags)`,
+          `Sand = ${qty} pcs &times; ${row.sand} = <strong>${fmtNum(sandCum, 3)} cu.m.</strong>`,
+          `Gravel = ${qty} pcs &times; ${row.gravel} = <strong>${fmtNum(gravelCum, 3)} cu.m.</strong>`,
+        ];
+      } else {
+        const diM = (parseFloat(document.getElementById('c1e-di').value) || 0) / 100;
+        const doM = Math.max(diM + 0.02, (parseFloat(document.getElementById('c1e-do').value) || 0) / 100);
+        const lenM = Math.max(0.1, parseFloat(document.getElementById('c1e-len').value) || 1.0);
+        const mix = FAJARDO_DATA.table1_2[cls];
+        const bagKey = bagKg === 40 ? 'bag40' : 'bag50';
+
+        const grossVol = 0.7854 * doM * doM * lenM;
+        const holeVol  = 0.7854 * diM * diM * lenM;
+        const netVolOne = Math.max(0, grossVol - holeVol);
+        const totalNetVol = netVolOne * qty;
+
+        cementBags = totalNetVol * mix[bagKey];
+        cementKg = cementBags * bagKg;
+        sandCum = totalNetVol * mix.sand;
+        gravelCum = totalNetVol * mix.gravel;
+
+        steps = [
+          `Gross Volume = 0.7854 &times; (${fmtNum(doM, 2)} m)&sup2; &times; ${fmtNum(lenM, 2)} m = <strong>${fmtNum(grossVol, 4)} cu.m.</strong>`,
+          `Hole Volume = 0.7854 &times; (${fmtNum(diM, 2)} m)&sup2; &times; ${fmtNum(lenM, 2)} m = <strong>${fmtNum(holeVol, 4)} cu.m.</strong>`,
+          `Net Volume (${qty} pipes) = (${fmtNum(grossVol, 4)} &minus; ${fmtNum(holeVol, 4)}) &times; ${qty} = <strong>${fmtNum(totalNetVol, 3)} cu.m.</strong>`,
+          `Table 1-2 (Class ${cls}, ${bagKg}kg): Cement = ${fmtNum(totalNetVol, 3)} &times; ${mix[bagKey]} = <strong>${fmtNum(cementBags, 3)} bags</strong> (${fmtNum(cementKg, 1)} kg)`,
+          `Sand = ${fmtNum(totalNetVol, 3)} &times; ${mix.sand} = <strong>${fmtNum(sandCum, 3)} cu.m.</strong> | Gravel = <strong>${fmtNum(gravelCum, 3)} cu.m.</strong>`,
+        ];
+      }
+
+      renderResultCard('1E', {
+        referenceTag: 'Sec. 1-13 &bull; Table 1-6',
+        title: label,
+        methodLabel: method === 'table' ? 'Table 1-6 Standard Pipe' : 'Volume Method',
+        cementBags,
+        cementKg,
+        sandCum,
+        gravelCum,
+        showGravel: true,
+        steps,
+      });
+    }
+
+    /**
+     * =========================================================================
+     * CHAPTER 2 CALCULATORS (MASONRY — CONCRETE HOLLOW BLOCKS)
+     * =========================================================================
+     */
+
+    // 2A: CHB Wall, Mortar & Plastering
+    function setMethod2A(method) {
+      STATE.methods.m2A = method;
+      const isArea = method === 'area';
+      document.getElementById('m2a-area').className = isArea
+        ? 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition'
+        : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition';
+      document.getElementById('m2a-per100').className = !isArea
+        ? 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition'
+        : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition';
+      calc2A();
+    }
+
+    function calc2A() {
+      const method = STATE.methods.m2A;
+      const length = Math.max(0, parseFloat(document.getElementById('c2a-length').value) || 0);
+      const height = Math.max(0, parseFloat(document.getElementById('c2a-height').value) || 0);
+      const openings = Math.max(0, parseFloat(document.getElementById('c2a-openings').value) || 0);
+      const chbSize = document.getElementById('c2a-size').value;
+      const mortarCls = document.getElementById('c2a-mortar-class').value;
+      const plasterFaces = parseInt(document.getElementById('c2a-plaster-faces').value, 10) || 0;
+      const plasterCls = document.getElementById('c2a-plaster-class').value;
+      const label = document.getElementById('c2a-label').value.trim() || `CHB Wall (${chbSize} cm)`;
+      const bagKey = STATE.bagSize === 40 ? 'bag40' : 'bag50';
+
+      const grossArea = length * height;
+      const netArea = Math.max(0, grossArea - openings);
+      const chbPcsExact = netArea * 12.5;
+      const chbPcsOrder = roundOrderChb(chbPcsExact);
+
+      let mortarCement = 0, mortarSand = 0;
+      let plasterCement = 0, plasterSand = 0;
+      let steps = [
+        `Net Wall Area = (${fmtNum(length, 2)} m &times; ${fmtNum(height, 2)} m)${openings > 0 ? ` &minus; ${fmtNum(openings, 2)} m&sup2; openings` : ''} = <strong>${fmtNum(netArea, 3)} sq.m.</strong>`,
+        `CHB Quantity = ${fmtNum(netArea, 3)} sq.m. &times; 12.5 pcs/sq.m. = <strong>${fmtNum(chbPcsExact, 2)} pcs</strong> (say ${chbPcsOrder} pcs)`,
+      ];
+
+      if (method === 'area') {
+        // Table 2-2 (Mortar & Cell Filler per sq.m.)
+        const rowM = FAJARDO_DATA.table2_2[chbSize];
+        const mCementFactor = rowM[bagKey][mortarCls];
+        mortarCement = netArea * mCementFactor;
+        mortarSand = netArea * rowM.sand;
+
+        steps.push(
+          `Mortar (Table 2-2, ${chbSize} cm, Class ${mortarCls}, ${STATE.bagSize}kg): Cement = ${fmtNum(netArea, 3)} &times; ${mCementFactor} = <strong>${fmtNum(mortarCement, 3)} bags</strong> | Sand = ${fmtNum(netArea, 3)} &times; ${rowM.sand} = <strong>${fmtNum(mortarSand, 3)} cu.m.</strong>`
+        );
+
+        // Table 2-4 (Plastering per sq.m. at 16mm avg thickness)
+        if (plasterFaces > 0) {
+          const plasterArea = netArea * plasterFaces;
+          const rowP = FAJARDO_DATA.table2_4[plasterCls];
+          const pCementFactor = rowP[bagKey];
+          plasterCement = plasterArea * pCementFactor;
+          plasterSand = plasterArea * rowP.sand;
+
+          steps.push(
+            `Plastering (${plasterFaces} face${plasterFaces > 1 ? 's' : ''} = ${fmtNum(plasterArea, 2)} m&sup2;, Table 2-4 Class ${plasterCls}): Cement = ${fmtNum(plasterArea, 2)} &times; ${pCementFactor} = <strong>${fmtNum(plasterCement, 3)} bags</strong> | Sand = ${fmtNum(plasterArea, 2)} &times; ${rowP.sand} = <strong>${fmtNum(plasterSand, 3)} cu.m.</strong>`
+          );
+        } else {
+          steps.push(`Plastering: None selected (0 bags cement, 0 cu.m. sand)`);
+        }
+      } else {
+        // Per-100-CHB Method (Table 2-5 & Table 2-6)
+        const hundreds = chbPcsExact / 100;
+        const rowM100 = FAJARDO_DATA.table2_5[chbSize];
+        const m100Cement = rowM100[bagKey][mortarCls];
+        mortarCement = hundreds * m100Cement;
+        mortarSand = hundreds * rowM100.sand;
+
+        steps.push(
+          `Hundreds of CHB = ${fmtNum(chbPcsExact, 2)} &divide; 100 = <strong>${fmtNum(hundreds, 3)}</strong>`
+        );
+        steps.push(
+          `Mortar (Table 2-5 per 100 CHB, ${chbSize} cm, Class ${mortarCls}): Cement = ${fmtNum(hundreds, 3)} &times; ${m100Cement} = <strong>${fmtNum(mortarCement, 3)} bags</strong> | Sand = ${fmtNum(hundreds, 3)} &times; ${rowM100.sand} = <strong>${fmtNum(mortarSand, 3)} cu.m.</strong>`
+        );
+
+        if (plasterFaces > 0) {
+          const rowP100 = FAJARDO_DATA.table2_6[plasterFaces];
+          const p100Cement = rowP100[bagKey][plasterCls];
+          plasterCement = hundreds * p100Cement;
+          plasterSand = hundreds * rowP100.sand;
+
+          steps.push(
+            `Plastering (Table 2-6 per 100 CHB, ${plasterFaces} face${plasterFaces > 1 ? 's' : ''}, Class ${plasterCls}): Cement = ${fmtNum(hundreds, 3)} &times; ${p100Cement} = <strong>${fmtNum(plasterCement, 3)} bags</strong> | Sand = ${fmtNum(hundreds, 3)} &times; ${rowP100.sand} = <strong>${fmtNum(plasterSand, 3)} cu.m.</strong>`
+          );
+        } else {
+          steps.push(`Plastering: None selected (0 bags cement, 0 cu.m. sand)`);
+        }
+      }
+
+      const totalCement = mortarCement + plasterCement;
+      const totalSand = mortarSand + plasterSand;
+
+      steps.push(
+        `<strong>Combined Masonry Totals:</strong> Cement = ${fmtNum(mortarCement, 2)} + ${fmtNum(plasterCement, 2)} = <strong>${fmtNum(totalCement, 3)} bags</strong> (say ${roundOrderBags(totalCement)} bags) | Sand = <strong>${fmtNum(totalSand, 3)} cu.m.</strong>`
+      );
+
+      renderResultCard('2A', {
+        referenceTag: method === 'area' ? 'Sec. 2-1 &bull; Table 2-2 &amp; 2-4' : 'Sec. 2-1 &bull; Table 2-5 &amp; 2-6',
+        title: label,
+        methodLabel: method === 'area' ? 'Area Method' : 'Per-100-CHB Method',
+        chbPcs: chbPcsExact,
+        chbSizeLabel: chbSize,
+        cementBags: totalCement,
+        sandCum: totalSand,
+        gravelCum: 0,
+        showGravel: false,
+        steps,
+      });
+    }
+
+    // 2B: CHB Continuous Footing
+    function setMethod2B(method) {
+      STATE.methods.m2B = method;
+      const isLin = method === 'linear';
+      document.getElementById('m2b-linear').className = isLin
+        ? 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition'
+        : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition';
+      document.getElementById('m2b-volume').className = !isLin
+        ? 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition'
+        : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition';
+      calc2B();
+    }
+
+    function calc2B() {
+      const method = STATE.methods.m2B;
+      const length = Math.max(0.1, parseFloat(document.getElementById('c2b-length').value) || 0);
+      const thickCm = document.getElementById('c2b-thick').value;
+      const widthCm = document.getElementById('c2b-width').value;
+      const cls = document.getElementById('c2b-class').value;
+      const label = document.getElementById('c2b-label').value.trim() || `CHB Footing (${thickCm}x${widthCm} cm)`;
+      const bagKey = STATE.bagSize === 40 ? 'bag40' : 'bag50';
+
+      let cementBags = 0, sandCum = 0, gravelCum = 0, steps = [];
+
+      if (method === 'linear') {
+        const key = `${thickCm}x${widthCm}`;
+        const row = FAJARDO_DATA.table2_3[key];
+        const cFactor = row[`${bagKey}${cls}`];
+
+        cementBags = length * cFactor;
+        sandCum = length * row.sand;
+        gravelCum = length * row.gravel;
+
+        steps = [
+          `Table 2-3 (${thickCm} cm thick &times; ${widthCm} cm wide, Class ${cls}, ${STATE.bagSize}kg): Cement = ${cFactor}/m, Sand = ${row.sand}/m, Gravel = ${row.gravel}/m`,
+          `Cement = ${fmtNum(length, 2)} m &times; ${cFactor} = <strong>${fmtNum(cementBags, 3)} bags</strong> (say ${roundOrderBags(cementBags)} bags)`,
+          `Sand = ${fmtNum(length, 2)} m &times; ${row.sand} = <strong>${fmtNum(sandCum, 3)} cu.m.</strong>`,
+          `Gravel = ${fmtNum(length, 2)} m &times; ${row.gravel} = <strong>${fmtNum(gravelCum, 3)} cu.m.</strong>`,
+        ];
+      } else {
+        const tM = parseFloat(thickCm) / 100;
+        const wM = parseFloat(widthCm) / 100;
+        const vol = tM * wM * length;
+        const mix = FAJARDO_DATA.table1_2[cls];
+        const cFactor = mix[bagKey];
+
+        cementBags = vol * cFactor;
+        sandCum = vol * mix.sand;
+        gravelCum = vol * mix.gravel;
+
+        steps = [
+          `Footing Volume = ${fmtNum(tM, 2)} m &times; ${fmtNum(wM, 2)} m &times; ${fmtNum(length, 2)} m = <strong>${fmtNum(vol, 3)} cu.m.</strong>`,
+          `Table 1-2 (Class ${cls}, ${STATE.bagSize}kg): Cement = ${fmtNum(vol, 3)} &times; ${cFactor} = <strong>${fmtNum(cementBags, 3)} bags</strong> (say ${roundOrderBags(cementBags)} bags)`,
+          `Sand = ${fmtNum(vol, 3)} &times; ${mix.sand} = <strong>${fmtNum(sandCum, 3)} cu.m.</strong>`,
+          `Gravel = ${fmtNum(vol, 3)} &times; ${mix.gravel} = <strong>${fmtNum(gravelCum, 3)} cu.m.</strong>`,
+        ];
+      }
+
+      renderResultCard('2B', {
+        referenceTag: 'Sec. 2-1 &bull; Table 2-3',
+        title: label,
+        methodLabel: method === 'linear' ? 'Linear Meter Method' : 'Volume Method',
+        cementBags,
+        sandCum,
+        gravelCum,
+        showGravel: true,
+        steps,
+      });
+    }
+
+    /**
+     * =========================================================================
+     * NAVIGATION & GLOBAL CONTROLS
+     * =========================================================================
+     */
+    function setBagSize(size) {
+      STATE.bagSize = size;
+      document.getElementById('btn-bag-40').className = size === 40
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500 text-slate-950 shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white';
+      document.getElementById('btn-bag-50').className = size === 50
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500 text-slate-950 shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white';
+      recalculateAll();
+    }
+
+    function toggleCostPanel() {
+      const panel = document.getElementById('unit-price-panel');
+      const chevron = document.getElementById('cost-chevron');
+      panel.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180');
+    }
+
+    function switchChapter(chapterId) {
+      STATE.activeChapter = chapterId;
+      const isCh1 = chapterId === 'ch1';
+      document.getElementById('panel-ch1').classList.toggle('hidden', !isCh1);
+      document.getElementById('panel-ch2').classList.toggle('hidden', isCh1);
+
+      document.getElementById('tab-ch1').className = isCh1
+        ? 'px-4 py-2.5 rounded-xl text-sm font-bold transition bg-white text-slate-900 shadow-sm flex items-center gap-2'
+        : 'px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center gap-2';
+      document.getElementById('tab-ch2').className = !isCh1
+        ? 'px-4 py-2.5 rounded-xl text-sm font-bold transition bg-white text-slate-900 shadow-sm flex items-center gap-2'
+        : 'px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center gap-2';
+    }
+
+    function switchSubCalc(chapter, subId) {
+      document.querySelectorAll(`.sub-panel-${chapter}`).forEach(el => el.classList.add('hidden'));
+      document.getElementById(`calc-${subId}`)?.classList.remove('hidden');
+
+      document.querySelectorAll(`.sub-btn-${chapter}`).forEach(btn => {
+        btn.className = `sub-btn-${chapter} px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition`;
+      });
+      const activeBtn = document.getElementById(`btn-sub-${subId}`);
+      if (activeBtn) {
+        activeBtn.className = `sub-btn-${chapter} px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white transition`;
+      }
+    }
+
+    function recalculateAll() {
+      calc1A();
+      calc1B();
+      calc1C();
+      calc1D();
+      calc1E();
+      calc2A();
+      calc2B();
+      renderBomDrawer();
+    }
+
+    /**
+     * =========================================================================
+     * PROJECT BILL OF MATERIALS (BOM) DRAWER MANAGEMENT
+     * =========================================================================
+     */
+    function toggleBomDrawer(open) {
+      const backdrop = document.getElementById('bom-backdrop');
+      const drawer = document.getElementById('bom-drawer');
+      if (open) {
+        renderBomDrawer();
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => backdrop.classList.add('hidden'), 280);
+      }
+    }
+
+    function addToBom(calcId) {
+      const item = STATE.latestResults[calcId];
+      if (!item) return;
+
+      STATE.bomItems.push({
+        id: Date.now() + Math.random(),
+        calcId,
+        title: item.title,
+        bagSize: STATE.bagSize,
+        chbSizeLabel: item.chbSizeLabel || '',
+        chbPcsExact: item.chbPcs || 0,
+        cementBagsExact: item.cementBags || 0,
+        sandCumExact: item.sandCum || 0,
+        gravelCumExact: item.gravelCum || 0,
+      });
+
+      updateBomBadge();
+      showToast(`Added "${item.title}" to Project BOM.`);
+    }
+
+    function removeBomItem(id) {
+      STATE.bomItems = STATE.bomItems.filter(i => i.id !== id);
+      updateBomBadge();
+      renderBomDrawer();
+    }
+
+    function clearBomItems() {
+      STATE.bomItems = [];
+      updateBomBadge();
+      renderBomDrawer();
+      showToast('Cleared all Project BOM items.', 'info');
+    }
+
+    function updateBomBadge() {
+      document.getElementById('bom-count-badge').textContent = STATE.bomItems.length;
+    }
+
+    function renderBomDrawer() {
+      const prices = getUnitPrices();
+      let sumChbExact = 0, sumCementExact = 0, sumSandExact = 0, sumGravelExact = 0;
+
+      STATE.bomItems.forEach(item => {
+        sumChbExact += item.chbPcsExact;
+        sumCementExact += item.cementBagsExact;
+        sumSandExact += item.sandCumExact;
+        sumGravelExact += item.gravelCumExact;
+      });
+
+      const orderChb = roundOrderChb(sumChbExact);
+      const orderCement = roundOrderBags(sumCementExact);
+      const orderSand = roundOrderAgg(sumSandExact);
+      const orderGravel = roundOrderAgg(sumGravelExact);
+
+      const totalCost =
+        orderChb * prices.chb +
+        orderCement * prices.cement +
+        orderSand * prices.sand +
+        orderGravel * prices.gravel;
+
+      // Render Summary Cards
+      document.getElementById('bom-totals-grid').innerHTML = `
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+          <div class="text-[11px] font-bold uppercase text-amber-800">Total Cement</div>
+          <div class="text-lg font-extrabold font-mono text-slate-900 mt-0.5">${orderCement.toLocaleString()} bags</div>
+          <div class="text-[11px] font-mono text-slate-500">Exact: ${fmtNum(sumCementExact, 2)}</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-[11px] font-bold uppercase text-slate-600">Total Sand</div>
+          <div class="text-lg font-extrabold font-mono text-slate-900 mt-0.5">${fmtNum(orderSand, orderSand % 1 === 0 ? 0 : 1)} m&sup3;</div>
+          <div class="text-[11px] font-mono text-slate-500">Exact: ${fmtNum(sumSandExact, 2)} m&sup3;</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-[11px] font-bold uppercase text-slate-600">Total Gravel</div>
+          <div class="text-lg font-extrabold font-mono text-slate-900 mt-0.5">${fmtNum(orderGravel, orderGravel % 1 === 0 ? 0 : 1)} m&sup3;</div>
+          <div class="text-[11px] font-mono text-slate-500">Exact: ${fmtNum(sumGravelExact, 2)} m&sup3;</div>
+        </div>
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
+          <div class="text-[11px] font-bold uppercase text-blue-800">Total CHB</div>
+          <div class="text-lg font-extrabold font-mono text-slate-900 mt-0.5">${orderChb.toLocaleString()} pcs</div>
+          <div class="text-[11px] font-mono text-slate-500">${totalCost > 0 ? fmtPeso(totalCost) : 'Est. Cost: —'}</div>
+        </div>
+      `;
+
+      // Render Line Items Table
+      const wrapper = document.getElementById('bom-table-wrapper');
+      if (STATE.bomItems.length === 0) {
+        wrapper.innerHTML = `
+          <div class="p-8 text-center text-sm text-slate-500">
+            No items added yet. Click <strong>&ldquo;+ Add to Project BOM&rdquo;</strong> on any calculator to build your combined project estimate.
+          </div>
+        `;
+        return;
+      }
+
+      wrapper.innerHTML = `
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-100 border-b border-slate-200 text-slate-600 font-bold uppercase">
+              <th class="py-2.5 px-3">Scope / Item</th>
+              <th class="py-2.5 px-3 text-right">CHB (pcs)</th>
+              <th class="py-2.5 px-3 text-right">Cement (bags)</th>
+              <th class="py-2.5 px-3 text-right">Sand (m&sup3;)</th>
+              <th class="py-2.5 px-3 text-right">Gravel (m&sup3;)</th>
+              <th class="py-2.5 px-2 text-center no-print"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 font-mono">
+            ${STATE.bomItems.map(item => `
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3 font-sans font-semibold text-slate-800">
+                  ${item.title}
+                  <span class="block text-[10px] font-normal text-slate-400">${item.bagSize}kg bag${item.chbSizeLabel ? ` &bull; ${item.chbSizeLabel}` : ''}</span>
+                </td>
+                <td class="py-2.5 px-3 text-right">${item.chbPcsExact > 0 ? fmtNum(item.chbPcsExact, 0) : '—'}</td>
+                <td class="py-2.5 px-3 text-right">${fmtNum(item.cementBagsExact, 2)}</td>
+                <td class="py-2.5 px-3 text-right">${fmtNum(item.sandCumExact, 2)}</td>
+                <td class="py-2.5 px-3 text-right">${item.gravelCumExact > 0 ? fmtNum(item.gravelCumExact, 2) : '—'}</td>
+                <td class="py-2.5 px-2 text-center no-print">
+                  <button type="button" onclick="removeBomItem(${item.id})" title="Remove item"
+                    class="text-slate-400 hover:text-rose-600 font-sans font-bold px-1.5 py-0.5 rounded">
+                    &times;
+                  </button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function copyBomCsv() {
+      if (STATE.bomItems.length === 0) {
+        showToast('Project BOM is empty. Add items first before exporting CSV.', 'error');
+        return;
+      }
+
+      const headers = ['Scope / Description', 'Bag Size (kg)', 'CHB (pcs)', 'Cement Exact (bags)', 'Sand Exact (cu.m.)', 'Gravel Exact (cu.m.)'];
+      const rows = STATE.bomItems.map(i => [
+        `"${i.title.replace(/"/g, '""')}"`,
+        i.bagSize,
+        i.chbPcsExact.toFixed(0),
+        i.cementBagsExact.toFixed(3),
+        i.sandCumExact.toFixed(3),
+        i.gravelCumExact.toFixed(3),
+      ]);
+
+      const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+
+      // Use textarea + document.execCommand('copy') for reliable iFrame & browser support
+      const textarea = document.createElement('textarea');
+      textarea.value = csvContent;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Project BOM copied to clipboard as CSV!');
+      } catch (err) {
+        showToast('Unable to copy CSV automatically.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Initialize all calculators on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      recalculateAll();
+    });
+  </script>
+</body>
+</html>
